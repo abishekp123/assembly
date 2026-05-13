@@ -1,0 +1,3 @@
+# Working on Assembly
+
+Work in the Assembly Git repository on master. Make a separate commit for each tested change. Keep merchant authentication and Shopify I/O in apps/shopify. Keep domain models, evaluation and optimization in services/engine. Every rule needs a stable code, documented inputs and an unknown-data test. A solver result requires independent deterministic validation. Use integer minor units for money. Keep live services opt-in and core tests offline. Preserve upstream attribution. Run README checks and update docs/SESSION.md at handoff. Never commit secrets, generated dependencies, databases or private catalog data.
