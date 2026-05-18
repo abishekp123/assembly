@@ -5,3 +5,29 @@ Everything you need. Everything works together.
 Assembly is an open-source Shopify PC configurator under development. It separates shopper intent, mathematical selection and deterministic hardware verification. Its release target is a purchasable build drawn from one merchant's current inventory.
 
 Start with the [product requirements](PRD.md), [architecture](docs/architecture/overview.md) and [milestone ledger](docs/SESSION.md).
+
+## Local development
+
+Install Docker with Compose. From this repository, generate a local password once and start PostgreSQL and the engine. Keep the ignored .env file private.
+
+```sh
+(umask 077; set -C; echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" > .env)
+docker compose up --build -d --wait engine
+curl -fsS http://127.0.0.1:8100/health/live
+curl -fsS http://127.0.0.1:8100/health/ready
+```
+
+Compose applies Alembic migrations before starting the engine. Change ENGINE_PORT in .env if 8100 is occupied. A 503 from readiness indicates the expected schema is unavailable. Inspect `docker compose logs migrate engine db`. Stop with `docker compose down` to retain local data.
+
+## Checks
+
+```sh
+docker build --target checks -t assembly-engine-checks services/engine
+docker run --rm --network none assembly-engine-checks sh scripts/check.sh
+docker compose run --rm --build integration
+docker build -t assembly-shopify apps/shopify
+```
+
+The engine check runs Ruff, strict mypy and offline Pytest. The integration profile exercises a real migrated PostgreSQL database. The app image installs from the npm lockfile, generates Prisma types and checks ESLint, TypeScript and the React Router production build. See [Shopify setup](apps/shopify/README.md) for an authenticated preview.
+
+Engine runtime and development dependencies are resolved in services/engine/uv.lock for Python 3.12. Shopify uses Node 22.12+ and a project-local Shopify CLI. The [API reference](docs/api/engine.md) and [security assumptions](SECURITY.md) describe the current local boundary.

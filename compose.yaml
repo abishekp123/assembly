@@ -1,0 +1,52 @@
+name: assembly
+x-engine: &engine
+  build:
+    context: ./services/engine
+    target: base
+  environment:
+    DATABASE_URL: postgresql+psycopg://assembly:${POSTGRES_PASSWORD:?set a local hex password}@db/assembly
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: assembly
+      POSTGRES_USER: assembly
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set a local hex password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "assembly", "-d", "assembly"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+  migrate:
+    <<: *engine
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+  engine:
+    <<: *engine
+    ports:
+      - "127.0.0.1:${ENGINE_PORT:-8100}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=5)"]
+      interval: 5s
+      timeout: 6s
+      retries: 15
+  integration:
+    profiles: ["test"]
+    build:
+      context: ./services/engine
+      target: checks
+    environment:
+      ASSEMBLY_TEST_DATABASE_URL: postgresql+psycopg://assembly:${POSTGRES_PASSWORD:?set a local hex password}@db/assembly
+    command: ["python", "-m", "pytest", "-m", "postgres"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+volumes:
+  pgdata:

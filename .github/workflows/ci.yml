@@ -1,0 +1,25 @@
+name: Assembly checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --target checks -t assembly-engine-checks services/engine
+      - run: docker run --rm --network none assembly-engine-checks sh scripts/check.sh
+      - name: Exercise real PostgreSQL migrations and readiness
+        run: |
+          export POSTGRES_PASSWORD="$(openssl rand -hex 24)"
+          docker compose up --build -d --wait engine
+          curl --fail http://localhost:8100/health/ready
+          docker compose run --rm --no-deps --entrypoint /bin/sh migrate -ec 'alembic upgrade head'
+          docker compose run --rm --no-deps --build integration
+      - if: always()
+        run: POSTGRES_PASSWORD=cleanup docker compose down -v
+  shopify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --target checks -t assembly-shopify-checks apps/shopify
