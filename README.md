@@ -31,3 +31,11 @@ docker build -t assembly-shopify apps/shopify
 The engine check runs Ruff, strict mypy and offline Pytest. The integration profile exercises a real migrated PostgreSQL database. The app image installs from the npm lockfile, generates Prisma types and checks ESLint, TypeScript and the React Router production build. See [Shopify setup](apps/shopify/README.md) for an authenticated preview.
 
 Engine runtime and development dependencies are resolved in services/engine/uv.lock for Python 3.12. Shopify uses Node 22.12+ and a project-local Shopify CLI. The [API reference](docs/api/engine.md) and [security assumptions](SECURITY.md) describe the current local boundary.
+
+## Evaluate a build offline
+
+```sh
+docker run --rm -i --network none assembly-engine-checks python -m assembly.compatibility < datasets/fixtures/desktop-synthetic.json
+```
+
+The synthetic desktop exercises all eight slots. To inspect a real hardware example, substitute `manufacturer-platform.json`. It intentionally returns exit 1 with matching socket, chipset and family, unresolved BIOS, and a missing memory kit. Read the [rule specification](docs/architecture/compatibility.md) and [fixture provenance](datasets/README.md) before interpreting a passing result.

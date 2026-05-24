@@ -1,0 +1,286 @@
+{
+  "profile": "desktop-air-v1",
+  "requirements": {
+    "shop": "fixture-shop",
+    "currency": "CAD",
+    "budget_minor": 80000,
+    "min_memory_gb": 32,
+    "min_storage_gb": 1000,
+    "require_wifi": true
+  },
+  "parts": [
+    {
+      "id": "cpu-1",
+      "model": "Test cpu",
+      "manufacturer": "Fixture laboratory",
+      "spec": {
+        "kind": "cpu",
+        "socket": "S1",
+        "family": "F1",
+        "chipsets": [
+          "C1"
+        ],
+        "memory_type": "DDR5",
+        "max_memory_gb": 64,
+        "design_load_w": 125
+      },
+      "evidence": [
+        {
+          "kind": "test_fixture",
+          "reference": "Synthetic rule boundary test v1",
+          "checked_at": "2026-11-24T00:00:00Z"
+        }
+      ],
+      "offer": {
+        "shop": "fixture-shop",
+        "product_gid": "gid://shopify/Product/1",
+        "variant_gid": "gid://shopify/ProductVariant/1",
+        "price_minor": 10000,
+        "currency": "CAD",
+        "available": true,
+        "synced_at": "2026-11-24T00:00:00Z"
+      }
+    },
+    {
+      "id": "motherboard-1",
+      "model": "Test motherboard",
+      "manufacturer": "Fixture laboratory",
+      "spec": {
+        "kind": "motherboard",
+        "socket": "S1",
+        "chipset": "C1",
+        "cpu_families": [
+          "F1"
+        ],
+        "installed_bios": "build-A",
+        "firmware": [
+          {
+            "cpu_model": "Test cpu",
+            "bios": "build-A",
+            "supported": true,
+            "evidence": {
+              "kind": "test_fixture",
+              "reference": "Synthetic rule boundary test v1",
+              "checked_at": "2026-11-24T00:00:00Z"
+            },
+            "cpu_manufacturer": "Fixture laboratory"
+          }
+        ],
+        "memory_type": "DDR5",
+        "memory_module_type": "UDIMM",
+        "max_memory_gb": 64,
+        "memory_slots": 4,
+        "wifi": true,
+        "form_factor": "ATX",
+        "storage_ports": [
+          {
+            "interface": "PCIe-NVMe",
+            "form_factor": "M.2-2280",
+            "usable_with_primary_gpu": true
+          }
+        ],
+        "power_connectors": {
+          "ATX24": 1,
+          "EPS8": 1
+        }
+      },
+      "evidence": [
+        {
+          "kind": "test_fixture",
+          "reference": "Synthetic rule boundary test v1",
+          "checked_at": "2026-11-24T00:00:00Z"
+        }
+      ],
+      "offer": {
+        "shop": "fixture-shop",
+        "product_gid": "gid://shopify/Product/2",
+        "variant_gid": "gid://shopify/ProductVariant/2",
+        "price_minor": 10000,
+        "currency": "CAD",
+        "available": true,
+        "synced_at": "2026-11-24T00:00:00Z"
+      }
+    },
+    {
+      "id": "memory-1",
+      "model": "Test memory",
+      "manufacturer": "Fixture laboratory",
+      "spec": {
+        "kind": "memory",
+        "memory_type": "DDR5",
+        "module_type": "UDIMM",
+        "modules": 2,
+        "gb_per_module": 16,
+        "height_mm": 38
+      },
+      "evidence": [
+        {
+          "kind": "test_fixture",
+          "reference": "Synthetic rule boundary test v1",
+          "checked_at": "2026-11-24T00:00:00Z"
+        }
+      ],
+      "offer": {
+        "shop": "fixture-shop",
+        "product_gid": "gid://shopify/Product/3",
+        "variant_gid": "gid://shopify/ProductVariant/3",
+        "price_minor": 10000,
+        "currency": "CAD",
+        "available": true,
+        "synced_at": "2026-11-24T00:00:00Z"
+      }
+    },
+    {
+      "id": "gpu-1",
+      "model": "Test gpu",
+      "manufacturer": "Fixture laboratory",
+      "spec": {
+        "kind": "gpu",
+        "length_mm": 300,
+        "occupied_slots": 3,
+        "design_load_w": 200,
+        "power_connectors": {
+          "PCIe8": 2
+        }
+      },
+      "evidence": [
+        {
+          "kind": "test_fixture",
+          "reference": "Synthetic rule boundary test v1",
+          "checked_at": "2026-11-24T00:00:00Z"
+        }
+      ],
+      "offer": {
+        "shop": "fixture-shop",
+        "product_gid": "gid://shopify/Product/4",
+        "variant_gid": "gid://shopify/ProductVariant/4",
+        "price_minor": 10000,
+        "currency": "CAD",
+        "available": true,
+        "synced_at": "2026-11-24T00:00:00Z"
+      }
+    },
+    {
+      "id": "storage-1",
+      "model": "Test storage",
+      "manufacturer": "Fixture laboratory",
+      "spec": {
+        "kind": "storage",
+        "interface": "PCIe-NVMe",
+        "form_factor": "M.2-2280",
+        "capacity_gb": 1000,
+        "power_source": "board"
+      },
+      "evidence": [
+        {
+          "kind": "test_fixture",
+          "reference": "Synthetic rule boundary test v1",
+          "checked_at": "2026-11-24T00:00:00Z"
+        }
+      ],
+      "offer": {
+        "shop": "fixture-shop",
+        "product_gid": "gid://shopify/Product/5",
+        "variant_gid": "gid://shopify/ProductVariant/5",
+        "price_minor": 10000,
+        "currency": "CAD",
+        "available": true,
+        "synced_at": "2026-11-24T00:00:00Z"
+      }
+    },
+    {
+      "id": "case-1",
+      "model": "Test case",
+      "manufacturer": "Fixture laboratory",
+      "spec": {
+        "kind": "case",
+        "board_form_factors": [
+          "ATX"
+        ],
+        "psu_form_factors": [
+          "ATX"
+        ],
+        "gpu_length_mm": 300,
+        "gpu_slots": 3,
+        "cooler_height_mm": 160
+      },
+      "evidence": [
+        {
+          "kind": "test_fixture",
+          "reference": "Synthetic rule boundary test v1",
+          "checked_at": "2026-11-24T00:00:00Z"
+        }
+      ],
+      "offer": {
+        "shop": "fixture-shop",
+        "product_gid": "gid://shopify/Product/6",
+        "variant_gid": "gid://shopify/ProductVariant/6",
+        "price_minor": 10000,
+        "currency": "CAD",
+        "available": true,
+        "synced_at": "2026-11-24T00:00:00Z"
+      }
+    },
+    {
+      "id": "cooler-1",
+      "model": "Test cooler",
+      "manufacturer": "Fixture laboratory",
+      "spec": {
+        "kind": "cooler",
+        "cooling": "air",
+        "sockets": [
+          "S1"
+        ],
+        "height_mm": 160,
+        "ram_clearance_mm": 38
+      },
+      "evidence": [
+        {
+          "kind": "test_fixture",
+          "reference": "Synthetic rule boundary test v1",
+          "checked_at": "2026-11-24T00:00:00Z"
+        }
+      ],
+      "offer": {
+        "shop": "fixture-shop",
+        "product_gid": "gid://shopify/Product/7",
+        "variant_gid": "gid://shopify/ProductVariant/7",
+        "price_minor": 10000,
+        "currency": "CAD",
+        "available": true,
+        "synced_at": "2026-11-24T00:00:00Z"
+      }
+    },
+    {
+      "id": "psu-1",
+      "model": "Test psu",
+      "manufacturer": "Fixture laboratory",
+      "spec": {
+        "kind": "psu",
+        "form_factor": "ATX",
+        "continuous_w": 532,
+        "connectors": {
+          "ATX24": 1,
+          "EPS8": 1,
+          "PCIe8": 2
+        }
+      },
+      "evidence": [
+        {
+          "kind": "test_fixture",
+          "reference": "Synthetic rule boundary test v1",
+          "checked_at": "2026-11-24T00:00:00Z"
+        }
+      ],
+      "offer": {
+        "shop": "fixture-shop",
+        "product_gid": "gid://shopify/Product/8",
+        "variant_gid": "gid://shopify/ProductVariant/8",
+        "price_minor": 10000,
+        "currency": "CAD",
+        "available": true,
+        "synced_at": "2026-11-24T00:00:00Z"
+      }
+    }
+  ]
+}

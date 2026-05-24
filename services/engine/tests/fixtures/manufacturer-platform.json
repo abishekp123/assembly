@@ -1,0 +1,70 @@
+{
+  "profile": "platform-v1",
+  "requirements": {
+    "shop": "fixture-shop",
+    "currency": "CAD",
+    "owned": {
+      "cpu": "ryzen-7600",
+      "motherboard": "pro-b650-p-wifi"
+    }
+  },
+  "parts": [
+    {
+      "id": "ryzen-7600",
+      "manufacturer": "AMD",
+      "model": "Ryzen 5 7600",
+      "spec": {
+        "kind": "cpu",
+        "socket": "AM5",
+        "family": "Ryzen 7000",
+        "chipsets": [
+          "A620",
+          "X670E",
+          "X670",
+          "B650E",
+          "B650",
+          "X870E",
+          "X870",
+          "B840",
+          "B850"
+        ],
+        "memory_type": "DDR5",
+        "max_memory_gb": 128
+      },
+      "evidence": [
+        {
+          "kind": "manufacturer",
+          "reference": "Manufacturer product specifications",
+          "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html",
+          "checked_at": "2026-11-24T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "pro-b650-p-wifi",
+      "manufacturer": "MSI",
+      "model": "PRO B650-P WIFI",
+      "spec": {
+        "kind": "motherboard",
+        "socket": "AM5",
+        "chipset": "B650",
+        "cpu_families": [
+          "Ryzen 9000",
+          "Ryzen 8000",
+          "Ryzen 7000"
+        ],
+        "memory_type": "DDR5",
+        "max_memory_gb": 256,
+        "memory_slots": 4
+      },
+      "evidence": [
+        {
+          "kind": "manufacturer",
+          "reference": "Manufacturer product specifications",
+          "url": "https://www.msi.com/Motherboard/PRO-B650-P-WIFI/Specification",
+          "checked_at": "2026-11-24T00:00:00Z"
+        }
+      ]
+    }
+  ]
+}
