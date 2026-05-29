@@ -39,3 +39,22 @@ docker run --rm -i --network none assembly-engine-checks python -m assembly.comp
 ```
 
 The synthetic desktop exercises all eight slots. To inspect a real hardware example, substitute `manufacturer-platform.json`. It intentionally returns exit 1 with matching socket, chipset and family, unresolved BIOS, and a missing memory kit. Read the [rule specification](docs/architecture/compatibility.md) and [fixture provenance](datasets/README.md) before interpreting a passing result.
+
+## Search a catalog
+
+```sh
+python3 -c 'import json,sys; d=json.load(sys.stdin); d["catalog"]=d.pop("parts"); print(json.dumps(d))' < datasets/fixtures/desktop-synthetic.json | docker run --rm -i --network none assembly-engine-checks python -m assembly.optimization
+docker run --rm --network none assembly-engine-checks python -m benchmarks.solver
+```
+
+CP-SAT enforces one selection per required category, availability, budget, locks, owned parts and hard compatibility restrictions. Its price and preference objectives use integers. Every assignment is independently checked before release. The [formulation](docs/architecture/optimization.md) explains the search statuses and scope.
+
+### Measured solver latency
+
+| Synthetic variants | Runs | Median | P95 |
+| ---: | ---: | ---: | ---: |
+| 16 | 7 | 1.701 ms | 5.838 ms |
+| 100 | 7 | 22.945 ms | 23.266 ms |
+| 500 | 7 | 505.361 ms | 550.401 ms |
+
+These local timings cover model construction, solve and result validation. All 21 runs proved optimal for their input. The seven 16-variant runs matched exhaustive search. At seven runs, nearest-rank P95 and P99 are both the sample maximum. The fixture has substantial repeated hardware and excludes Shopify/network latency. [Methodology and raw results](evaluation/README.md)

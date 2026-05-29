@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | 0 • Foundation | Local engine, database, official embedded app, checks and CI configuration | Passed locally, remote CI pending |
 | 1 • Hardware data and compatibility | Evidence-backed rules across eight categories with unknown-data coverage | Two bounded profiles implemented. Radiators and complex layouts outstanding. |
-| 2 • Optimization | Independently verified CP-SAT results match bounded exhaustive enumeration | Pending |
+| 2 • Optimization | Independently verified CP-SAT results match bounded exhaustive enumeration | Implemented for both profiles, 512-variant input cap. |
 | 3 • Intent | Structured extraction, clarification, evaluation and offline form | Pending |
 | 4 • Shopify | Tenant isolation, synchronized variants, reconciliation and verified webhooks | Pending |
 | 5 • Storefront | Accessible configuration, comparison, replacement and cart recovery | Pending |
@@ -22,3 +22,7 @@ Shopify CLI 5.1.0 is available inside the app environment. The Codex marketplace
 ## Hardware milestone
 
 Implemented eight versioned specification categories, evidence records and separate snapshot offers. Platform and air-cooled desktop rules run offline through a JSON CLI. The synthetic boundary case produced 58 passing checks at CAD 800.00. Manufacturer facts from AMD and MSI exercise three positive checks and unresolved firmware. These records are technical fixtures, not purchasable inventory. The offline suite passed 46 cases, including two Hypothesis properties. Ruff formatting/lint and strict mypy passed. TestClient currently emits one upstream httpx deprecation warning.
+
+## Solver milestone
+
+Implemented one-worker CP-SAT selection with configurable objectives, three distinct alternatives, power/connector constraints, an independent whole-build verification pass and a bounded exhaustive oracle. Thirteen solver tests passed, including 45 generated catalog comparisons and explicit timeout/exhaustion tests. Seven measured seeds per size (16, 100, 500) produced 21 optimal results. Raw results and price baselines are in evaluation/reports/solver-local.json.
