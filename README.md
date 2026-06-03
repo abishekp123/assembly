@@ -58,3 +58,13 @@ CP-SAT enforces one selection per required category, availability, budget, locks
 | 500 | 7 | 505.361 ms | 550.401 ms |
 
 These local timings cover model construction, solve and result validation. All 21 runs proved optimal for their input. The seven 16-variant runs matched exhaustive search. At seven runs, nearest-rank P95 and P99 are both the sample maximum. The fixture has substantial repeated hardware and excludes Shopify/network latency. [Methodology and raw results](evaluation/README.md)
+
+## Interpret requirements
+
+```sh
+echo 'Build a gaming PC under $1,800 CAD with 32 GB RAM' | docker run --rm -i --network none assembly-engine-checks python -m assembly.intent
+```
+
+The offline parser marks every interpretation for review. A shopper can adjust mandatory fields in the structured requirements input before optimization. The engine exposes the same core operations at `/docs` for local testing. Use [engine API contracts](docs/api/engine.md) for curl or other clients.
+
+The OpenAI adapter requests a strict JSON schema and rejects malformed, incomplete, refused or unsupported output. Live calls are explicitly opt-in. To run one, pass `--live` to the intent CLI and supply `OPENAI_API_KEY` and a Structured Outputs-capable `ASSEMBLY_OPENAI_MODEL` to that process with network access. Set optional `ASSEMBLY_INPUT_RATE` and `ASSEMBLY_OUTPUT_RATE` in micro-USD per million tokens to estimate cost. Rates are operator inputs and the estimate excludes caching discounts. A timeout may have incurred unknown usage. Received usage is retained for failed validation. Normal HTTP and automated tests run offline. [Structured Outputs contract](https://developers.openai.com/api/docs/guides/structured-outputs)

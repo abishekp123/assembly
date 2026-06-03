@@ -6,3 +6,15 @@
 | GET /health/ready | 200, status `ready` | 503, status `unavailable` |
 
 Both return a JSON object with one string field named `status`. Readiness verifies the connected database is at the expected Alembic revision. Liveness only indicates that the service can respond. Interactive local OpenAPI documentation is served at `/docs`.
+
+## Stateless configuration endpoints
+
+| POST path | JSON body | Response |
+| --- | --- | --- |
+| /v1/intent | A text field of 1–2000 characters | A draft marked for review, source, clarifications and unsupported requirements. HTTP always uses the offline parser. |
+| /v1/verify | A named profile, structured requirements and the selected parts | Independent rule report with total in minor units. |
+| /v1/optimize | A profile, confirmed requirements, catalog, optional strategy, preferences, time budget and result limit | Search termination and individually validated ranked solutions. |
+
+Consult the running engine at /docs for the complete request forms and /openapi.json for machine-readable contracts. Structured requirements can be filled directly without invoking a provider. The HTTP request limit is 4 MiB, including chunked bodies. Oversized requests return 413. Malformed input returns 422 with field locations and error codes. A valid infeasible query returns 200 with a solver outcome.
+
+These are local, stateless engineering endpoints. The caller supplies the snapshot. Only a future authenticated merchant gateway can establish which prices, offers, locks and evidence are authoritative for a storefront or cart.

@@ -5,7 +5,7 @@
 | 0 • Foundation | Local engine, database, official embedded app, checks and CI configuration | Passed locally, remote CI pending |
 | 1 • Hardware data and compatibility | Evidence-backed rules across eight categories with unknown-data coverage | Two bounded profiles implemented. Radiators and complex layouts outstanding. |
 | 2 • Optimization | Independently verified CP-SAT results match bounded exhaustive enumeration | Implemented for both profiles, 512-variant input cap. |
-| 3 • Intent | Structured extraction, clarification, evaluation and offline form | Pending |
+| 3 • Intent | Structured extraction, clarification, evaluation and offline form | Engine and provider adapter implemented. Live evaluation and shopper UI pending. |
 | 4 • Shopify | Tenant isolation, synchronized variants, reconciliation and verified webhooks | Pending |
 | 5 • Storefront | Accessible configuration, comparison, replacement and cart recovery | Pending |
 | 6 • Evaluation | Reproducible correctness, failure and performance measurements | Pending |
@@ -26,3 +26,9 @@ Implemented eight versioned specification categories, evidence records and separ
 ## Solver milestone
 
 Implemented one-worker CP-SAT selection with configurable objectives, three distinct alternatives, power/connector constraints, an independent whole-build verification pass and a bounded exhaustive oracle. Thirteen solver tests passed, including 45 generated catalog comparisons and explicit timeout/exhaustion tests. Seven measured seeds per size (16, 100, 500) produced 21 optimal results. Raw results and price baselines are in evaluation/reports/solver-local.json.
+
+## Intent and local HTTP milestone
+
+Added provider-independent review drafts, a deterministic parser, an explicit live-only OpenAI Structured Outputs adapter and a structured request form through local OpenAPI. The HTTP contract accepts ordinary JSON for intent, verification and optimization. Request bodies are bounded and validation errors omit raw values. External calls require the intent CLI live flag. Catalog text and Shopify credentials never enter the extraction prompt.
+
+The offline suite passed 79 tests, including eight original extraction briefs, provider failure/usage tests with HTTP mocks and normal HTTP entry-point tests. These fixtures measure parser behavior only. OpenAI accuracy and billing have not been measured. A dedicated shopper form and authenticated storefront flow are still pending.
