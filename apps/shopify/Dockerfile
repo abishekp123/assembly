@@ -6,7 +6,7 @@ RUN npm ci --no-fund --no-audit
 FROM dependencies AS checks
 COPY . .
 RUN npx prisma generate
-RUN npm run lint && npm run typecheck && npm run build
+RUN npm run lint && npm run typecheck && npm test && npm run build
 FROM checks AS local
 ENV NODE_ENV=production
 RUN chown -R node:node /app/prisma

@@ -4,6 +4,7 @@ x-engine: &engine
     context: ./services/engine
     target: base
   environment:
+    ASSEMBLY_GATEWAY_TOKEN: ${ASSEMBLY_GATEWAY_TOKEN:-}
     DATABASE_URL: postgresql+psycopg://assembly:${POSTGRES_PASSWORD:?set a local hex password}@db/assembly
 services:
   db:

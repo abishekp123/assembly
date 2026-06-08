@@ -1,0 +1,6 @@
+query AssemblySeedExisting($identifier: ProductIdentifierInput!, $publication: ID!) {
+  productByIdentifier(identifier: $identifier) {
+    id handle tags publishedOnPublication(publicationId: $publication)
+    variants(first: 2) { nodes { id price inventoryQuantity metafield(namespace:"custom", key:"assembly_hardware") { value } } }
+  }
+}

@@ -1,6 +1,6 @@
 # Link a development app with Shopify CLI before previewing.
 name = "Assembly"
-client_id = ""
+client_id = "228276fee9471b403462a9180b03c3e2"
 application_url = "https://example.com"
 embedded = true
 
@@ -11,7 +11,7 @@ automatically_update_urls_on_dev = true
 redirect_urls = ["https://example.com/auth/callback"]
 
 [access_scopes]
-scopes = ""
+scopes = "read_products,read_inventory"
 
 [webhooks]
 api_version = "2026-10"
@@ -23,3 +23,7 @@ uri = "/webhooks/app/uninstalled"
 [[webhooks.subscriptions]]
 topics = ["app/scopes_update"]
 uri = "/webhooks/app/scopes_update"
+
+[[webhooks.subscriptions]]
+topics = ["products/create", "products/update", "products/delete", "inventory_levels/update"]
+uri = "/webhooks/catalog"

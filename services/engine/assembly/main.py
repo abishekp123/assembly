@@ -6,7 +6,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import SQLAlchemyError
 
+from assembly.api.catalog import router as catalog_router
 from assembly.api.configuration import router as configuration_router
 from assembly.api.health import router
 from assembly.api.limits import RequestLimit
@@ -23,6 +25,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         database = open_database(config.database_url) if config.database_url else None
         app.state.database = database
+        app.state.gateway_token = config.gateway_token
         logger.info(json.dumps({"event": "engine.started"}))
         try:
             yield
@@ -41,6 +44,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             content={"errors": [{"location": e["loc"], "code": e["type"]} for e in exc.errors()]},
         )
 
+    @app.exception_handler(SQLAlchemyError)
+    async def unavailable(request: Request, exc: SQLAlchemyError) -> JSONResponse:
+        return JSONResponse(status_code=503, content={"error": "catalog_unavailable"})
+
+    app.include_router(catalog_router)
     app.include_router(configuration_router)
     app.include_router(router)
     return app

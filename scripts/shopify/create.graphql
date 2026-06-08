@@ -1,0 +1,6 @@
+mutation AssemblySeedProduct($input: ProductSetInput!) {
+  productSet(input: $input, synchronous: true) {
+    product { id handle variants(first: 2) { nodes { id price inventoryQuantity } } }
+    userErrors { field message }
+  }
+}
