@@ -12,6 +12,7 @@ from assembly.api.catalog import router as catalog_router
 from assembly.api.configuration import router as configuration_router
 from assembly.api.health import router
 from assembly.api.limits import RequestLimit
+from assembly.api.shop import router as shop_router
 from assembly.config import Settings
 from assembly.persistence.database import open_database
 
@@ -26,6 +27,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         database = open_database(config.database_url) if config.database_url else None
         app.state.database = database
         app.state.gateway_token = config.gateway_token
+        app.state.allow_synthetic = config.allow_synthetic_catalog
+        app.state.openai_api_key = config.openai_api_key
+        app.state.openai_model = config.openai_model
         logger.info(json.dumps({"event": "engine.started"}))
         try:
             yield
@@ -49,6 +53,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return JSONResponse(status_code=503, content={"error": "catalog_unavailable"})
 
     app.include_router(catalog_router)
+    app.include_router(shop_router)
     app.include_router(configuration_router)
     app.include_router(router)
     return app

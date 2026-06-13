@@ -11,6 +11,7 @@ from pydantic import (
 )
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=140)]
+TitleText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=240)]
 Positive = Annotated[int, Field(gt=0, le=1_000_000)]
 Quantity = Annotated[int, Field(ge=0, le=1_000_000)]
 Money = Annotated[int, Field(ge=0, le=10**12)]
@@ -155,6 +156,15 @@ class Offer(Record):
     currency: Currency
     available: bool | None
     synced_at: AwareDatetime
+    title: TitleText | None = None
+    variant_title: TitleText | None = None
+    handle: Name | None = None
+    online_store_url: HttpUrl | None = None
+    image_url: HttpUrl | None = None
+    image_alt: Annotated[str, StringConstraints(strip_whitespace=True, max_length=240)] | None = (
+        None
+    )
+    inventory_quantity: int | None = Field(default=None, ge=-1_000_000, le=1_000_000)
 
 
 class Part(Record):
@@ -165,6 +175,7 @@ class Part(Record):
     spec: Spec
     evidence: Annotated[tuple[Source, ...], Field(min_length=1)]
     offer: Offer | None = None
+    color: Name | None = None
 
     @property
     def completeness(self) -> str:
@@ -172,3 +183,14 @@ class Part(Record):
         if all(value is None for value in facts.values()):
             return "missing"
         return "partial" if any(value is None for value in facts.values()) else "present"
+
+    @property
+    def evidence_classification(self) -> Literal["synthetic", "merchant", "manufacturer"]:
+        sources = list(self.evidence)
+        if isinstance(self.spec, Board) and self.spec.firmware:
+            sources.extend(row.evidence for row in self.spec.firmware)
+        if any(source.kind == "test_fixture" for source in sources):
+            return "synthetic"
+        if any(source.kind == "merchant" for source in sources):
+            return "merchant"
+        return "manufacturer"
