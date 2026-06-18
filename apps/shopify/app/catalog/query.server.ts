@@ -5,10 +5,43 @@ export const CATALOG_QUERY = `#graphql
       pageInfo { hasNextPage endCursor }
       nodes {
         id
+        title
         price
         availableForSale
-        product { id status onlineStoreUrl }
+        inventoryQuantity
+        product {
+          id
+          title
+          handle
+          status
+          onlineStoreUrl
+          featuredImage {
+            url
+            altText
+          }
+        }
         metafield(namespace: "custom", key: "assembly_hardware") { value }
+      }
+    }
+  }
+`;
+
+export const LIVE_VARIANTS_QUERY = `#graphql
+  query AssemblyLiveVariants($ids: [ID!]!) {
+    shop { currencyCode }
+    nodes(ids: $ids) {
+      ... on ProductVariant {
+        id
+        title
+        price
+        availableForSale
+        inventoryQuantity
+        product {
+          id
+          title
+          status
+          onlineStoreUrl
+        }
       }
     }
   }
