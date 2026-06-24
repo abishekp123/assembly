@@ -1,5 +1,5 @@
 query AssemblySeedTarget {
   shop { id name myshopifyDomain currencyCode }
   locations(first: 20) { nodes { id name isActive } }
-  publications(first: 50) { nodes { id name } }
+  publications(first: 50) { nodes { id catalog { title } } }
 }

@@ -63,7 +63,7 @@ def publish(engine: Engine, shop: str, ticket: str, catalog: Catalog) -> None:
         success = tx.scalar(
             text("""UPDATE catalogs SET snapshot=CAST(:body AS jsonb),ticket=NULL,
                         published=:t,digest=:digest,updated_at=now(),
-                        observed_at=:observed_at,dirty=false
+                        observed_at=:observed_at::timestamptz,dirty=false
                         WHERE shop_domain=:s AND ticket=:t RETURNING true"""),
             params,
         )
@@ -148,7 +148,7 @@ def invalidate(
             return False
         added = tx.scalar(
             text("""INSERT INTO catalog_events(shop_domain,event_id,topic,triggered_at)
-                VALUES (:s,:e,:topic,:triggered_at)
+                VALUES (:s,:e,:topic,:triggered_at::timestamptz)
                 ON CONFLICT DO NOTHING RETURNING true"""),
             {"s": shop, "e": event_id, "topic": topic, "triggered_at": triggered_at},
         )
@@ -191,7 +191,7 @@ def upsert_override(
                         shop_domain, variant_gid, excluded, installed_bios,
                         attestation_note, attested_at, updated_at
                     ) VALUES (
-                        :s, :v, :excluded, :bios, :note, :attested_now, now()
+                        :s, :v, :excluded, :bios, :note, :attested_now::timestamptz, now()
                     )
                     ON CONFLICT (shop_domain, variant_gid) DO UPDATE SET
                         excluded=excluded.excluded,

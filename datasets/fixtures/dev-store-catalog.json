@@ -1,0 +1,1171 @@
+{
+  "fixture": "assembly-dev-store-catalog-v1",
+  "note": "Clearly labelled synthetic test inventory for eight-component Shopify cart validation plus manufacturer-sourced AMD/MSI platform fixtures with unresolved installed BIOS.",
+  "products": [
+    {
+      "handle": "asm-syn-cpu-5core-65w",
+      "title": "[Synthetic Test] Ryzen-Class 5-Core 65W CPU",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - CPU",
+      "sku": "ASM-SYN-CPU-01",
+      "price": "189.00",
+      "quantity": 10,
+      "description": "Clearly labelled synthetic test fixture CPU (not physical hardware). Socket AM5-SYN, 65W modeled design load, DDR5.",
+      "tags": ["assembly-synthetic-fixture", "category:cpu"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynCore 5600X-S",
+        "color": "black",
+        "spec": {
+          "kind": "cpu",
+          "socket": "AM5-SYN",
+          "family": "SYN-7000",
+          "chipsets": ["B650-SYN", "X670-SYN"],
+          "memory_type": "DDR5",
+          "max_memory_gb": 128,
+          "design_load_w": 65
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-cpu-8core-105w",
+      "title": "[Synthetic Test] Ryzen-Class 8-Core 105W Gaming CPU",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - CPU",
+      "sku": "ASM-SYN-CPU-02",
+      "price": "299.00",
+      "quantity": 8,
+      "description": "Clearly labelled synthetic test fixture CPU (not physical hardware). Socket AM5-SYN, 105W modeled design load, DDR5.",
+      "tags": ["assembly-synthetic-fixture", "category:cpu"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynCore 7800X-S",
+        "color": "black",
+        "spec": {
+          "kind": "cpu",
+          "socket": "AM5-SYN",
+          "family": "SYN-7000",
+          "chipsets": ["B650-SYN", "X670-SYN"],
+          "memory_type": "DDR5",
+          "max_memory_gb": 128,
+          "design_load_w": 105
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-cpu-12core-120w",
+      "title": "[Synthetic Test] Ryzen-Class 12-Core 120W Creator CPU",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - CPU",
+      "sku": "ASM-SYN-CPU-03",
+      "price": "429.00",
+      "quantity": 5,
+      "description": "Clearly labelled synthetic test fixture CPU (not physical hardware). Socket AM5-SYN, family SYN-9000, requires updated BIOS on B650-SYN.",
+      "tags": ["assembly-synthetic-fixture", "category:cpu"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynCore 9900X-S",
+        "color": "black",
+        "spec": {
+          "kind": "cpu",
+          "socket": "AM5-SYN",
+          "family": "SYN-9000",
+          "chipsets": ["B650-SYN", "X670-SYN"],
+          "memory_type": "DDR5",
+          "max_memory_gb": 192,
+          "design_load_w": 120
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-cpu-lga-ddr4",
+      "title": "[Synthetic Test] Core-Class 6-Core DDR4 Value CPU",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - CPU",
+      "sku": "ASM-SYN-CPU-04",
+      "price": "159.00",
+      "quantity": 10,
+      "description": "Clearly labelled synthetic test fixture CPU (not physical hardware). Socket LGA-SYN, DDR4, 65W modeled design load.",
+      "tags": ["assembly-synthetic-fixture", "category:cpu"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynCore i5-144S",
+        "color": "black",
+        "spec": {
+          "kind": "cpu",
+          "socket": "LGA-SYN",
+          "family": "SYN-L14",
+          "chipsets": ["B760-SYN"],
+          "memory_type": "DDR4",
+          "max_memory_gb": 128,
+          "design_load_w": 65
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "amd-ryzen-5-7600-manufacturer",
+      "title": "AMD Ryzen 5 7600 (Manufacturer Spec Fixture)",
+      "vendor": "AMD",
+      "productType": "PC Component - CPU",
+      "sku": "MFR-AMD-7600",
+      "price": "229.00",
+      "quantity": 4,
+      "description": "Manufacturer-sourced AM5 specification fixture. Pairing with real motherboards keeps installed BIOS unresolved unless attested.",
+      "tags": ["assembly-manufacturer-fixture", "category:cpu"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "AMD",
+        "model": "Ryzen 5 7600",
+        "spec": {
+          "kind": "cpu",
+          "socket": "AM5",
+          "family": "Ryzen 7000",
+          "chipsets": ["A620", "X670E", "X670", "B650E", "B650", "X870E", "X870", "B840", "B850"],
+          "memory_type": "DDR5",
+          "max_memory_gb": 128
+        },
+        "evidence": [
+          {
+            "kind": "manufacturer",
+            "reference": "Manufacturer product specifications",
+            "url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-mobo-b650-white-wifi",
+      "title": "[Synthetic Test] B650-S White Wi-Fi ATX Motherboard",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Motherboard",
+      "sku": "ASM-SYN-MB-01",
+      "price": "179.00",
+      "quantity": 8,
+      "description": "Clearly labelled synthetic test fixture motherboard (not physical hardware). Installed BIOS SYN-1.2, onboard Wi-Fi, White ATX.",
+      "tags": ["assembly-synthetic-fixture", "category:motherboard", "color:white"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "B650-S Ice Wi-Fi",
+        "color": "white",
+        "spec": {
+          "kind": "motherboard",
+          "socket": "AM5-SYN",
+          "chipset": "B650-SYN",
+          "cpu_families": ["SYN-7000", "SYN-9000"],
+          "installed_bios": "SYN-1.2",
+          "firmware": [
+            {
+              "cpu_manufacturer": "Assembly Test Lab",
+              "cpu_model": "SynCore 5600X-S",
+              "bios": "SYN-1.2",
+              "supported": true,
+              "evidence": {
+                "kind": "test_fixture",
+                "reference": "Assembly synthetic dev-store catalog v1",
+                "checked_at": "2026-11-24T00:00:00Z"
+              }
+            },
+            {
+              "cpu_manufacturer": "Assembly Test Lab",
+              "cpu_model": "SynCore 7800X-S",
+              "bios": "SYN-1.2",
+              "supported": true,
+              "evidence": {
+                "kind": "test_fixture",
+                "reference": "Assembly synthetic dev-store catalog v1",
+                "checked_at": "2026-11-24T00:00:00Z"
+              }
+            },
+            {
+              "cpu_manufacturer": "Assembly Test Lab",
+              "cpu_model": "SynCore 9900X-S",
+              "bios": "SYN-1.5",
+              "supported": true,
+              "evidence": {
+                "kind": "test_fixture",
+                "reference": "Assembly synthetic dev-store catalog v1",
+                "checked_at": "2026-11-24T00:00:00Z"
+              }
+            }
+          ],
+          "memory_type": "DDR5",
+          "memory_module_type": "UDIMM",
+          "max_memory_gb": 128,
+          "memory_slots": 4,
+          "wifi": true,
+          "form_factor": "ATX",
+          "storage_ports": [
+            { "interface": "PCIe-NVMe", "form_factor": "M.2-2280", "usable_with_primary_gpu": true }
+          ],
+          "power_connectors": { "ATX24": 1, "EPS8": 1 }
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-mobo-b650-black-matx",
+      "title": "[Synthetic Test] B650-M Value Micro-ATX Motherboard (No Wi-Fi)",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Motherboard",
+      "sku": "ASM-SYN-MB-02",
+      "price": "129.00",
+      "quantity": 10,
+      "description": "Clearly labelled synthetic test fixture motherboard (not physical hardware). Installed BIOS SYN-1.2, no onboard Wi-Fi, mATX.",
+      "tags": ["assembly-synthetic-fixture", "category:motherboard", "color:black"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "B650-M Core",
+        "color": "black",
+        "spec": {
+          "kind": "motherboard",
+          "socket": "AM5-SYN",
+          "chipset": "B650-SYN",
+          "cpu_families": ["SYN-7000"],
+          "installed_bios": "SYN-1.2",
+          "firmware": [
+            {
+              "cpu_manufacturer": "Assembly Test Lab",
+              "cpu_model": "SynCore 5600X-S",
+              "bios": "SYN-1.2",
+              "supported": true,
+              "evidence": {
+                "kind": "test_fixture",
+                "reference": "Assembly synthetic dev-store catalog v1",
+                "checked_at": "2026-11-24T00:00:00Z"
+              }
+            },
+            {
+              "cpu_manufacturer": "Assembly Test Lab",
+              "cpu_model": "SynCore 7800X-S",
+              "bios": "SYN-1.2",
+              "supported": true,
+              "evidence": {
+                "kind": "test_fixture",
+                "reference": "Assembly synthetic dev-store catalog v1",
+                "checked_at": "2026-11-24T00:00:00Z"
+              }
+            }
+          ],
+          "memory_type": "DDR5",
+          "memory_module_type": "UDIMM",
+          "max_memory_gb": 128,
+          "memory_slots": 4,
+          "wifi": false,
+          "form_factor": "mATX",
+          "storage_ports": [
+            { "interface": "PCIe-NVMe", "form_factor": "M.2-2280", "usable_with_primary_gpu": true }
+          ],
+          "power_connectors": { "ATX24": 1, "EPS8": 1 }
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-mobo-x670-white-pro",
+      "title": "[Synthetic Test] X670-S Pro White Wi-Fi ATX Motherboard",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Motherboard",
+      "sku": "ASM-SYN-MB-03",
+      "price": "249.00",
+      "quantity": 6,
+      "description": "Clearly labelled synthetic test fixture motherboard (not physical hardware). Installed BIOS SYN-2.0 supporting SYN-7000 and SYN-9000.",
+      "tags": ["assembly-synthetic-fixture", "category:motherboard", "color:white"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "X670-S Creator White",
+        "color": "white",
+        "spec": {
+          "kind": "motherboard",
+          "socket": "AM5-SYN",
+          "chipset": "X670-SYN",
+          "cpu_families": ["SYN-7000", "SYN-9000"],
+          "installed_bios": "SYN-2.0",
+          "firmware": [
+            {
+              "cpu_manufacturer": "Assembly Test Lab",
+              "cpu_model": "SynCore 5600X-S",
+              "bios": "SYN-2.0",
+              "supported": true,
+              "evidence": {
+                "kind": "test_fixture",
+                "reference": "Assembly synthetic dev-store catalog v1",
+                "checked_at": "2026-11-24T00:00:00Z"
+              }
+            },
+            {
+              "cpu_manufacturer": "Assembly Test Lab",
+              "cpu_model": "SynCore 7800X-S",
+              "bios": "SYN-2.0",
+              "supported": true,
+              "evidence": {
+                "kind": "test_fixture",
+                "reference": "Assembly synthetic dev-store catalog v1",
+                "checked_at": "2026-11-24T00:00:00Z"
+              }
+            },
+            {
+              "cpu_manufacturer": "Assembly Test Lab",
+              "cpu_model": "SynCore 9900X-S",
+              "bios": "SYN-2.0",
+              "supported": true,
+              "evidence": {
+                "kind": "test_fixture",
+                "reference": "Assembly synthetic dev-store catalog v1",
+                "checked_at": "2026-11-24T00:00:00Z"
+              }
+            }
+          ],
+          "memory_type": "DDR5",
+          "memory_module_type": "UDIMM",
+          "max_memory_gb": 192,
+          "memory_slots": 4,
+          "wifi": true,
+          "form_factor": "ATX",
+          "storage_ports": [
+            { "interface": "PCIe-NVMe", "form_factor": "M.2-2280", "usable_with_primary_gpu": true }
+          ],
+          "power_connectors": { "ATX24": 1, "EPS8": 2 }
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-mobo-b760-ddr4-wifi",
+      "title": "[Synthetic Test] B760-S DDR4 Wi-Fi Micro-ATX Motherboard",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Motherboard",
+      "sku": "ASM-SYN-MB-04",
+      "price": "139.00",
+      "quantity": 7,
+      "description": "Clearly labelled synthetic test fixture motherboard (not physical hardware). Socket LGA-SYN, DDR4, onboard Wi-Fi.",
+      "tags": ["assembly-synthetic-fixture", "category:motherboard", "color:black"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "B760-S Pro Wi-Fi",
+        "color": "black",
+        "spec": {
+          "kind": "motherboard",
+          "socket": "LGA-SYN",
+          "chipset": "B760-SYN",
+          "cpu_families": ["SYN-L14"],
+          "installed_bios": "SYN-L1",
+          "firmware": [
+            {
+              "cpu_manufacturer": "Assembly Test Lab",
+              "cpu_model": "SynCore i5-144S",
+              "bios": "SYN-L1",
+              "supported": true,
+              "evidence": {
+                "kind": "test_fixture",
+                "reference": "Assembly synthetic dev-store catalog v1",
+                "checked_at": "2026-11-24T00:00:00Z"
+              }
+            }
+          ],
+          "memory_type": "DDR4",
+          "memory_module_type": "UDIMM",
+          "max_memory_gb": 128,
+          "memory_slots": 4,
+          "wifi": true,
+          "form_factor": "mATX",
+          "storage_ports": [
+            { "interface": "PCIe-NVMe", "form_factor": "M.2-2280", "usable_with_primary_gpu": true }
+          ],
+          "power_connectors": { "ATX24": 1, "EPS8": 1 }
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "msi-pro-b650-p-wifi-manufacturer",
+      "title": "MSI PRO B650-P WIFI (Manufacturer Spec Fixture)",
+      "vendor": "MSI",
+      "productType": "PC Component - Motherboard",
+      "sku": "MFR-MSI-B650P",
+      "price": "199.00",
+      "quantity": 3,
+      "description": "Manufacturer-sourced AM5 specification fixture. Installed BIOS version is intentionally unresolved.",
+      "tags": ["assembly-manufacturer-fixture", "category:motherboard"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "MSI",
+        "model": "PRO B650-P WIFI",
+        "spec": {
+          "kind": "motherboard",
+          "socket": "AM5",
+          "chipset": "B650",
+          "cpu_families": ["Ryzen 9000", "Ryzen 8000", "Ryzen 7000"],
+          "memory_type": "DDR5",
+          "max_memory_gb": 256,
+          "memory_slots": 4,
+          "wifi": true,
+          "form_factor": "ATX"
+        },
+        "evidence": [
+          {
+            "kind": "manufacturer",
+            "reference": "Manufacturer product specifications",
+            "url": "https://www.msi.com/Motherboard/PRO-B650-P-WIFI/Specification",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-ram-16gb-ddr5-black",
+      "title": "[Synthetic Test] 16 GB (2x8GB) DDR5-5600 Black Memory Kit",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Memory",
+      "sku": "ASM-SYN-RAM-01",
+      "price": "59.00",
+      "quantity": 12,
+      "description": "Clearly labelled synthetic test fixture memory kit (not physical hardware). 2x8GB DDR5 UDIMM, 35mm height.",
+      "tags": ["assembly-synthetic-fixture", "category:memory", "color:black"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynMem 16G-D5",
+        "color": "black",
+        "spec": {
+          "kind": "memory",
+          "memory_type": "DDR5",
+          "module_type": "UDIMM",
+          "modules": 2,
+          "gb_per_module": 8,
+          "height_mm": 35
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-ram-32gb-ddr5-white",
+      "title": "[Synthetic Test] 32 GB (2x16GB) DDR5-6000 White Memory Kit",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Memory",
+      "sku": "ASM-SYN-RAM-02",
+      "price": "109.00",
+      "quantity": 10,
+      "description": "Clearly labelled synthetic test fixture memory kit (not physical hardware). 2x16GB DDR5 UDIMM, 38mm height, White.",
+      "tags": ["assembly-synthetic-fixture", "category:memory", "color:white"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynMem 32G-D5 Ice",
+        "color": "white",
+        "spec": {
+          "kind": "memory",
+          "memory_type": "DDR5",
+          "module_type": "UDIMM",
+          "modules": 2,
+          "gb_per_module": 16,
+          "height_mm": 38
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-ram-32gb-ddr5-tall-white",
+      "title": "[Synthetic Test] 32 GB (2x16GB) DDR5-6400 Tall White Memory Kit",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Memory",
+      "sku": "ASM-SYN-RAM-03",
+      "price": "124.00",
+      "quantity": 8,
+      "description": "Clearly labelled synthetic test fixture memory kit (not physical hardware). 48mm tall heatspreader.",
+      "tags": ["assembly-synthetic-fixture", "category:memory", "color:white"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynMem 32G-D5 Tall",
+        "color": "white",
+        "spec": {
+          "kind": "memory",
+          "memory_type": "DDR5",
+          "module_type": "UDIMM",
+          "modules": 2,
+          "gb_per_module": 16,
+          "height_mm": 48
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-ram-32gb-ddr4-black",
+      "title": "[Synthetic Test] 32 GB (2x16GB) DDR4-3200 Black Memory Kit",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Memory",
+      "sku": "ASM-SYN-RAM-04",
+      "price": "74.00",
+      "quantity": 9,
+      "description": "Clearly labelled synthetic test fixture memory kit (not physical hardware). DDR4 UDIMM, 34mm height.",
+      "tags": ["assembly-synthetic-fixture", "category:memory", "color:black"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynMem 32G-D4",
+        "color": "black",
+        "spec": {
+          "kind": "memory",
+          "memory_type": "DDR4",
+          "module_type": "UDIMM",
+          "modules": 2,
+          "gb_per_module": 16,
+          "height_mm": 34
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-gpu-compact-8gb",
+      "title": "[Synthetic Test] Compact 8GB Gaming GPU (240mm)",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - GPU",
+      "sku": "ASM-SYN-GPU-01",
+      "price": "299.00",
+      "quantity": 8,
+      "description": "Clearly labelled synthetic test fixture GPU (not physical hardware). 240mm length, 2 slots, 160W modeled design load.",
+      "tags": ["assembly-synthetic-fixture", "category:gpu", "color:black"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynForce 406-S",
+        "color": "black",
+        "spec": {
+          "kind": "gpu",
+          "length_mm": 240,
+          "occupied_slots": 2,
+          "design_load_w": 160,
+          "power_connectors": { "PCIe8": 1 }
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-gpu-white-12gb",
+      "title": "[Synthetic Test] White 12GB 1440p Gaming GPU (295mm)",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - GPU",
+      "sku": "ASM-SYN-GPU-02",
+      "price": "449.00",
+      "quantity": 6,
+      "description": "Clearly labelled synthetic test fixture GPU (not physical hardware). White triple-fan 295mm, 3 slots, 220W modeled design load.",
+      "tags": ["assembly-synthetic-fixture", "category:gpu", "color:white"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynForce 407-S White",
+        "color": "white",
+        "spec": {
+          "kind": "gpu",
+          "length_mm": 295,
+          "occupied_slots": 3,
+          "design_load_w": 220,
+          "power_connectors": { "PCIe8": 2 }
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-gpu-white-16gb-long",
+      "title": "[Synthetic Test] Flagship White 16GB GPU (335mm)",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - GPU",
+      "sku": "ASM-SYN-GPU-03",
+      "price": "699.00",
+      "quantity": 4,
+      "description": "Clearly labelled synthetic test fixture GPU (not physical hardware). 335mm length, 3 slots, 300W modeled design load, 3x PCIe8.",
+      "tags": ["assembly-synthetic-fixture", "category:gpu", "color:white"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynForce 408-S Glacier",
+        "color": "white",
+        "spec": {
+          "kind": "gpu",
+          "length_mm": 335,
+          "occupied_slots": 3,
+          "design_load_w": 300,
+          "power_connectors": { "PCIe8": 3 }
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-gpu-out-of-stock",
+      "title": "[Synthetic Test] Out-of-Stock Gaming GPU (280mm)",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - GPU",
+      "sku": "ASM-SYN-GPU-OOS",
+      "price": "349.00",
+      "quantity": 0,
+      "description": "Clearly labelled synthetic test fixture GPU with zero stock to test availability enforcement.",
+      "tags": ["assembly-synthetic-fixture", "category:gpu"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynForce 406Ti-S OOS",
+        "color": "black",
+        "spec": {
+          "kind": "gpu",
+          "length_mm": 280,
+          "occupied_slots": 2,
+          "design_load_w": 180,
+          "power_connectors": { "PCIe8": 1 }
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-ssd-1tb-nvme",
+      "title": "[Synthetic Test] 1 TB PCIe NVMe M.2-2280 SSD",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Storage",
+      "sku": "ASM-SYN-SSD-01",
+      "price": "69.00",
+      "quantity": 15,
+      "description": "Clearly labelled synthetic test fixture NVMe SSD (not physical hardware). Board-powered M.2-2280.",
+      "tags": ["assembly-synthetic-fixture", "category:storage"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynDrive 1TB-NVMe",
+        "spec": {
+          "kind": "storage",
+          "interface": "PCIe-NVMe",
+          "form_factor": "M.2-2280",
+          "capacity_gb": 1000,
+          "power_source": "board"
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-ssd-2tb-nvme",
+      "title": "[Synthetic Test] 2 TB PCIe NVMe M.2-2280 SSD",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Storage",
+      "sku": "ASM-SYN-SSD-02",
+      "price": "129.00",
+      "quantity": 10,
+      "description": "Clearly labelled synthetic test fixture NVMe SSD (not physical hardware). 2000 GB board-powered M.2-2280.",
+      "tags": ["assembly-synthetic-fixture", "category:storage"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynDrive 2TB-NVMe",
+        "spec": {
+          "kind": "storage",
+          "interface": "PCIe-NVMe",
+          "form_factor": "M.2-2280",
+          "capacity_gb": 2000,
+          "power_source": "board"
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-ssd-external-4tb",
+      "title": "[Synthetic Test] 4 TB External USB-C SSD (Out-of-Profile)",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Storage",
+      "sku": "ASM-SYN-SSD-EXT",
+      "price": "229.00",
+      "quantity": 5,
+      "description": "Clearly labelled synthetic test fixture external drive to verify out-of-profile power_source handling.",
+      "tags": ["assembly-synthetic-fixture", "category:storage"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynDrive 4TB-Ext",
+        "spec": {
+          "kind": "storage",
+          "interface": "USB-C",
+          "form_factor": "External",
+          "capacity_gb": 4000,
+          "power_source": "external"
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-psu-550w-atx",
+      "title": "[Synthetic Test] 550W Bronze ATX Power Supply",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - PSU",
+      "sku": "ASM-SYN-PSU-01",
+      "price": "59.00",
+      "quantity": 10,
+      "description": "Clearly labelled synthetic test fixture PSU (not physical hardware). 550W continuous, 1x PCIe8.",
+      "tags": ["assembly-synthetic-fixture", "category:psu", "color:black"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynVolt 550B",
+        "color": "black",
+        "spec": {
+          "kind": "psu",
+          "form_factor": "ATX",
+          "continuous_w": 550,
+          "connectors": { "ATX24": 1, "EPS8": 1, "PCIe8": 1 }
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-psu-650w-white-atx",
+      "title": "[Synthetic Test] 650W Gold White ATX Power Supply",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - PSU",
+      "sku": "ASM-SYN-PSU-02",
+      "price": "89.00",
+      "quantity": 9,
+      "description": "Clearly labelled synthetic test fixture PSU (not physical hardware). 650W continuous, White ATX, 2x PCIe8.",
+      "tags": ["assembly-synthetic-fixture", "category:psu", "color:white"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynVolt 650G Ice",
+        "color": "white",
+        "spec": {
+          "kind": "psu",
+          "form_factor": "ATX",
+          "continuous_w": 650,
+          "connectors": { "ATX24": 1, "EPS8": 1, "PCIe8": 2 }
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-psu-850w-white-atx",
+      "title": "[Synthetic Test] 850W Gold White ATX Power Supply",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - PSU",
+      "sku": "ASM-SYN-PSU-03",
+      "price": "129.00",
+      "quantity": 7,
+      "description": "Clearly labelled synthetic test fixture PSU (not physical hardware). 850W continuous, White ATX, 2x EPS8, 3x PCIe8.",
+      "tags": ["assembly-synthetic-fixture", "category:psu", "color:white"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynVolt 850G Ice",
+        "color": "white",
+        "spec": {
+          "kind": "psu",
+          "form_factor": "ATX",
+          "continuous_w": 850,
+          "connectors": { "ATX24": 1, "EPS8": 2, "PCIe8": 3 }
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-psu-750w-sfx",
+      "title": "[Synthetic Test] 750W Gold SFX Power Supply",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - PSU",
+      "sku": "ASM-SYN-PSU-04",
+      "price": "119.00",
+      "quantity": 6,
+      "description": "Clearly labelled synthetic test fixture PSU (not physical hardware). 750W continuous, SFX form factor.",
+      "tags": ["assembly-synthetic-fixture", "category:psu", "color:black"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynVolt 750SFX",
+        "color": "black",
+        "spec": {
+          "kind": "psu",
+          "form_factor": "SFX",
+          "continuous_w": 750,
+          "connectors": { "ATX24": 1, "EPS8": 1, "PCIe8": 2 }
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-case-compact-matx-black",
+      "title": "[Synthetic Test] Compact Mesh Micro-ATX Black Case",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Case",
+      "sku": "ASM-SYN-CASE-01",
+      "price": "69.00",
+      "quantity": 8,
+      "description": "Clearly labelled synthetic test fixture case (not physical hardware). mATX only, 270mm GPU max, 155mm cooler max.",
+      "tags": ["assembly-synthetic-fixture", "category:case", "color:black"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynShell M1 Black",
+        "color": "black",
+        "spec": {
+          "kind": "case",
+          "board_form_factors": ["mATX"],
+          "psu_form_factors": ["ATX", "SFX"],
+          "gpu_length_mm": 270,
+          "gpu_slots": 3,
+          "cooler_height_mm": 155
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-case-airflow-white-atx",
+      "title": "[Synthetic Test] Airflow White ATX Mid-Tower Case",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Case",
+      "sku": "ASM-SYN-CASE-02",
+      "price": "99.00",
+      "quantity": 9,
+      "description": "Clearly labelled synthetic test fixture case (not physical hardware). ATX/mATX, 320mm GPU max, 165mm cooler max, White.",
+      "tags": ["assembly-synthetic-fixture", "category:case", "color:white"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynShell Flow White",
+        "color": "white",
+        "spec": {
+          "kind": "case",
+          "board_form_factors": ["ATX", "mATX"],
+          "psu_form_factors": ["ATX"],
+          "gpu_length_mm": 320,
+          "gpu_slots": 3,
+          "cooler_height_mm": 165
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-case-panorama-white-atx",
+      "title": "[Synthetic Test] Full-Tower Panorama White ATX Case",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Case",
+      "sku": "ASM-SYN-CASE-03",
+      "price": "149.00",
+      "quantity": 5,
+      "description": "Clearly labelled synthetic test fixture case (not physical hardware). ATX/mATX, 380mm GPU max, 4 slots, 175mm cooler max, White.",
+      "tags": ["assembly-synthetic-fixture", "category:case", "color:white"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynShell Panorama White",
+        "color": "white",
+        "spec": {
+          "kind": "case",
+          "board_form_factors": ["ATX", "mATX"],
+          "psu_form_factors": ["ATX"],
+          "gpu_length_mm": 380,
+          "gpu_slots": 4,
+          "cooler_height_mm": 175
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-case-sfx-cube-white",
+      "title": "[Synthetic Test] Mini-Cube SFX White Micro-ATX Case",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Case",
+      "sku": "ASM-SYN-CASE-04",
+      "price": "89.00",
+      "quantity": 6,
+      "description": "Clearly labelled synthetic test fixture case (not physical hardware). mATX, SFX PSU only, 300mm GPU max.",
+      "tags": ["assembly-synthetic-fixture", "category:case", "color:white"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynShell Cube White",
+        "color": "white",
+        "spec": {
+          "kind": "case",
+          "board_form_factors": ["mATX"],
+          "psu_form_factors": ["SFX"],
+          "gpu_length_mm": 300,
+          "gpu_slots": 3,
+          "cooler_height_mm": 150
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-cooler-compact-air",
+      "title": "[Synthetic Test] Compact Tower Air Cooler (148mm)",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Cooler",
+      "sku": "ASM-SYN-CLR-01",
+      "price": "34.00",
+      "quantity": 12,
+      "description": "Clearly labelled synthetic test fixture air cooler (not physical hardware). 148mm height, 40mm RAM clearance.",
+      "tags": ["assembly-synthetic-fixture", "category:cooler", "color:black"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynChill 120S",
+        "color": "black",
+        "spec": {
+          "kind": "cooler",
+          "cooling": "air",
+          "sockets": ["AM5-SYN", "LGA-SYN"],
+          "height_mm": 148,
+          "ram_clearance_mm": 40
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-cooler-dual-white-air",
+      "title": "[Synthetic Test] Dual-Tower White Air Cooler (160mm)",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Cooler",
+      "sku": "ASM-SYN-CLR-02",
+      "price": "59.00",
+      "quantity": 9,
+      "description": "Clearly labelled synthetic test fixture air cooler (not physical hardware). 160mm height, 49mm RAM clearance, White.",
+      "tags": ["assembly-synthetic-fixture", "category:cooler", "color:white"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynChill Dual Ice",
+        "color": "white",
+        "spec": {
+          "kind": "cooler",
+          "cooling": "air",
+          "sockets": ["AM5-SYN", "LGA-SYN"],
+          "height_mm": 160,
+          "ram_clearance_mm": 49
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-cooler-liquid-240-white",
+      "title": "[Synthetic Test] 240mm Liquid AIO Cooler (Out-of-Profile)",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Component - Cooler",
+      "sku": "ASM-SYN-CLR-LIQ",
+      "price": "109.00",
+      "quantity": 6,
+      "description": "Clearly labelled synthetic test fixture liquid cooler to verify out-of-profile cooling exclusion.",
+      "tags": ["assembly-synthetic-fixture", "category:cooler", "color:white"],
+      "mapping": {
+        "schema_version": "1",
+        "manufacturer": "Assembly Test Lab",
+        "model": "SynChill 240 AIO",
+        "color": "white",
+        "spec": {
+          "kind": "cooler",
+          "cooling": "liquid",
+          "sockets": ["AM5-SYN", "LGA-SYN"],
+          "height_mm": 55,
+          "ram_clearance_mm": 60
+        },
+        "evidence": [
+          {
+            "kind": "test_fixture",
+            "reference": "Assembly synthetic dev-store catalog v1",
+            "checked_at": "2026-11-24T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "handle": "asm-syn-unmapped-cable-kit",
+      "title": "[Synthetic Test] Braided PSU Cable Kit (Unmapped)",
+      "vendor": "Assembly Test Lab",
+      "productType": "PC Accessory",
+      "sku": "ASM-SYN-ACC-01",
+      "price": "24.00",
+      "quantity": 15,
+      "description": "Unmapped synthetic test accessory without custom.assembly_hardware metafield.",
+      "tags": ["assembly-synthetic-fixture"],
+      "mapping": null
+    }
+  ]
+}
