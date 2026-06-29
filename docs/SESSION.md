@@ -2,7 +2,7 @@
 
 | Milestone | Acceptance gate | Progress |
 | --- | --- | --- |
-| 0 • Foundation | Local engine, database, official embedded app, checks and CI configuration | Passed locally, remote CI pending |
+| 0 • Foundation | Local engine, database, official embedded app, checks and CI configuration | Local checks and hosted CI validated |
 | 1 • Hardware data and compatibility | Evidence-backed rules across eight categories with unknown-data coverage | Two bounded profiles implemented. Radiators and complex layouts outstanding. |
 | 2 • Optimization | Independently verified CP-SAT results match bounded exhaustive enumeration | Implemented for both profiles, 512-variant input cap. |
 | 3 • Intent | Structured extraction, clarification, evaluation and offline form | Engine and provider adapter implemented. Live evaluation and shopper UI pending. |
@@ -11,13 +11,13 @@
 | 6 • Evaluation | Reproducible correctness, failure and performance measurements | Pending |
 | 7 • Release | Clean setup, storefront demo and deployment review | Pending |
 
-Milestones record real implementation order. No remote is configured. See the commit log for genuine implementation dates.
+Milestones record real implementation order. The private origin is abishekp123/assembly. See the commit log for genuine implementation dates.
 
 ## Foundation validation
 
 PostgreSQL 17 and FastAPI started through Compose. Alembic upgrade was repeatable. Both probes returned HTTP 200, the offline run passed two tests, and the real database profile passed one. Ruff and strict mypy passed. The official Shopify scaffold passed npm ci, Prisma generation, ESLint, TypeScript and production bundling. An isolated launch using dummy local app settings returned its HTTP 200 login page. Authenticated installation requires a linked development app and store.
 
-Shopify CLI 5.1.0 is available inside the app environment. The Codex marketplace did not list the toolkit plugin. Installed the official standalone skill from Shopify commit 0388268a61051d1e8400996a58b0e3590c1e1500. Used its documentation search, validated the app home components and checked both lifecycle topics against its 2026-10 Admin schema. The GitHub Actions workflow has local equivalents. No hosted workflow run is available.
+Shopify CLI 5.1.0 is available inside the app environment. The Codex marketplace did not list the toolkit plugin. Installed the official standalone skill from Shopify commit 0388268a61051d1e8400996a58b0e3590c1e1500. Used its documentation search, validated the app home components and checked both lifecycle topics against its 2026-10 Admin schema. The GitHub Actions workflow has local equivalents. Hosted runs are tracked in PROGRESS.md.
 
 ## Hardware milestone
 
@@ -32,3 +32,7 @@ Implemented one-worker CP-SAT selection with configurable objectives, three dist
 Added provider-independent review drafts, a deterministic parser, an explicit live-only OpenAI Structured Outputs adapter and a structured request form through local OpenAPI. The HTTP contract accepts ordinary JSON for intent, verification and optimization. Request bodies are bounded and validation errors omit raw values. External calls require the intent CLI live flag. Catalog text and Shopify credentials never enter the extraction prompt.
 
 The offline suite passed 79 tests, including eight original extraction briefs, provider failure/usage tests with HTTP mocks and normal HTTP entry-point tests. These fixtures measure parser behavior only. OpenAI accuracy and billing have not been measured. A dedicated shopper form and authenticated storefront flow are still pending.
+
+## July milestone • PostgreSQL timestamp regression
+
+Confirmed that SQLAlchemy does not recognize the named parameter in a postfix-cast expression. Explicit CAST expressions now bind all three timestamps. PostgreSQL tests cover atomic publication and replay, tenant isolation, old/new/null webhook times and BIOS attestation edits, preservation and clearing. Local database and gateway credentials were rotated in place. The existing PostgreSQL volume was retained. See PROGRESS.md for current validation and live commerce state.

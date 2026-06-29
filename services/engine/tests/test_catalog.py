@@ -217,6 +217,30 @@ def test_shop_configure_overrides_and_cart_revalidation() -> None:
                 == 409
             )
 
+            # Saving unrelated exclusion changes must preserve the evidence time.
+            board = next(
+                v["variant_gid"]
+                for v in synthetic_desktop_batch(ticket)["variants"]
+                if json.loads(v["mapping_json"])["spec"]["kind"] == "motherboard"
+            )
+            route = f"/internal/shops/{shop_a}/catalog/overrides"
+            fields = {
+                "variant_gid": board,
+                "excluded": False,
+                "installed_bios": "test-bios",
+                "attestation_note": "Physical inspection test fixture",
+            }
+            first = client.post(route, json=fields)
+            assert first.status_code == 200
+            stamped = first.json()["attested_at"]
+            assert stamped is not None
+            saved = client.post(route, json=fields | {"excluded": True})
+            assert saved.status_code == 200 and saved.json()["attested_at"] == stamped
+            cleared = client.post(route, json={"variant_gid": board, "excluded": False})
+            assert cleared.status_code == 200
+            assert cleared.json()["attested_at"] is None
+            assert cleared.json()["installed_bios"] is None
+
             # Configure Shop A.
             cfg = client.post(
                 f"/internal/shops/{shop_a}/configure",
