@@ -36,3 +36,7 @@ The offline suite passed 79 tests, including eight original extraction briefs, p
 ## July milestone • PostgreSQL timestamp regression
 
 Confirmed that SQLAlchemy does not recognize the named parameter in a postfix-cast expression. Explicit CAST expressions now bind all three timestamps. PostgreSQL tests cover atomic publication and replay, tenant isolation, old/new/null webhook times and BIOS attestation edits, preservation and clearing. Local database and gateway credentials were rotated in place. The existing PostgreSQL volume was retained. See PROGRESS.md for current validation and live commerce state.
+
+## July milestone • Live development seeding
+
+Verified the designated development shop GID and organization 249916062 with Shopify CLI. Its base currency is USD. The dry run identified 33 creates. All 32 technical mappings passed the engine schema. Seeded 33 tagged products with tracked variants and published them to Online Store. A read transport failure interrupted the initial run after three products. Reconciliation by handle and SKU reused those three, created the other 30 and preserved IDs. A full repeat reported 33 unchanged with zero writes. Read retry is bounded. Ambiguous writes require a fresh lookup. Unrelated handle collisions fail closed.
