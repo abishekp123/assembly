@@ -11,10 +11,10 @@ automatically_update_urls_on_dev = true
 redirect_urls = ["https://example.com/auth/callback"]
 
 [access_scopes]
-scopes = "read_products,read_inventory"
+scopes = "read_products,read_inventory,read_publications,write_app_proxy"
 
 [app_proxy]
-url = "https://example.com/proxy"
+url = "/proxy"
 subpath = "assembly"
 prefix = "apps"
 

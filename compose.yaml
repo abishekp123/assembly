@@ -5,7 +5,8 @@ x-engine: &engine
     target: base
   environment:
     ASSEMBLY_GATEWAY_TOKEN: ${ASSEMBLY_GATEWAY_TOKEN:-}
-    ASSEMBLY_ALLOW_SYNTHETIC_CATALOG: ${ASSEMBLY_ALLOW_SYNTHETIC_CATALOG:-true}
+    ASSEMBLY_ALLOW_SYNTHETIC_CATALOG: ${ASSEMBLY_ALLOW_SYNTHETIC_CATALOG:-false}
+    ASSEMBLY_SYNTHETIC_SHOP: ${ASSEMBLY_SYNTHETIC_SHOP:-}
     DATABASE_URL: postgresql+psycopg://assembly:${POSTGRES_PASSWORD:?set a local hex password}@db/assembly
 services:
   db:

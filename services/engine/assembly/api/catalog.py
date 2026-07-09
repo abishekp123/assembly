@@ -132,7 +132,7 @@ def publish(
     db: Database,
 ) -> dict[str, object]:
     try:
-        allow_synthetic = bool(getattr(request.app.state, "allow_synthetic", False))
+        allow_synthetic = request.app.state.synthetic_shop == shop
         snapshot = normalize(shop, batch, allow_synthetic=allow_synthetic)
         catalog.publish(db, shop, batch.ticket, snapshot)
     except catalog.Superseded as exc:

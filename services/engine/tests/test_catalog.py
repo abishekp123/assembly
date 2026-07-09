@@ -197,14 +197,16 @@ def test_shop_configure_overrides_and_cart_revalidation() -> None:
     shop_a = f"test-{uuid4().hex}.myshopify.com"
     shop_b = f"test-{uuid4().hex}.myshopify.com"
     with TestClient(
-        create_app(Settings(url, "test-gateway", allow_synthetic_catalog=True)),
+        create_app(
+            Settings(url, "test-gateway", allow_synthetic_catalog=True, synthetic_shop=shop_a)
+        ),
         headers={"Authorization": "Bearer test-gateway"},
     ) as client:
         try:
             ticket = client.post(f"/internal/shops/{shop_a}/catalog/begin").json()["ticket"]
             pub = client.post(
                 f"/internal/shops/{shop_a}/catalog/publish",
-                json=synthetic_desktop_batch(ticket),
+                json=synthetic_desktop_batch(ticket, observed_at=datetime.now(UTC).isoformat()),
             )
             assert pub.status_code == 200
             assert pub.json()["synthetic"] == 8
@@ -240,6 +242,14 @@ def test_shop_configure_overrides_and_cart_revalidation() -> None:
             assert cleared.status_code == 200
             assert cleared.json()["attested_at"] is None
             assert cleared.json()["installed_bios"] is None
+
+            # A different tenant cannot opt into the fixture policy via its input.
+            other_ticket = client.post(f"/internal/shops/{shop_b}/catalog/begin").json()["ticket"]
+            other = client.post(
+                f"/internal/shops/{shop_b}/catalog/publish",
+                json=synthetic_desktop_batch(other_ticket),
+            )
+            assert other.status_code == 200 and other.json()["mapped"] == 0
 
             # Configure Shop A.
             cfg = client.post(
@@ -319,5 +329,11 @@ def test_shop_configure_overrides_and_cart_revalidation() -> None:
             assert cfg_excluded.status_code == 200
             assert cfg_excluded.json()["status"] == "infeasible"
             assert cfg_excluded.json()["solutions"] == []
+            stale = client.post(
+                f"/internal/shops/{shop_a}/catalog/invalidate", headers={"event-id": "stale"}
+            )
+            assert stale.status_code == 200
+            assert client.post(f"/internal/shops/{shop_a}/configure", json={}).status_code == 409
         finally:
             client.delete(f"/internal/shops/{shop_a}/catalog")
+            client.delete(f"/internal/shops/{shop_b}/catalog")

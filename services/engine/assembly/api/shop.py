@@ -1,10 +1,11 @@
 from collections import defaultdict
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from typing import Annotated
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import BeforeValidator, Field
+from pydantic import BeforeValidator, Field, ValidationError
 
 from assembly.api.configuration import wire_model
 from assembly.api.deps import Database, authorize
@@ -135,16 +136,30 @@ def shop_intent(request: Request, shop: Shop, prompt: Prompt) -> Interpretation:
     return interpret(prompt, None)
 
 
-@router.post("/configure")
-def shop_configure(
-    shop: Shop,
-    body: Annotated[ConfigureRequest, BeforeValidator(wire_model(ConfigureRequest))],
-    db: Database,
-) -> dict[str, object]:
+def current_catalog(request: Request, shop: Shop, db: Database) -> catalog.LoadedCatalog:
     try:
         loaded = catalog.load_catalog(db, shop)
     except catalog.CatalogUnavailable as exc:
         raise HTTPException(409, "No catalog snapshot published for this shop") from exc
+    if (
+        loaded.dirty
+        or loaded.observed_at is None
+        or (datetime.now(UTC) - loaded.observed_at > timedelta(minutes=30))
+    ):
+        raise HTTPException(409, "Catalog is stale. Reconcile the shop before configuring a build.")
+    if loaded.catalog.synthetic and request.app.state.synthetic_shop != shop:
+        raise HTTPException(409, "Reconcile under the current synthetic inventory policy.")
+    return loaded
+
+
+@router.post("/configure")
+def shop_configure(
+    request: Request,
+    shop: Shop,
+    body: Annotated[ConfigureRequest, BeforeValidator(wire_model(ConfigureRequest))],
+    db: Database,
+) -> dict[str, object]:
+    loaded = current_catalog(request, shop, db)
 
     effective_parts = tuple(
         catalog.apply_override(part, loaded.overrides.get(part.id)) for part in loaded.catalog.parts
@@ -189,15 +204,18 @@ def shop_configure(
         else body.strategy
     )
 
-    search = Search(
-        profile=body.profile,
-        requirements=requirements,
-        catalog=effective_parts,
-        strategy=strategy,
-        preferred_ids=frozenset(preferred_ids),
-        limit=body.limit,
-        time_limit_s=body.time_limit_s,
-    )
+    try:
+        search = Search(
+            profile=body.profile,
+            requirements=requirements,
+            catalog=effective_parts,
+            strategy=strategy,
+            preferred_ids=frozenset(preferred_ids),
+            limit=body.limit,
+            time_limit_s=body.time_limit_s,
+        )
+    except ValidationError as exc:
+        raise HTTPException(422, "Requirements do not match the selected profile") from exc
     result = optimize(search)
 
     categories = PLATFORM if body.profile == "platform-v1" else DESKTOP
@@ -212,8 +230,26 @@ def shop_configure(
         else ("infeasible" if result.search_status == "infeasible" else result.search_status)
     )
 
+    gaps = []
+    if not result.solutions and result.search_status == "infeasible":
+        pinned = tuple(
+            part for part in effective_parts if body.locked.get(part.spec.kind) == part.id
+        )
+        partial = evaluate(Build(profile=body.profile, requirements=requirements, parts=pinned))
+        gaps = [
+            check
+            for check in partial.checks
+            if check.outcome == "unknown" and not check.code.startswith("requirement.budget")
+        ]
+        if gaps and all(
+            c.outcome != "incompatible" or c.code.startswith("slot.") for c in partial.checks
+        ):
+            # Infeasibility of the verified model does not settle physical compatibility.
+            overall_status = "unknown"
+
     return {
         "shop": shop,
+        "verification_gaps": [c.model_dump(mode="json") for c in gaps],
         "catalog_state": "stale" if loaded.dirty else "published",
         "currency": loaded.catalog.currency,
         "updated_at": loaded.updated_at,
@@ -228,14 +264,12 @@ def shop_configure(
 
 @router.post("/cart/validate")
 def shop_cart_validate(
+    request: Request,
     shop: Shop,
     body: Annotated[CartValidateRequest, BeforeValidator(wire_model(CartValidateRequest))],
     db: Database,
 ) -> dict[str, object]:
-    try:
-        loaded = catalog.load_catalog(db, shop)
-    except catalog.CatalogUnavailable as exc:
-        raise HTTPException(409, "No catalog snapshot published for this shop") from exc
+    loaded = current_catalog(request, shop, db)
 
     if body.live_currency != loaded.catalog.currency:
         return {

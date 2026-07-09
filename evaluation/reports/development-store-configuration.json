@@ -1,0 +1,218 @@
+{
+  "shop": "assembly-demo-ees1knuh.myshopify.com",
+  "currency": "USD",
+  "observed_at": "2026-11-26T02:15:19.234000Z",
+  "mapped": 32,
+  "unmapped": 1,
+  "synthetic": 30,
+  "rejected": 0,
+  "request": {
+    "budget_minor": 180000,
+    "min_memory_gb": 32,
+    "min_storage_gb": 1000,
+    "require_wifi": true,
+    "prefer_color": "white",
+    "limit": 3
+  },
+  "results": [
+    {
+      "status": "optimal",
+      "total_minor": 124200,
+      "verified": "compatible",
+      "parts": [
+        {
+          "category": "cpu",
+          "variant": "gid://shopify/ProductVariant/68268164120678",
+          "price_minor": 18900,
+          "quantity": 10,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "motherboard",
+          "variant": "gid://shopify/ProductVariant/68268164415590",
+          "price_minor": 17900,
+          "quantity": 8,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "memory",
+          "variant": "gid://shopify/ProductVariant/68268166119526",
+          "price_minor": 10900,
+          "quantity": 10,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "gpu",
+          "variant": "gid://shopify/ProductVariant/68268166905958",
+          "price_minor": 44900,
+          "quantity": 6,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "storage",
+          "variant": "gid://shopify/ProductVariant/68268167233638",
+          "price_minor": 6900,
+          "quantity": 15,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "psu",
+          "variant": "gid://shopify/ProductVariant/68268168183910",
+          "price_minor": 8900,
+          "quantity": 9,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "case",
+          "variant": "gid://shopify/ProductVariant/68268168544358",
+          "price_minor": 9900,
+          "quantity": 9,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "cooler",
+          "variant": "gid://shopify/ProductVariant/68268168773734",
+          "price_minor": 5900,
+          "quantity": 9,
+          "evidence": "synthetic"
+        }
+      ],
+      "checks": 58
+    },
+    {
+      "status": "optimal",
+      "total_minor": 125700,
+      "verified": "compatible",
+      "parts": [
+        {
+          "category": "cpu",
+          "variant": "gid://shopify/ProductVariant/68268164120678",
+          "price_minor": 18900,
+          "quantity": 10,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "motherboard",
+          "variant": "gid://shopify/ProductVariant/68268164415590",
+          "price_minor": 17900,
+          "quantity": 8,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "memory",
+          "variant": "gid://shopify/ProductVariant/68268166152294",
+          "price_minor": 12400,
+          "quantity": 8,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "gpu",
+          "variant": "gid://shopify/ProductVariant/68268166905958",
+          "price_minor": 44900,
+          "quantity": 6,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "storage",
+          "variant": "gid://shopify/ProductVariant/68268167233638",
+          "price_minor": 6900,
+          "quantity": 15,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "psu",
+          "variant": "gid://shopify/ProductVariant/68268168183910",
+          "price_minor": 8900,
+          "quantity": 9,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "case",
+          "variant": "gid://shopify/ProductVariant/68268168544358",
+          "price_minor": 9900,
+          "quantity": 9,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "cooler",
+          "variant": "gid://shopify/ProductVariant/68268168773734",
+          "price_minor": 5900,
+          "quantity": 9,
+          "evidence": "synthetic"
+        }
+      ],
+      "checks": 58
+    },
+    {
+      "status": "optimal",
+      "total_minor": 128200,
+      "verified": "compatible",
+      "parts": [
+        {
+          "category": "cpu",
+          "variant": "gid://shopify/ProductVariant/68268164120678",
+          "price_minor": 18900,
+          "quantity": 10,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "motherboard",
+          "variant": "gid://shopify/ProductVariant/68268164415590",
+          "price_minor": 17900,
+          "quantity": 8,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "memory",
+          "variant": "gid://shopify/ProductVariant/68268166119526",
+          "price_minor": 10900,
+          "quantity": 10,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "gpu",
+          "variant": "gid://shopify/ProductVariant/68268166905958",
+          "price_minor": 44900,
+          "quantity": 6,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "storage",
+          "variant": "gid://shopify/ProductVariant/68268167233638",
+          "price_minor": 6900,
+          "quantity": 15,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "psu",
+          "variant": "gid://shopify/ProductVariant/68268168216678",
+          "price_minor": 12900,
+          "quantity": 7,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "case",
+          "variant": "gid://shopify/ProductVariant/68268168544358",
+          "price_minor": 9900,
+          "quantity": 9,
+          "evidence": "synthetic"
+        },
+        {
+          "category": "cooler",
+          "variant": "gid://shopify/ProductVariant/68268168773734",
+          "price_minor": 5900,
+          "quantity": 9,
+          "evidence": "synthetic"
+        }
+      ],
+      "checks": 58
+    }
+  ],
+  "infeasible_budget": "infeasible",
+  "out_of_stock": "infeasible",
+  "missing_firmware": "unknown",
+  "missing_codes": [
+    "cpu.firmware"
+  ],
+  "time_limit": "time_limit"
+}

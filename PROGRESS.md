@@ -17,3 +17,7 @@ Starting remote revision `4210dc8` failed the PostgreSQL job in [Actions](https:
 ## Resume
 
 Run `git log -1 --oneline`, `gh run list --limit 3` and `docker compose up --build -d --wait engine`. Next validate the seed target and reconcile the designated development store. Live counts, a verified eight-part result and observed cart quantities are pending.
+
+## Live catalog • July
+
+Persistence checkpoint f0491fc passed hosted CI. The development store contains 33 one-variant test products. Independent reconciliation read 32 mapped, 1 unmapped, 0 rejected, including 30 synthetic and 2 sourced. The second seed pass reported 33 unchanged. Three 8-part synthetic configurations passed all 58 checks using real USD offers. Cheapest returned white-preference result: USD 1,242. The two locked manufacturer components returned unresolved firmware. See evaluation/reports/development-store-configuration.json. Run the two README development-store commands to refresh the snapshot and repeat the validation. Next milestone: the August theme app block and signed App Proxy storefront journey.

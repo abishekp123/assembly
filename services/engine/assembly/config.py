@@ -15,6 +15,8 @@ class Settings:
     openai_api_key: str | None = field(default=None, repr=False)
     openai_model: str | None = None
 
+    synthetic_shop: str | None = None
+
     @classmethod
     def from_env(cls) -> "Settings":
         return cls(
@@ -23,4 +25,5 @@ class Settings:
             _truthy(os.environ.get("ASSEMBLY_ALLOW_SYNTHETIC_CATALOG")),
             os.environ.get("OPENAI_API_KEY") or None,
             os.environ.get("ASSEMBLY_OPENAI_MODEL") or None,
+            os.environ.get("ASSEMBLY_SYNTHETIC_SHOP") or None,
         )

@@ -27,7 +27,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         database = open_database(config.database_url) if config.database_url else None
         app.state.database = database
         app.state.gateway_token = config.gateway_token
-        app.state.allow_synthetic = config.allow_synthetic_catalog
+        app.state.synthetic_shop = config.synthetic_shop if config.allow_synthetic_catalog else None
         app.state.openai_api_key = config.openai_api_key
         app.state.openai_model = config.openai_model
         logger.info(json.dumps({"event": "engine.started"}))

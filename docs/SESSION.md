@@ -40,3 +40,9 @@ Confirmed that SQLAlchemy does not recognize the named parameter in a postfix-ca
 ## July milestone • Live development seeding
 
 Verified the designated development shop GID and organization 249916062 with Shopify CLI. Its base currency is USD. The dry run identified 33 creates. All 32 technical mappings passed the engine schema. Seeded 33 tagged products with tracked variants and published them to Online Store. A read transport failure interrupted the initial run after three products. Reconciliation by handle and SKU reused those three, created the other 30 and preserved IDs. A full repeat reported 33 unchanged with zero writes. Read retry is bounded. Ambiguous writes require a fresh lookup. Unrelated handle collisions fail closed.
+
+## July milestone • Verified configuration against Shopify variants
+
+App and operator reconciliation use the same readCatalog and tenant gateway. A real development-store response had a null product URL despite confirmed Online Store publication. Catalog and live-offer reads now query the channel publication explicitly. The proxy uses a relative route. Synthetic evidence requires an explicitly named shop and explicit opt-in. Stale or invalidated snapshots fail closed at configuration and cart validation.
+
+Published PostgreSQL catalog: 33 scanned, 32 mapped, one intentionally unmapped, zero rejected and 30 synthetic. Three optimal 8-part alternatives passed 58 modeled checks each with USD totals of 1,242, 1,257 and 1,282. The run matched live fixture prices and quantities, excluded the out-of-stock GPU, rejected invalid requirements, distinguished the timeout and zero budget, and reported unknown BIOS for the manufacturer pair. No physical inventory attestation was supplied. See evaluation/reports/development-store-configuration.json.

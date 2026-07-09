@@ -2,11 +2,16 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { readCatalog, readLiveOffers } from "../app/catalog/read.server";
 import { gateway, shopGateway } from "../app/catalog/gateway.server";
 
+function publication() {
+  return Response.json({data:{publications:{nodes:[{id:"gid://shopify/Publication/1",name:"Online Store"}],
+    pageInfo:{hasNextPage:false,endCursor:null}}}});
+}
+
 function page(
   id: number,
   more: boolean,
   cursor: string | null,
-  url: string | null = "https://example.test/p",
+  published = true,
 ) {
   return Response.json({
     data: {
@@ -25,7 +30,8 @@ function page(
               title: `Synthetic Part ${id}`,
               handle: `synthetic-part-${id}`,
               status: "ACTIVE",
-              onlineStoreUrl: url,
+              publishedOnPublication: published,
+              onlineStoreUrl: null,
               featuredImage: {
                 url: "https://cdn.shopify.com/example.png",
                 altText: "Synthetic Part",
@@ -42,20 +48,20 @@ function page(
 describe("catalog pagination", () => {
   it("reconciles all pages and treats unpublished products as unavailable", async () => {
     const read = vi
-      .fn()
+      .fn().mockResolvedValueOnce(publication())
       .mockResolvedValueOnce(page(1, true, "c1"))
-      .mockResolvedValueOnce(page(2, false, null, null));
+      .mockResolvedValueOnce(page(2, false, null, false));
     const batch = await readCatalog(read);
     expect(batch.variants.map((v) => v.available)).toEqual([true, false]);
     expect(batch.variants[0].title).toBe("Synthetic Part 1");
     expect(batch.variants[0].variant_title).toBeNull();
     expect(batch.variants[0].inventory_quantity).toBe(4);
-    expect(read.mock.calls[1][1].variables.after).toBe("c1");
+    expect(read.mock.calls[2][1].variables.after).toBe("c1");
   });
 
   it("rejects cursor loops", async () => {
     const read = vi
-      .fn()
+      .fn().mockResolvedValueOnce(publication())
       .mockImplementation(async () => page(1, true, "repeat"));
     await expect(readCatalog(read)).rejects.toThrow("advance");
   });
@@ -70,7 +76,7 @@ describe("catalog pagination", () => {
 
   it("propagates a failed later page without publishing its predecessor", async () => {
     const read = vi
-      .fn()
+      .fn().mockResolvedValueOnce(publication())
       .mockResolvedValueOnce(page(1, true, "next"))
       .mockResolvedValueOnce(new Response(null, { status: 429 }));
     await expect(readCatalog(read)).rejects.toThrow("unavailable");
@@ -79,7 +85,7 @@ describe("catalog pagination", () => {
 
 describe("live cart offer reader", () => {
   it("extracts live price and availability from Shopify variant nodes", async () => {
-    const read = vi.fn().mockResolvedValueOnce(
+    const read = vi.fn().mockResolvedValueOnce(publication()).mockResolvedValueOnce(
       Response.json({
         data: {
           shop: { currencyCode: "USD" },
@@ -94,7 +100,8 @@ describe("live cart offer reader", () => {
                 id: "gid://shopify/Product/10",
                 title: "Test Case",
                 status: "ACTIVE",
-                onlineStoreUrl: "https://example.test/products/case",
+                onlineStoreUrl: null,
+                publishedOnPublication: true,
               },
             },
             null,

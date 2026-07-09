@@ -68,3 +68,14 @@ echo 'Build a gaming PC under $1,800 CAD with 32 GB RAM' | docker run --rm -i --
 The offline parser marks every interpretation for review. A shopper can adjust mandatory fields in the structured requirements input before optimization. The engine exposes the same core operations at `/docs` for local testing. Use [engine API contracts](docs/api/engine.md) for curl or other clients.
 
 The OpenAI adapter requests a strict JSON schema and rejects malformed, incomplete, refused or unsupported output. Live calls are explicitly opt-in. To run one, pass `--live` to the intent CLI and supply `OPENAI_API_KEY` and a Structured Outputs-capable `ASSEMBLY_OPENAI_MODEL` to that process with network access. Set optional `ASSEMBLY_INPUT_RATE` and `ASSEMBLY_OUTPUT_RATE` in micro-USD per million tokens to estimate cost. Rates are operator inputs and the estimate excludes caching discounts. A timeout may have incurred unknown usage. Received usage is retained for failed validation. Normal HTTP and automated tests run offline. [Structured Outputs contract](https://developers.openai.com/api/docs/guides/structured-outputs)
+
+### Reproduce the linked development-store configuration
+
+The designated demo store uses USD. In its local ignored .env, enable ASSEMBLY_ALLOW_SYNTHETIC_CATALOG and set ASSEMBLY_SYNTHETIC_SHOP to the exact dev shop domain. Start Compose and use the official CLI with an authorized session. From the repository root, reconcile and validate with the existing Node dependencies in apps/shopify (Node 22.18+).
+
+```sh
+node --env-file=.env apps/shopify/scripts/reconcile-dev.mjs
+node --env-file=.env apps/shopify/scripts/verify-dev.mjs
+```
+
+The operator command uses the same variant reader and publication gateway as the embedded merchant application. [Recorded development-store configurations](evaluation/reports/development-store-configuration.json) include three independently verified synthetic desktops and a separately unresolved manufacturer BIOS case.

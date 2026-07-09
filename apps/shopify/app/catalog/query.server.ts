@@ -1,5 +1,14 @@
+export const PUBLICATIONS_QUERY = `#graphql
+  query AssemblyPublications($after: String) {
+    publications(first: 50, after: $after) {
+      nodes { id name }
+      pageInfo { hasNextPage endCursor }
+    }
+  }
+`;
+
 export const CATALOG_QUERY = `#graphql
-  query AssemblyVariantPage($after: String) {
+  query AssemblyVariantPage($after: String, $publication: ID!) {
     shop { currencyCode }
     productVariants(first: 50, after: $after, sortKey: ID) {
       pageInfo { hasNextPage endCursor }
@@ -14,6 +23,7 @@ export const CATALOG_QUERY = `#graphql
           title
           handle
           status
+          publishedOnPublication(publicationId: $publication)
           onlineStoreUrl
           featuredImage {
             url
@@ -27,7 +37,7 @@ export const CATALOG_QUERY = `#graphql
 `;
 
 export const LIVE_VARIANTS_QUERY = `#graphql
-  query AssemblyLiveVariants($ids: [ID!]!) {
+  query AssemblyLiveVariants($ids: [ID!]!, $publication: ID!) {
     shop { currencyCode }
     nodes(ids: $ids) {
       ... on ProductVariant {
@@ -40,6 +50,7 @@ export const LIVE_VARIANTS_QUERY = `#graphql
           id
           title
           status
+          publishedOnPublication(publicationId: $publication)
           onlineStoreUrl
         }
       }

@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { CATALOG_QUERY, LIVE_VARIANTS_QUERY } from "./query.server";
+import {
+  CATALOG_QUERY,
+  LIVE_VARIANTS_QUERY,
+  PUBLICATIONS_QUERY,
+} from "./query.server.ts";
 
 const currencySchema = z.enum(["CAD", "USD", "EUR", "GBP"]);
 
@@ -23,6 +27,7 @@ const pageSchema = z.object({
             title: z.string().optional(),
             handle: z.string().optional(),
             status: z.string(),
+            publishedOnPublication: z.boolean(),
             onlineStoreUrl: z.string().nullable(),
             featuredImage: z
               .object({
@@ -54,6 +59,7 @@ const liveVariantsSchema = z.object({
             id: z.string(),
             title: z.string().optional(),
             status: z.string(),
+            publishedOnPublication: z.boolean(),
             onlineStoreUrl: z.string().nullable(),
           }),
         })
@@ -95,8 +101,41 @@ type GraphqlExecutor<TVariables> = (
   },
 ) => Promise<Response>;
 
-export type ReadPage = GraphqlExecutor<{ after: string | null }>;
-export type ReadLiveNodes = GraphqlExecutor<{ ids: string[] }>;
+export type ReadPage = GraphqlExecutor<
+  Record<string, string | string[] | null>
+>;
+export type ReadLiveNodes = ReadPage;
+
+const publicationPage = z.object({
+  nodes: z.array(z.object({ id: z.string(), name: z.string() })),
+  pageInfo: z.object({
+    hasNextPage: z.boolean(),
+    endCursor: z.string().nullable(),
+  }),
+});
+
+async function onlineStorePublication(read: ReadPage, signal: AbortSignal) {
+  let after: string | null = null;
+  const cursors = new Set<string>();
+  for (;;) {
+    const res = await read(PUBLICATIONS_QUERY, {
+      variables: { after },
+      signal,
+      tries: 3,
+    });
+    if (!res.ok) throw new Error("Shopify publications unavailable");
+    const body = await res.json();
+    if (body.errors?.length)
+      throw new Error("Shopify returned incomplete publication data");
+    const page = publicationPage.parse(body.data?.publications);
+    const online = page.nodes.find((p) => p.name === "Online Store");
+    if (online) return online.id;
+    after = page.pageInfo.endCursor;
+    if (!page.pageInfo.hasNextPage || !after || cursors.has(after))
+      throw new Error("Online Store publication unavailable");
+    cursors.add(after);
+  }
+}
 
 export async function readCatalog(read: ReadPage) {
   let after: string | null = null;
@@ -105,10 +144,11 @@ export async function readCatalog(read: ReadPage) {
   const variants: Variant[] = [];
   const cursors = new Set<string>();
   const signal = AbortSignal.timeout(45_000);
+  const publication = await onlineStorePublication(read, signal);
   for (;;) {
     // The SDK retries transient responses. A failed page aborts the publication.
     const response = await read(CATALOG_QUERY, {
-      variables: { after },
+      variables: { after, publication },
       signal,
       tries: 3,
     });
@@ -129,7 +169,7 @@ export async function readCatalog(read: ReadPage) {
         available:
           node.availableForSale &&
           node.product.status === "ACTIVE" &&
-          Boolean(node.product.onlineStoreUrl),
+          node.product.publishedOnPublication,
         mapping_json: node.metafield?.value ?? null,
         title: node.product.title ?? null,
         variant_title:
@@ -164,8 +204,9 @@ export async function readLiveOffers(
   offers: LiveOffer[];
 }> {
   const signal = AbortSignal.timeout(15_000);
+  const publication = await onlineStorePublication(read, signal);
   const response = await read(LIVE_VARIANTS_QUERY, {
-    variables: { ids: variantGids },
+    variables: { ids: variantGids, publication },
     signal,
     tries: 3,
   });
@@ -183,7 +224,7 @@ export async function readLiveOffers(
       available:
         node.availableForSale &&
         node.product.status === "ACTIVE" &&
-        Boolean(node.product.onlineStoreUrl),
+        node.product.publishedOnPublication,
       title: node.product.title ?? null,
       variant_title:
         node.title && node.title !== "Default Title" ? node.title : null,
