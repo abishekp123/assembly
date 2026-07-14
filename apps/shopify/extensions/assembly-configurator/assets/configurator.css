@@ -1,0 +1,17 @@
+assembly-configurator { display:block; max-width:64rem; margin:3rem auto; padding:0 clamp(1rem,4vw,3rem); color:inherit; font:inherit; }
+assembly-configurator h2, assembly-configurator legend { margin:0 0 1rem; font-weight:600; letter-spacing:-.02em; }
+assembly-configurator form, assembly-configurator details { margin:1.25rem 0; }
+assembly-configurator fieldset { min-inline-size:0; margin:0; padding:1.5rem 0; border:0; border-top:1px solid currentColor; }
+assembly-configurator label { display:grid; gap:.4rem; }
+assembly-configurator input, assembly-configurator select, assembly-configurator textarea { min-width:0; max-width:100%; padding:.65em; border:1px solid #878787; font:inherit; background:white; color:#191919; }
+assembly-configurator textarea { resize:vertical; }
+assembly-configurator button { margin-top:1rem; padding:.7em 1.25em; border:0; font:inherit; color:white; background:#222; cursor:pointer; }
+assembly-configurator button:disabled { opacity:.6; }
+assembly-configurator :focus-visible { outline:3px solid #3572ac; outline-offset:3px; }
+assembly-configurator summary { padding:.5em 0; cursor:pointer; font-weight:600; }
+.assembly-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem; }
+assembly-configurator .assembly-check { display:flex; align-items:center; margin-top:1rem; }
+assembly-configurator article { padding:1rem 0; border-top:1px solid currentColor; }
+assembly-configurator .assembly-part { display:flex; gap:1em; align-items:start; padding:.5rem 0; overflow-wrap:anywhere; }
+assembly-configurator .assembly-part img { width:4em; height:4em; object-fit:contain; }
+assembly-configurator .assembly-part strong { margin-inline-start:auto; white-space:nowrap; }

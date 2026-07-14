@@ -1,0 +1,38 @@
+<assembly-configurator data-currency="{{ shop.currency | escape }}" data-proxy="{{ routes.root_url | append: '/apps/assembly/' | replace: '//', '/' | escape }}" {{ block.shopify_attributes }}>
+  <h2>Build your PC</h2>
+  <form data-intent>
+    <label>Describe your build
+      <textarea name="text" required maxlength="2000" rows="3" placeholder="A white gaming PC with Wi-Fi and 32 GB of RAM"></textarea>
+    </label>
+    <button type="submit">Review my requirements</button>
+  </form>
+  <form data-brief>
+    <fieldset>
+      <legend>Your shopping brief</legend>
+      <div data-notes></div>
+      <div class="assembly-fields">
+        <label>Maximum parts total ({{ shop.currency | escape }})<input name="budget" type="number" min="0" max="10000000000" step="0.01" required></label>
+        <label>Intended use (context only)<input name="purpose" type="text" maxlength="240"></label>
+        <label>Minimum memory (GB)<input name="memory" type="number" min="1" max="1000000"></label>
+        <label>Minimum storage (GB)<input name="storage" type="number" min="1" max="1000000"></label>
+        <label>Preferred color<select name="color"><option value="">Any color</option><option>White</option><option>Black</option></select></label>
+        <label>Preferred manufacturers<input name="preferred" placeholder="Comma-separated names" maxlength="240"></label>
+        <label>Exclude manufacturers<input name="excluded" placeholder="Comma-separated names" maxlength="240"></label>
+      </div>
+      <label class="assembly-check"><input type="checkbox" name="wifi"> Require onboard Wi-Fi</label>
+      <button type="submit">Generate configurations</button>
+    </fieldset>
+  </form>
+  <p role="status" aria-live="polite" tabindex="-1" data-status></p>
+  <div data-results></div>
+  <noscript>Enable JavaScript to generate a configuration.</noscript>
+</assembly-configurator>
+{% schema %}
+{
+  "name": "PC configurator",
+  "target": "section",
+  "stylesheet": "configurator.css",
+  "javascript": "configurator.js",
+  "settings": []
+}
+{% endschema %}
