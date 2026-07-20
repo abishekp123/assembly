@@ -1,17 +1,404 @@
-assembly-configurator { display:block; max-width:64rem; margin:3rem auto; padding:0 clamp(1rem,4vw,3rem); color:inherit; font:inherit; }
-assembly-configurator h2, assembly-configurator legend { margin:0 0 1rem; font-weight:600; letter-spacing:-.02em; }
-assembly-configurator form, assembly-configurator details { margin:1.25rem 0; }
-assembly-configurator fieldset { min-inline-size:0; margin:0; padding:1.5rem 0; border:0; border-top:1px solid currentColor; }
-assembly-configurator label { display:grid; gap:.4rem; }
-assembly-configurator input, assembly-configurator select, assembly-configurator textarea { min-width:0; max-width:100%; padding:.65em; border:1px solid #878787; font:inherit; background:white; color:#191919; }
-assembly-configurator textarea { resize:vertical; }
-assembly-configurator button { margin-top:1rem; padding:.7em 1.25em; border:0; font:inherit; color:white; background:#222; cursor:pointer; }
-assembly-configurator button:disabled { opacity:.6; }
-assembly-configurator :focus-visible { outline:3px solid #3572ac; outline-offset:3px; }
-assembly-configurator summary { padding:.5em 0; cursor:pointer; font-weight:600; }
-.assembly-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem; }
-assembly-configurator .assembly-check { display:flex; align-items:center; margin-top:1rem; }
-assembly-configurator article { padding:1rem 0; border-top:1px solid currentColor; }
-assembly-configurator .assembly-part { display:flex; gap:1em; align-items:start; padding:.5rem 0; overflow-wrap:anywhere; }
-assembly-configurator .assembly-part img { width:4em; height:4em; object-fit:contain; }
-assembly-configurator .assembly-part strong { margin-inline-start:auto; white-space:nowrap; }
+/* ==========================================================================
+   Assembly Configurator — Premium Storefront Styles
+   Design language: restrained, typographic, accessible, responsive
+   ========================================================================== */
+
+assembly-configurator {
+  display: block;
+  max-width: 72rem;
+  margin: 2rem auto;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+  color: inherit;
+  font: inherit;
+  --assembly-radius: 6px;
+  --assembly-focus: #3572ac;
+  --assembly-border: #d1d1d1;
+  --assembly-bg: #ffffff;
+  --assembly-text: #191919;
+  --assembly-muted: #6b6b6b;
+  --assembly-primary: #1a1a1a;
+  --assembly-primary-hover: #333333;
+  --assembly-ghost: transparent;
+  --assembly-ghost-hover: #f5f5f5;
+  --assembly-danger: #c0392b;
+  --assembly-notice: #fef3c7;
+  --assembly-notice-text: #92400e;
+}
+
+/* --- Typography & Layout -------------------------------------------------- */
+
+assembly-configurator h2,
+assembly-configurator legend,
+assembly-configurator h3 {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+assembly-configurator h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+assembly-configurator h3 { font-size: 1.125rem; }
+
+assembly-configurator p { margin: 0.5rem 0; line-height: 1.6; color: var(--assembly-text); }
+assembly-configurator small { font-size: 0.875rem; color: var(--assembly-muted); }
+
+assembly-configurator form { margin: 1.5rem 0; }
+assembly-configurator fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 1.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--assembly-border);
+}
+
+assembly-configurator label { display: grid; gap: 0.375rem; }
+assembly-configurator label > span { font-weight: 500; font-size: 0.875rem; }
+
+assembly-configurator input,
+assembly-configurator select,
+assembly-configurator textarea {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.65em 0.875em;
+  border: 1px solid var(--assembly-border);
+  border-radius: var(--assembly-radius);
+  font: inherit;
+  background: var(--assembly-bg);
+  color: var(--assembly-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+assembly-configurator input:focus,
+assembly-configurator select:focus,
+assembly-configurator textarea:focus {
+  outline: none;
+  border-color: var(--assembly-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--assembly-focus) 20%, transparent);
+}
+
+assembly-configurator textarea { resize: vertical; min-height: 100px; }
+assembly-configurator select { cursor: pointer; }
+
+/* --- Buttons -------------------------------------------------------------- */
+
+assembly-configurator button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.75em 1.5em;
+  border: 0;
+  border-radius: var(--assembly-radius);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.05s ease;
+}
+
+assembly-configurator button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+assembly-configurator button:active:not(:disabled) { transform: scale(0.98); }
+
+.assembly-btn--primary {
+  color: white;
+  background: var(--assembly-primary);
+}
+.assembly-btn--primary:hover:not(:disabled) { background: var(--assembly-primary-hover); }
+
+.assembly-btn--ghost {
+  color: var(--assembly-primary);
+  background: var(--assembly-ghost);
+}
+.assembly-btn--ghost:hover:not(:disabled) { background: var(--assembly-ghost-hover); }
+
+.assembly-btn--unlock { color: var(--assembly-danger); }
+.assembly-btn--unlock:hover:not(:disabled) { background: color-mix(in srgb, var(--assembly-danger) 10%, transparent); }
+
+/* --- Focus & Accessibility ------------------------------------------------ */
+
+assembly-configurator :focus-visible {
+  outline: 3px solid var(--assembly-focus);
+  outline-offset: 3px;
+}
+
+assembly-configurator summary {
+  padding: 0.5em 0;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+assembly-configurator summary::-webkit-details-marker { display: none; }
+assembly-configurator summary::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: 0.5rem;
+  font-size: 0.75rem;
+  transition: transform 0.15s ease;
+}
+assembly-configurator details[open] > summary::before { transform: rotate(90deg); }
+
+/* --- Form Grid ------------------------------------------------------------ */
+
+.assembly-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+
+.assembly-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.assembly-check input[type="checkbox"] { width: 1.125rem; height: 1.125rem; accent-color: var(--assembly-primary); }
+
+/* --- Status & Notes ------------------------------------------------------- */
+
+[role="status"][data-status] {
+  min-height: 1.5rem;
+  padding: 0.75rem 1rem;
+  background: color-mix(in srgb, var(--assembly-focus) 8%, transparent);
+  border-radius: var(--assembly-radius);
+  font-size: 0.9375rem;
+}
+
+[data-notes] p {
+  margin: 0.25rem 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--assembly-notice);
+  color: var(--assembly-notice-text);
+  border-radius: var(--assembly-radius);
+  font-size: 0.875rem;
+}
+
+/* --- Step Visibility ------------------------------------------------------ */
+
+[data-step] { transition: opacity 0.2s ease; }
+[data-step][hidden] { display: none; }
+
+/* --- Solutions & Parts ---------------------------------------------------- */
+
+[data-results] { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem; }
+
+.assembly-solution {
+  border: 1px solid var(--assembly-border);
+  border-radius: var(--assembly-radius);
+  background: var(--assembly-bg);
+  overflow: hidden;
+}
+
+.assembly-solution__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--assembly-border);
+  background: #fafafa;
+}
+
+.assembly-solution__title { margin: 0; }
+
+.assembly-solution__pricing { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; text-align: right; }
+.assembly-solution__total { font-size: 1.25rem; font-weight: 600; color: var(--assembly-primary); }
+.assembly-solution__remaining { font-size: 0.875rem; color: var(--assembly-muted); }
+
+.assembly-solution__notice {
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  background: var(--assembly-notice);
+  color: var(--assembly-notice-text);
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--assembly-border);
+}
+
+.assembly-solution__parts { padding: 1rem 1.25rem; }
+
+.assembly-part {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--assembly-border);
+}
+.assembly-part:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.assembly-part img {
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background: #f5f5f5;
+}
+
+.assembly-part__content { flex: 1; min-width: 0; }
+.assembly-part__content details { margin: 0; }
+.assembly-part__content summary { font-size: 0.9375rem; font-weight: 500; }
+.assembly-part__content ul { margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.8125rem; color: var(--assembly-muted); }
+.assembly-part__content li { margin: 0.25rem 0; }
+
+.assembly-part__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.375rem;
+  flex-shrink: 0;
+  min-width: 6rem;
+}
+.assembly-part__actions strong { font-size: 1.125rem; font-weight: 600; white-space: nowrap; color: var(--assembly-primary); }
+.assembly-part__actions button { margin: 0; padding: 0.375em 0.875em; font-size: 0.8125rem; width: 100%; text-align: center; }
+
+/* --- Explanation ---------------------------------------------------------- */
+
+.assembly-solution__explanation { margin: 1rem 1.25rem; padding: 0; border: 0; }
+.assembly-solution__explanation summary { font-size: 0.875rem; color: var(--assembly-muted); }
+.assembly-solution__explanation ul { margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.8125rem; color: var(--assembly-text); }
+.assembly-solution__explanation li { margin: 0.25rem 0; }
+
+/* --- Solution Actions ----------------------------------------------------- */
+
+.assembly-solution__actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--assembly-border);
+  background: #fafafa;
+}
+
+/* --- Comparison Table ----------------------------------------------------- */
+
+[data-comparison] { margin-top: 2rem; overflow-x: auto; }
+
+.assembly-comparison {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  min-width: 480px;
+}
+
+.assembly-comparison th,
+.assembly-comparison td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--assembly-border);
+  vertical-align: top;
+}
+
+.assembly-comparison th {
+  font-weight: 600;
+  background: #fafafa;
+  color: var(--assembly-text);
+  white-space: nowrap;
+}
+
+.assembly-comparison td:first-child { font-weight: 500; color: var(--assembly-muted); white-space: nowrap; }
+
+.assembly-comparison__img { width: 2.5rem; height: 2.5rem; object-fit: contain; border-radius: 4px; margin-bottom: 0.375rem; }
+
+.assembly-comparison__name { font-weight: 500; line-height: 1.3; }
+.assembly-comparison__price { margin-top: 0.25rem; font-weight: 600; color: var(--assembly-primary); }
+
+.assembly-badge {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.125em 0.5em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--assembly-notice);
+  color: var(--assembly-notice-text);
+  border-radius: 999px;
+}
+
+.assembly-lock-label {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--assembly-focus);
+}
+
+.assembly-comparison__cell--locked,
+.assembly-comparison__cell--locked-elsewhere {
+  background: color-mix(in srgb, var(--assembly-focus) 5%, transparent);
+}
+
+.assembly-comparison__cell--locked-elsewhere { opacity: 0.7; }
+
+/* --- Responsive ----------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  assembly-configurator { padding: 0 1rem; }
+  .assembly-solution__header { flex-direction: column; align-items: flex-start; }
+  .assembly-solution__pricing { align-items: flex-start; text-align: left; }
+  .assembly-part { flex-wrap: wrap; }
+  .assembly-part__actions { flex-direction: row; align-items: center; width: 100%; justify-content: flex-end; }
+  .assembly-part__actions button { width: auto; }
+  .assembly-fields { grid-template-columns: 1fr; }
+}
+
+/* --- Hint text ------------------------------------------------------------ */
+
+.assembly-hint {
+  margin: 0.5rem 0 1rem;
+  font-size: 0.875rem;
+  color: var(--assembly-muted);
+}
+
+/* --- Cart Summary --------------------------------------------------------- */
+
+.assembly-cart-summary { padding: 1.25rem; }
+
+.assembly-cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  font-size: 0.9375rem;
+}
+
+.assembly-cart-table th,
+.assembly-cart-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--assembly-border);
+}
+
+.assembly-cart-table th { font-weight: 600; background: #fafafa; }
+
+.assembly-cart-total td {
+  font-weight: 600;
+  border-top: 2px solid var(--assembly-primary);
+}
+
+.assembly-cart-remaining {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--assembly-muted);
+}
+
+.assembly-cart-notice {
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--assembly-notice);
+  color: var(--assembly-notice-text);
+  border-radius: var(--assembly-radius);
+  font-size: 0.875rem;
+}
+
+/* --- Cart Actions --------------------------------------------------------- */
+
+#assembly-cart-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--assembly-border);
+  background: #fafafa;
+  border-radius: 0 0 var(--assembly-radius) var(--assembly-radius);
+}
