@@ -293,6 +293,33 @@ def test_shop_configure_overrides_and_cart_revalidation() -> None:
             assert cart_ok.json()["valid"] is True
             assert len(cart_ok.json()["lines"]) == 8
 
+            cart_route = f"/internal/shops/{shop_a}/cart/validate"
+            cart_body = {
+                "variant_gids": selected,
+                "budget_minor": 90000,
+                "live_currency": "CAD",
+                "live_offers": live_offers,
+            }
+            for observations in (
+                [],
+                [live_offers[0] | {"inventory_quantity": 0}, *live_offers[1:]],
+                [live_offers[0] | {"inventory_quantity": None}, *live_offers[1:]],
+            ):
+                unavailable = client.post(
+                    cart_route, json=cart_body | {"live_offers": observations}
+                )
+                assert unavailable.status_code == 200
+                assert unavailable.json()["valid"] is False
+                assert unavailable.json()["availability_changed"] is True
+                assert unavailable.json()["lines"] == []
+
+            excluded_brand = sol["parts"][0]["manufacturer"]
+            cart_excluded = client.post(
+                cart_route, json=cart_body | {"excluded_manufacturers": [excluded_brand.lower()]}
+            )
+            assert cart_excluded.status_code == 200
+            assert cart_excluded.json()["valid"] is False
+
             # Price spike over budget blocks cart validation.
             spiked_offers = list(live_offers)
             spiked_offers[0] = spiked_offers[0] | {"price": "250.00"}

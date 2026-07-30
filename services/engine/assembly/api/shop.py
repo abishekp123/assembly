@@ -60,9 +60,10 @@ class CartValidateRequest(Record):
     locked: dict[Category, Name] = Field(default_factory=dict)
     owned: dict[Category, Name] = Field(default_factory=dict)
     excluded_ids: tuple[Name, ...] = ()
+    excluded_manufacturers: tuple[Name, ...] = ()
     expected_prices: dict[VariantGid, Money] = Field(default_factory=dict)
     live_currency: SupportedCurrency
-    live_offers: tuple[LiveOfferObservation, ...] = Field(min_length=1, max_length=16)
+    live_offers: tuple[LiveOfferObservation, ...] = Field(max_length=16)
 
 
 def _serialize_part(part: Part) -> dict[str, object]:
@@ -299,6 +300,11 @@ def shop_cart_validate(
         if ov.excluded:
             excluded_ids.add(gid)
 
+    excluded_brands = {m.lower() for m in body.excluded_manufacturers}
+    excluded_ids.update(
+        part.id for part in effective_parts.values() if part.manufacturer.lower() in excluded_brands
+    )
+
     requirements = Requirements(
         shop=shop,
         currency=loaded.catalog.currency,
@@ -343,13 +349,18 @@ def shop_cart_validate(
                 f"{part.model} price changed from {expected_price} to "
                 f"{live_price_minor} {loaded.catalog.currency} minor units."
             )
-        if not live.available:
+        available = live.available
+        if part.evidence_classification == "synthetic":
+            available = (
+                available and live.inventory_quantity is not None and live.inventory_quantity > 0
+            )
+        if not available:
             availability_changed = True
             changes.append(f"{part.model} is currently unavailable for purchase.")
         updated_offer = part.offer.model_copy(
             update={
                 "price_minor": live_price_minor,
-                "available": live.available,
+                "available": available,
                 "title": live.title or part.offer.title,
                 "variant_title": live.variant_title or part.offer.variant_title,
                 "inventory_quantity": live.inventory_quantity,
@@ -366,7 +377,7 @@ def shop_cart_validate(
                 "category": part.spec.kind,
                 "title": updated_offer.title or f"{part.manufacturer} {part.model}",
                 "price_minor": live_price_minor,
-                "available": live.available,
+                "available": available,
             }
         )
 

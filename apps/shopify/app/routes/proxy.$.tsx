@@ -41,9 +41,12 @@ const configureBodySchema = z.object({
   limit: z.number().int().min(1).max(3).optional(),
 });
 
+const variantGidSchema = z.string().regex(/^gid:\/\/shopify\/ProductVariant\/[1-9]\d{0,19}$/);
+
 const cartValidateBodySchema = z.object({
   profile: z.enum(["platform-v1", "desktop-air-v1"]).optional(),
-  variant_gids: z.array(z.string().min(1)).min(1).max(8),
+  variant_gids: z.array(variantGidSchema).min(1).max(8)
+    .refine(gids => new Set(gids).size === gids.length),
   budget_minor: z.number().int().min(0).max(1_000_000_000_000).nullable().optional(),
   min_memory_gb: z.number().int().min(1).max(1_000_000).nullable().optional(),
   min_storage_gb: z.number().int().min(1).max(1_000_000).nullable().optional(),
@@ -51,8 +54,9 @@ const cartValidateBodySchema = z.object({
   locked: z.record(categorySchema, z.string().min(1).max(140)).optional(),
   owned: z.record(categorySchema, z.string().min(1).max(140)).optional(),
   excluded_ids: z.array(z.string().min(1).max(140)).max(64).optional(),
+  excluded_manufacturers: z.array(z.string().min(1).max(140)).max(16).optional(),
   expected_prices: z
-    .record(z.string(), z.number().int().min(0).max(1_000_000_000_000))
+    .record(variantGidSchema, z.number().int().min(0).max(1_000_000_000_000))
     .optional(),
 });
 
