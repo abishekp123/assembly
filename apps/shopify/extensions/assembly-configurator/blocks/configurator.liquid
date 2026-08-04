@@ -1,4 +1,4 @@
-<assembly-configurator data-currency="{{ shop.currency | escape }}" data-proxy="{{ routes.root_url | append: '/apps/assembly/' | replace: '//', '/' | escape }}" {{ block.shopify_attributes }}>
+<assembly-configurator data-script="{{ 'configurator.js' | asset_url | escape }}" data-currency="{{ cart.currency.iso_code | escape }}" data-root="{{ routes.root_url | escape }}" data-proxy="{{ routes.root_url | append: '/apps/assembly/' | replace: '//', '/' | escape }}" {{ block.shopify_attributes }}>
   <h2>Build your PC</h2>
 
   <!-- Step 1: Describe your build -->
@@ -11,6 +11,7 @@
       <p class="assembly-hint">Try: "White gaming PC, 32GB RAM, Wi-Fi, under $1800" or "Compact workstation for video editing, 64GB RAM, NVIDIA GPU"</p>
       <button type="submit">Review my requirements</button>
     </form>
+    <button type="button" data-structured>Enter requirements manually</button>
   </section>
 
   <!-- Step 2: Review requirements -->
@@ -20,7 +21,7 @@
         <legend>Your shopping brief</legend>
         <div data-notes></div>
         <div class="assembly-fields">
-          <label>Maximum parts total ({{ shop.currency | escape }})<input name="budget" type="number" min="0" max="10000000000" step="0.01" required></label>
+          <label>Maximum parts total ({{ cart.currency.iso_code | escape }})<input name="budget" type="number" min="0" max="10000000000" step="0.01" required></label>
           <label>Intended use (context only)<input name="purpose" type="text" maxlength="240"></label>
           <label>Minimum memory (GB)<input name="memory" type="number" min="1" max="1000000"></label>
           <label>Minimum storage (GB)<input name="storage" type="number" min="1" max="1000000"></label>
@@ -41,15 +42,12 @@
   </section>
 
   <!-- Step 4: Add to cart -->
-  <section data-step="4" hidden id="assembly-cart-step">
-    <div id="assembly-cart-summary"></div>
-    <div id="assembly-cart-actions"></div>
+  <section data-step="4" hidden data-cart>
+    <div data-cart-summary></div>
+    <div data-cart-actions></div>
   </section>
 
   <p role="status" aria-live="polite" tabindex="-1" data-status></p>
-  <div data-steps>
-    <!-- Steps are the sections above with data-step attributes -->
-  </div>
   <noscript>Enable JavaScript to generate a configuration.</noscript>
 </assembly-configurator>
 {% schema %}
@@ -57,118 +55,7 @@
   "name": "PC configurator",
   "target": "section",
   "stylesheet": "configurator.css",
-  "javascript": "configurator.js",
+  "javascript": "configurator-loader.js",
   "settings": []
 }
 {% endschema %}
-
-<script>
-  // Cart integration handler
-  document.addEventListener('assembly:cart-ready', async (event) => {
-    const { solution, currency } = event.detail;
-    const configurator = document.querySelector('assembly-configurator');
-    const cartStep = document.getElementById('assembly-cart-step');
-    const summaryEl = document.getElementById('assembly-cart-summary');
-    const actionsEl = document.getElementById('assembly-cart-actions');
-
-    if (!configurator || !cartStep) return;
-
-    const money = (cents) => new Intl.NumberFormat(undefined, { style: 'currency', currency, currencyDisplay: 'code' }).format(cents / 100);
-    const total = solution.verification.total_minor;
-    const budget = parseFloat(configurator.querySelector('[name="budget"]')?.value || '0') * 100;
-
-    // Build summary
-    summaryEl.innerHTML = '';
-    const summary = document.createElement('div');
-    summary.className = 'assembly-cart-summary';
-    summary.innerHTML = `
-      <h3>Order Summary</h3>
-      <table class="assembly-cart-table">
-        <thead><tr><th>Component</th><th>Product</th><th>Price</th></tr></thead>
-        <tbody>
-          ${solution.parts.map(part => `
-            <tr>
-              <td>${part.category.charAt(0).toUpperCase() + part.category.slice(1)}</td>
-              <td>${part.offer?.title || part.model}</td>
-              <td>${money(part.offer?.price_minor || 0)}</td>
-            </tr>
-          `).join('')}
-          <tr class="assembly-cart-total">
-            <td colspan="2"><strong>Total</strong></td>
-            <td><strong>${money(total)}</strong></td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="assembly-cart-remaining">${money(Math.max(0, budget - total))} remaining in budget</p>
-      ${solution.parts.some(p => p.evidence_classification === 'synthetic') ? '<p class="assembly-cart-notice">Contains synthetic demonstration inventory</p>' : ''}
-    `;
-    summaryEl.appendChild(summary);
-
-    // Cart actions
-    actionsEl.innerHTML = '';
-    const validateBtn = document.createElement('button');
-    validateBtn.className = 'assembly-btn assembly-btn--primary';
-    validateBtn.type = 'button';
-    validateBtn.textContent = 'Add to cart';
-    validateBtn.addEventListener('click', async () => {
-      validateBtn.disabled = true;
-      validateBtn.textContent = 'Adding to cart…';
-      try {
-        await addToCart(configurator, solution, currency, money);
-        validateBtn.textContent = 'Added to cart ✓';
-        validateBtn.classList.remove('assembly-btn--primary');
-        validateBtn.classList.add('assembly-btn--ghost');
-        validateBtn.disabled = true;
-      } catch (err) {
-        validateBtn.disabled = false;
-        validateBtn.textContent = 'Add to cart';
-        configurator.querySelector('[data-status]').textContent = err.message || 'Failed to add to cart. Try again.';
-      }
-    });
-    actionsEl.appendChild(validateBtn);
-
-    // Show cart step
-    configurator.updateStepVisibility(4);
-  });
-
-  async function addToCart(configurator, solution, currency, money) {
-    // Extract numeric variant IDs from Shopify GIDs (gid://shopify/ProductVariant/1234567890)
-    const items = solution.parts
-      .map(part => {
-        const gid = part.offer?.variant_gid;
-        if (!gid) return null;
-        const match = gid.match(/\/(\d+)$/);
-        return match ? { id: parseInt(match[1], 10), quantity: 1 } : null;
-      })
-      .filter(Boolean);
-
-    if (!items.length) {
-      throw new Error('No valid variant IDs found for cart');
-    }
-
-    // Add to Shopify cart via Ajax API
-    const cartResponse = await fetch('/cart/add.js', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items })
-    });
-
-    if (!cartResponse.ok) {
-      const err = await cartResponse.json().catch(() => ({}));
-      throw new Error(err.description || 'Failed to add items to cart');
-    }
-
-    // Verify cart contents
-    const cartCheck = await fetch('/cart.js');
-    const cart = await cartCheck.json();
-    const expectedIds = new Set(items.map(i => i.id));
-    const actualIds = new Set(cart.items.map(i => i.variant_id));
-    const missing = [...expectedIds].filter(id => !actualIds.has(id));
-    if (missing.length) {
-      throw new Error('Cart verification failed: some items were not added');
-    }
-
-    // Navigate to cart
-    window.location.href = '/cart';
-  }
-</script>

@@ -178,8 +178,7 @@ assembly-configurator details[open] > summary::before { transform: rotate(90deg)
 
 /* --- Step Visibility ------------------------------------------------------ */
 
-[data-step] { transition: opacity 0.2s ease; }
-[data-step][hidden] { display: none; }
+assembly-configurator [data-step][hidden] { display: none; }
 
 /* --- Solutions & Parts ---------------------------------------------------- */
 
@@ -267,6 +266,9 @@ assembly-configurator details[open] > summary::before { transform: rotate(90deg)
 .assembly-solution__actions {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
   padding: 1rem 1.25rem;
   border-top: 1px solid var(--assembly-border);
   background: #fafafa;
@@ -339,7 +341,7 @@ assembly-configurator details[open] > summary::before { transform: rotate(90deg)
   .assembly-solution__header { flex-direction: column; align-items: flex-start; }
   .assembly-solution__pricing { align-items: flex-start; text-align: left; }
   .assembly-part { flex-wrap: wrap; }
-  .assembly-part__actions { flex-direction: row; align-items: center; width: 100%; justify-content: flex-end; }
+  .assembly-part__actions { flex-direction: row; align-items: center; width: 100%; justify-content: flex-end; flex-wrap: wrap; }
   .assembly-part__actions button { width: auto; }
   .assembly-fields { grid-template-columns: 1fr; }
 }
@@ -354,7 +356,7 @@ assembly-configurator details[open] > summary::before { transform: rotate(90deg)
 
 /* --- Cart Summary --------------------------------------------------------- */
 
-.assembly-cart-summary { padding: 1.25rem; }
+.assembly-cart-summary { padding: 1.25rem; overflow-x: auto; }
 
 .assembly-cart-table {
   width: 100%;
@@ -371,11 +373,6 @@ assembly-configurator details[open] > summary::before { transform: rotate(90deg)
 }
 
 .assembly-cart-table th { font-weight: 600; background: #fafafa; }
-
-.assembly-cart-total td {
-  font-weight: 600;
-  border-top: 2px solid var(--assembly-primary);
-}
 
 .assembly-cart-remaining {
   margin: 0;
@@ -394,9 +391,12 @@ assembly-configurator details[open] > summary::before { transform: rotate(90deg)
 
 /* --- Cart Actions --------------------------------------------------------- */
 
-#assembly-cart-actions {
+assembly-configurator [data-cart-actions] {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
   padding: 1rem 1.25rem;
   border-top: 1px solid var(--assembly-border);
   background: #fafafa;

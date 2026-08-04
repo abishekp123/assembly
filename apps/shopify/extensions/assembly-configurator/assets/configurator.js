@@ -37,14 +37,13 @@
     return new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "code" }).format(cents / 100);
   }
 
-  function partRow(part, money, onLock, onUnlock, lockedParts) {
+  function partRow(part, money, isLocked, changed, onToggleLock, onReplace) {
     const row = element("div");
     row.className = "assembly-part";
     row.dataset.category = part.category;
     row.dataset.variantGid = part.offer?.variant_gid || "";
 
     const { offer, spec } = part;
-    const isLocked = lockedParts.has(part.category);
 
     if (offer?.image_url && /^https:\/\//i.test(offer.image_url)) {
       const img = element("img");
@@ -71,16 +70,22 @@
       actions.append(element("strong", money(offer.price_minor)));
     }
 
+    if (changed) content.append(element("small", "Changed from previous build"));
+    const lock = element("button", isLocked ? "Unlock" : "Lock", {
+      type: "button",
+      class: "assembly-btn assembly-btn--ghost",
+      "aria-label": (isLocked ? "Unlock " : "Lock ") + categories[part.category],
+    });
+    lock.addEventListener("click", onToggleLock);
+    actions.append(lock);
     if (!isLocked) {
-      const lockBtn = element("button", "Lock", { type: "button", "aria-label": "Lock " + categories[part.category] });
-      lockBtn.className = "assembly-btn assembly-btn--ghost";
-      lockBtn.addEventListener("click", () => onLock(part.category, part.id));
-      actions.append(lockBtn);
-    } else {
-      const unlockBtn = element("button", "Unlock", { type: "button", "aria-label": "Unlock " + categories[part.category] });
-      unlockBtn.className = "assembly-btn assembly-btn--ghost assembly-btn--unlock";
-      unlockBtn.addEventListener("click", () => onUnlock(part.category));
-      actions.append(unlockBtn);
+      const replace = element("button", "Replace", {
+        type: "button",
+        class: "assembly-btn assembly-btn--ghost",
+        "aria-label": "Replace " + categories[part.category],
+      });
+      replace.addEventListener("click", onReplace);
+      actions.append(replace);
     }
 
     row.append(actions);
@@ -92,14 +97,13 @@
       this.busy = false;
       this.currentSolutions = [];
       this.lockedParts = new Map();
-      this.selectedSolutionIndex = -1;
+      this.requirements = null;
       this.brief = null;
       this.intent = null;
       this.status = null;
       this.results = null;
       this.notes = null;
       this.comparison = null;
-      this.steps = null;
     }
 
     connectedCallback() {
@@ -110,7 +114,13 @@
       this.results = this.querySelector("[data-results]");
       this.notes = this.querySelector("[data-notes]");
       this.comparison = this.querySelector("[data-comparison]");
-      this.steps = this.querySelector("[data-steps]");
+      this.cartSummary = this.querySelector("[data-cart-summary]");
+      this.cartActions = this.querySelector("[data-cart-actions]");
+
+      this.querySelector("[data-structured]").addEventListener("click", () => {
+        this.updateStepVisibility(Math.max(2, this.step));
+        this.brief.elements.budget.focus();
+      });
 
       this.intent.addEventListener("submit", event => {
         event.preventDefault();
@@ -118,9 +128,8 @@
       });
 
       this.brief.addEventListener("input", () => {
-        if (this.results.childElementCount) {
-          this.results.replaceChildren();
-          this.comparison?.replaceChildren();
+        if (this.requirements) {
+          this.clearBuilds();
           this.status.textContent = "Requirements changed. Generate new configurations.";
           this.updateStepVisibility(2);
         }
@@ -131,28 +140,32 @@
         this.run("Checking available parts and verifying compatibility…", () => this.configure());
       });
 
-      this.addEventListener("assembly:select", event => {
-        this.selectSolution(event.detail.index);
-      });
-
       this.updateStepVisibility(1);
     }
+
     updateStepVisibility(step) {
-      if (!this.steps) return;
-      for (const stepEl of this.steps.querySelectorAll("[data-step]")) {
-        const stepNum = parseInt(stepEl.dataset.step, 10);
-        stepEl.hidden = stepNum > step;
-        if (stepNum === step) {
-          stepEl.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+      this.step = step;
+      for (const section of this.querySelectorAll(":scope > [data-step]")) {
+        section.hidden = Number(section.dataset.step) > step;
       }
+    }
+
+    clearBuilds() {
+      this.requirements = null;
+      this.lockedParts.clear();
+      this.currentSolutions = [];
+      this.results.replaceChildren();
+      this.comparison.replaceChildren();
+      this.cartSummary.replaceChildren();
+      this.cartActions.replaceChildren();
     }
 
     async run(message, action) {
       if (this.busy) return;
       this.busy = true;
-      const controls = this.querySelectorAll("input,textarea,select,button");
+      const controls = this.querySelectorAll("input:enabled,textarea:enabled,select:enabled,button:enabled");
       for (const field of controls) field.disabled = true;
+      this.setAttribute("aria-busy", "true");
       this.status.textContent = message;
       try {
         await action();
@@ -161,6 +174,7 @@
       } finally {
         for (const field of controls) field.disabled = false;
         this.busy = false;
+        this.removeAttribute("aria-busy");
         this.status.focus();
       }
     }
@@ -187,6 +201,7 @@
 
     async interpret() {
       const { draft } = await this.post("intent", { text: this.intent.elements.text.value });
+      this.clearBuilds();
       const fields = this.brief.elements;
       const sameCurrency = draft.currency === this.dataset.currency;
       fields.budget.value = sameCurrency && draft.budget_minor != null ? (draft.budget_minor / 100).toFixed(2) : "";
@@ -210,15 +225,14 @@
     }
     async configure() {
       const fields = this.brief.elements;
-      const budget = Math.round(Number(fields.budget.value) * 100);
-      const brands = value => value.split(",").map(v => v.trim()).filter(Boolean);
-
-      const locked = {};
-      for (const [category, partId] of this.lockedParts) {
-        locked[category] = partId;
+      const [whole, fraction = ""] = fields.budget.value.split(".");
+      const budget = Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
+      if (!/^\d*(?:\.\d{1,2})?$/.test(fields.budget.value) || !fields.budget.value ||
+          !Number.isSafeInteger(budget) || budget < 0 || budget > 1_000_000_000_000) {
+        throw new Error("Enter a budget in " + this.dataset.currency + " with up to two decimal places.");
       }
-
-      const result = await this.post("configure", {
+      const brands = value => value.split(",").map(brand => brand.trim()).filter(Boolean);
+      await this.solve({
         profile: "desktop-air-v1",
         budget_minor: budget,
         min_memory_gb: fields.memory.value ? Number(fields.memory.value) : null,
@@ -227,58 +241,70 @@
         prefer_color: fields.color.value || null,
         preferred_manufacturers: brands(fields.preferred.value),
         excluded_manufacturers: brands(fields.excluded.value),
-        locked,
-        limit: 3,
-      });
+        locked: Object.fromEntries(this.lockedParts),
+      }, this.lockedParts);
+    }
 
-      if (result.currency !== this.dataset.currency) throw new Error("Store currency changed. Reload before confirming your budget.");
+    async solve(requirements, locks, previous) {
+      const result = await this.post("configure", { ...requirements, limit: 3 });
+      if (result.currency !== this.dataset.currency) throw new Error("The catalog currency differs from this storefront. Confirm the shop currency before continuing.");
 
-      this.currentSolutions = result.solutions;
-      this.results.replaceChildren();
-      this.comparison?.replaceChildren();
-
-      if (!this.currentSolutions.length) {
-        this.status.textContent = result.status === "infeasible"
-          ? "No verified build meets this brief. Adjust the budget or requirements."
-          : "A verified build could not be established. " + (result.termination === "time_limit" ? "The search reached its time limit." : "Compatibility evidence may be incomplete.");
+      const qualification = result.termination === "time_limit" ? " The search reached its time limit." : "";
+      if (!result.solutions.length) {
+        const message = result.status === "infeasible"
+          ? "No verified build meets these requirements. Adjust the budget or constraints."
+          : "The solver could not establish a verified build." + qualification;
+        const gaps = (result.verification_gaps || []).map(check => check.reason).filter(Boolean);
+        if (!previous) {
+          this.clearBuilds();
+          this.updateStepVisibility(2);
+        }
+        this.status.textContent = [message, ...gaps, previous ? "Your previous builds and locks are still available." : ""].filter(Boolean).join(" ");
         return;
       }
 
-      const money = cents => formatMoney(cents, result.currency);
-
-      for (const [index, solution] of this.currentSolutions.entries()) {
-        this.results.append(this.createSolutionCard(solution, index, money, budget));
+      for (const solution of result.solutions) {
+        if (solution.verification.status !== "compatible" || [...locks].some(([category, id]) =>
+          !solution.parts.some(part => part.category === category && part.id === id && part.offer?.variant_gid === id))) {
+          throw new Error("The configuration could not be verified against your locks.");
+        }
       }
+      this.requirements = requirements;
+      this.lockedParts = new Map(locks);
+      this.currentSolutions = result.solutions;
+      this.cartSummary.replaceChildren();
+      this.cartActions.replaceChildren();
 
-      this.comparison.append(this.buildComparisonTable(this.currentSolutions, money));
-
-      this.status.textContent = this.currentSolutions.length + " verified configurations. Prices exclude tax and shipping.";
+      const money = cents => formatMoney(cents, result.currency);
+      this.results.replaceChildren(...result.solutions.map((solution, index) =>
+        this.createSolutionCard(solution, index, money, requirements.budget_minor, previous)));
+      this.comparison.replaceChildren(this.buildComparisonTable(result.solutions, money));
+      this.status.textContent = result.solutions.length + " verified configurations. Prices exclude tax and shipping." + qualification;
       this.updateStepVisibility(3);
     }
 
     buildComparisonTable(solutions, money) {
       const table = element("table");
       table.className = "assembly-comparison";
+      table.append(element("caption", "Compare components"));
       const thead = element("thead");
       const headerRow = element("tr");
-      headerRow.append(element("th", "Component"));
-      solutions.forEach((_, i) => headerRow.append(element("th", "Build " + (i + 1))));
+      headerRow.append(element("th", "Component", { scope: "col" }));
+      solutions.forEach((_, i) => headerRow.append(element("th", "Build " + (i + 1), { scope: "col" })));
       thead.append(headerRow);
       table.append(thead);
 
       const tbody = element("tbody");
       for (const category of categoryOrder) {
         const row = element("tr");
-        row.append(element("td", categories[category]));
+        row.append(element("th", categories[category], { scope: "row" }));
         let hasAny = false;
         for (const solution of solutions) {
           const part = solution.parts.find(p => p.category === category);
           const cell = element("td");
           if (part) {
             hasAny = true;
-            const isLocked = this.lockedParts.has(category);
-            const lockedElsewhere = [...this.lockedParts.entries()].some(([cat, id]) => cat !== category && id === part.id);
-            const variant = lockedElsewhere ? "locked-elsewhere" : (isLocked ? "locked" : "");
+            const isLocked = this.lockedParts.get(category) === part.id;
 
             if (part.offer?.image_url && /^https:\/\//i.test(part.offer.image_url)) {
               const img = element("img");
@@ -305,10 +331,9 @@
             }
             cell.append(price);
 
-            if (variant) {
-              cell.classList.add("assembly-comparison__cell--" + variant);
-              const label = element("span", variant === "locked" ? "🔒 Locked" : "🔒 Locked in another build", { class: "assembly-lock-label" });
-              cell.append(element("br"), label);
+            if (isLocked) {
+              cell.classList.add("assembly-comparison__cell--locked");
+              cell.append(element("br"), element("span", "Locked", { class: "assembly-lock-label" }));
             }
           } else {
             cell.textContent = "—";
@@ -321,7 +346,7 @@
       return table;
     }
 
-    createSolutionCard(solution, index, money, budget) {
+    createSolutionCard(solution, index, money, budget, previous) {
       const card = element("article");
       card.className = "assembly-solution";
       card.dataset.solutionIndex = index;
@@ -343,7 +368,7 @@
         element("span", money(total), { class: "assembly-solution__total" }),
         element("span", money(Math.max(0, remaining)) + " remaining", { class: "assembly-solution__remaining" })
       );
-      header.append(priceRow);
+      header.append(priceRow, element("p", solution.status === "optimal" ? "Optimal for the selected criteria" : "Feasible build"));
       card.append(header);
 
       if (solution.parts.some(part => part.evidence_classification === "synthetic")) {
@@ -356,11 +381,11 @@
       const partsList = element("div");
       partsList.className = "assembly-solution__parts";
       for (const part of solution.parts) {
-        partsList.append(partRow(part, money,
-          (cat, id) => this.lockPart(cat, id),
-          (cat) => this.unlockPart(cat),
-          this.lockedParts
-        ));
+        const isLocked = this.lockedParts.get(part.category) === part.id;
+        const changed = Boolean(previous && previous.parts.find(old => old.category === part.category)?.id !== part.id);
+        partsList.append(partRow(part, money, isLocked, changed,
+          () => this.refine(solution, part, isLocked ? "unlock" : "lock"),
+          () => this.refine(solution, part, "replace")));
       }
       card.append(partsList);
 
@@ -383,82 +408,194 @@
       actions.className = "assembly-solution__actions";
       const selectBtn = element("button", "Select this build", { type: "button" });
       selectBtn.className = "assembly-btn assembly-btn--primary";
-      selectBtn.addEventListener("click", () => {
-        this.dispatchEvent(new CustomEvent("assembly:select", { detail: { solution, index }, bubbles: true }));
-      });
+      selectBtn.addEventListener("click", () => this.selectSolution(solution));
       actions.append(selectBtn);
       card.append(actions);
 
       return card;
     }
 
-    lockPart(category, partId) {
-      this.lockedParts.set(category, partId);
-      this.refreshSolutions();
+    refine(solution, part, action) {
+      const locks = new Map(this.lockedParts);
+      if (action === "lock") locks.set(part.category, part.id);
+      if (action === "unlock") locks.delete(part.category);
+      const requirements = {
+        ...this.requirements,
+        locked: Object.fromEntries(locks),
+        excluded_ids: action === "replace" ? [part.id] : [],
+      };
+      this.run("Re-optimizing and checking compatibility…", () => this.solve(requirements, locks, solution));
     }
 
-    unlockPart(category) {
-      this.lockedParts.delete(category);
-      this.refreshSolutions();
-    }
-
-    async refreshSolutions() {
-      const fields = this.brief.elements;
-      const budget = Math.round(Number(fields.budget.value) * 100);
-      const brands = value => value.split(",").map(v => v.trim()).filter(Boolean);
-
-      const locked = {};
-      for (const [category, partId] of this.lockedParts) {
-        locked[category] = partId;
+    renderCart(solution) {
+      const currency = this.dataset.currency;
+      const prices = Object.fromEntries(solution.parts.map(part => [part.offer.variant_gid, part.offer.price_minor]));
+      const table = element("table", null, { class: "assembly-cart-table" });
+      const heading = element("tr");
+      for (const title of ["Component", "Product", "Price"]) heading.append(element("th", title, { scope: "col" }));
+      const head = element("thead");
+      head.append(heading);
+      const lines = element("tbody");
+      const total = element("strong");
+      const remaining = element("p", null, { class: "assembly-cart-remaining" });
+      const renderPrices = (current, subtotal) => {
+        lines.replaceChildren();
+        for (const part of solution.parts) {
+          const row = element("tr");
+          row.append(element("th", categories[part.category], { scope: "row" }),
+            element("td", part.offer.title || part.model),
+            element("td", formatMoney(current[part.offer.variant_gid], currency)));
+          lines.append(row);
+        }
+        total.textContent = "Parts subtotal: " + formatMoney(subtotal, currency);
+        remaining.textContent = formatMoney(this.requirements.budget_minor - subtotal, currency) + " remaining in budget";
+      };
+      renderPrices(prices, solution.verification.total_minor);
+      table.append(head, lines);
+      const summary = element("div", null, { class: "assembly-cart-summary" });
+      summary.append(element("h3", "Review your build"), table, total, remaining);
+      this.cartSummary.replaceChildren(summary);
+      if (solution.parts.some(part => part.evidence_classification === "synthetic")) {
+        summary.append(element("p", "Contains synthetic demonstration inventory", { class: "assembly-cart-notice" }));
       }
 
-      this.run("Re-optimizing with locked components…", async () => {
-        const result = await this.post("configure", {
-          profile: "desktop-air-v1",
-          budget_minor: budget,
-          min_memory_gb: fields.memory.value ? Number(fields.memory.value) : null,
-          min_storage_gb: fields.storage.value ? Number(fields.storage.value) : null,
-          require_wifi: fields.wifi.checked,
-          prefer_color: fields.color.value || null,
-          preferred_manufacturers: brands(fields.preferred.value),
-          excluded_manufacturers: brands(fields.excluded.value),
-          locked,
-          limit: 3,
-        });
-
-        if (result.currency !== this.dataset.currency) throw new Error("Store currency changed. Reload before confirming your budget.");
-
-        this.currentSolutions = result.solutions;
-        this.results.replaceChildren();
-        this.comparison?.replaceChildren();
-
-        if (!this.currentSolutions.length) {
-          this.status.textContent = result.status === "infeasible"
-            ? "No verified build meets this brief with the locked components. Adjust locks or requirements."
-            : "A verified build could not be established. " + (result.termination === "time_limit" ? "The search reached its time limit." : "Compatibility evidence may be incomplete.");
-          return;
-        }
-
-        const money = cents => formatMoney(cents, result.currency);
-
-        for (const [index, solution] of this.currentSolutions.entries()) {
-          this.results.append(this.createSolutionCard(solution, index, money, budget));
-        }
-
-        this.comparison.append(this.buildComparisonTable(this.currentSolutions, money));
-        this.status.textContent = this.currentSolutions.length + " verified configurations. Prices exclude tax and shipping.";
-      });
+      const button = element("button", "Add to cart", { type: "button", class: "assembly-btn assembly-btn--primary" });
+      const cartLink = element("a", "View cart", { href: this.cartUrl("cart") });
+      button.addEventListener("click", () => this.run("Checking current prices, availability and compatibility…", async () => {
+        await this.addToCart(solution, prices, button, renderPrices);
+      }));
+      this.cartActions.replaceChildren(button, cartLink);
     }
 
-    selectSolution(index) {
-      this.selectedSolutionIndex = index;
-      const solution = this.currentSolutions[index];
-      if (!solution) return;
+    cartUrl(path) {
+      const root = window.Shopify?.routes?.root || this.dataset.root;
+      return root.replace(/\/?$/, "/") + path;
+    }
 
-      this.dispatchEvent(new CustomEvent("assembly:cart-ready", {
-        detail: { solution, currency: this.dataset.currency },
-        bubbles: true
-      }));
+    async readCart() {
+      const response = await fetch(this.cartUrl("cart.js"), {
+        cache: "no-store",
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) throw new Error("Shopify cart verification failed. Open your cart or try checking again.");
+      const cart = await response.json();
+      if (!Array.isArray(cart.items) || cart.currency !== this.dataset.currency) {
+        throw new Error("The Shopify cart currency or contents could not be verified. Open your cart to review it.");
+      }
+      return cart;
+    }
+
+    async addToCart(solution, prices, button, renderPrices) {
+      const variantGids = solution.parts.map(part => part.offer?.variant_gid);
+      if (solution.parts.length !== categoryOrder.length ||
+          !categoryOrder.every(category => solution.parts.some(part => part.category === category)) ||
+          new Set(variantGids).size !== categoryOrder.length ||
+          variantGids.some(gid => !/^gid:\/\/shopify\/ProductVariant\/[1-9]\d*$/.test(gid) ||
+            !Number.isSafeInteger(Number(gid.split("/").at(-1))))) {
+        throw new Error("Generate a complete build with eight Shopify variants before adding it.");
+      }
+
+      const { profile, budget_minor, min_memory_gb, min_storage_gb, require_wifi, locked,
+        excluded_ids, excluded_manufacturers } = this.requirements;
+      const validated = await this.post("cart-validate", {
+        profile, budget_minor, min_memory_gb, min_storage_gb, require_wifi, locked,
+        excluded_ids, excluded_manufacturers, variant_gids: variantGids, expected_prices: prices,
+      });
+      if (validated.currency !== this.dataset.currency || !validated.valid || validated.catalog_stale ||
+          validated.availability_changed || validated.report?.status !== "compatible") {
+        const details = [...(validated.changes || []), ...(validated.explanation?.attention_checks || [])];
+        throw new Error(["This build could not be added. Generate a new configuration or check your cart.", ...details].join(" "));
+      }
+
+      const live = new Map(validated.lines.map(line => [line.variant_gid, line]));
+      if (live.size !== variantGids.length || validated.lines.length !== variantGids.length ||
+          variantGids.some(gid => {
+            const line = live.get(gid);
+            return !line?.available || line.quantity !== 1 || String(line.variant_id) !== gid.split("/").at(-1) ||
+              !Number.isSafeInteger(line.price_minor) || line.price_minor < 0;
+          }) || validated.lines.reduce((sum, line) => sum + line.price_minor, 0) !== validated.total_minor) {
+        throw new Error("The live variants or subtotal did not match this configuration.");
+      }
+
+      if (variantGids.some(gid => live.get(gid).price_minor !== prices[gid])) {
+        for (const [gid, line] of live) prices[gid] = line.price_minor;
+        renderPrices(prices, validated.total_minor);
+        button.textContent = "Confirm prices and add to cart";
+        this.status.textContent = "Prices changed. Review the updated subtotal before confirming.";
+        return;
+      }
+
+      // A private line property distinguishes this build from existing items,
+      // including unrelated copies of the same variant.
+      const key = "assembly:cart:" + variantGids.slice().sort().join(",");
+      let operation = sessionStorage.getItem(key);
+      if (!operation) {
+        operation = crypto.randomUUID();
+        sessionStorage.setItem(key, operation);
+      }
+      const buildQuantities = cart => {
+        const quantities = new Map();
+        for (const item of cart.items) {
+          if (item.properties?._assembly_build !== operation) continue;
+          quantities.set(item.variant_id, (quantities.get(item.variant_id) || 0) + item.quantity);
+        }
+        return quantities;
+      };
+
+      const before = await this.readCart();
+      const added = buildQuantities(before);
+      const ids = new Set(validated.lines.map(line => line.variant_id));
+      if ([...added].some(([id, quantity]) => !ids.has(id) || quantity !== 1)) {
+        throw new Error("This build already has unexpected quantities. Review the Shopify cart before continuing.");
+      }
+      const missing = validated.lines.filter(line => !added.has(line.variant_id));
+      let cart = before;
+      if (missing.length) {
+        // A failed or interrupted POST can still change the cart. Always read it
+        // before deciding what a later retry needs to add.
+        try {
+          await fetch(this.cartUrl("cart/add.js"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ items: missing.map(line => ({
+              id: line.variant_id, quantity: 1, properties: { _assembly_build: operation },
+            })) }),
+            signal: AbortSignal.timeout(15000),
+          });
+        } catch {
+          // Cart readback determines the result even if Shopify's response was lost.
+        }
+        button.textContent = "Check cart and retry missing parts";
+        cart = await this.readCart();
+      }
+
+      const actual = buildQuantities(cart);
+      const count = [...ids].filter(id => actual.get(id) === 1).length;
+      if (count !== ids.size || actual.size !== ids.size) {
+        throw new Error(count + " of " + ids.size + " build parts are in the cart at the expected quantity. Open your cart or retry the missing parts.");
+      }
+
+      const cartLines = cart.items.filter(item => item.properties?._assembly_build === operation);
+      const pricesMatch = validated.lines.every(line => {
+        const item = cartLines.find(item => item.variant_id === line.variant_id);
+        return item?.original_price === line.price_minor;
+      });
+      const unrelatedMatch = before.items.filter(item => item.properties?._assembly_build !== operation)
+        .every(item => cart.items.some(current => current.key === item.key && current.quantity === item.quantity));
+      button.textContent = "Build added";
+      // Keep it disabled when run() restores controls after this action.
+      const completed = element("button", button.textContent, { type: "button", disabled: "", class: "assembly-btn assembly-btn--ghost" });
+      button.replaceWith(completed);
+      this.status.textContent = pricesMatch && unrelatedMatch
+        ? "All eight components are in your cart, one of each."
+        : "All eight components are in your cart, one of each. Review the cart for changes to prices or other items.";
+    }
+
+    selectSolution(solution) {
+      if (this.busy) return;
+      this.renderCart(solution);
+      this.updateStepVisibility(4);
+      this.cartActions.querySelector("button").focus();
     }
   }
   customElements.define("assembly-configurator", Configurator);
