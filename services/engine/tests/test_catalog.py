@@ -299,7 +299,17 @@ def test_shop_configure_overrides_and_cart_revalidation() -> None:
                 "budget_minor": 90000,
                 "live_currency": "CAD",
                 "live_offers": live_offers,
+                "expected_catalog_updated_at": body["updated_at"],
             }
+            republished = client.post(
+                cart_route,
+                json=cart_body | {"expected_catalog_updated_at": "2020-01-01T00:00:00Z"},
+            )
+            assert republished.status_code == 200
+            assert republished.json()["valid"] is False
+            assert republished.json()["lines"] == []
+            assert "catalog changed" in republished.json()["changes"][0].lower()
+
             for observations in (
                 [],
                 [live_offers[0] | {"inventory_quantity": 0}, *live_offers[1:]],

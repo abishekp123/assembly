@@ -55,6 +55,7 @@ const cartValidateBodySchema = z.object({
   owned: z.record(categorySchema, z.string().min(1).max(140)).optional(),
   excluded_ids: z.array(z.string().min(1).max(140)).max(64).optional(),
   excluded_manufacturers: z.array(z.string().min(1).max(140)).max(16).optional(),
+  expected_catalog_updated_at: z.iso.datetime({ offset: true }).optional(),
   expected_prices: z
     .record(variantGidSchema, z.number().int().min(0).max(1_000_000_000_000))
     .optional(),

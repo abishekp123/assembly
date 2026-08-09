@@ -20,6 +20,7 @@ assert(!markup.includes("{{"), "Update the mocked Liquid substitutions");
 const html = `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width, initial-scale=1">
 <style>${css}</style><body>${markup}<script async src="/en/configurator-loader.js"></script></body></html>`;
 const categories = ["cpu", "motherboard", "memory", "gpu", "storage", "psu", "case", "cooler"];
+const updatedAt = "2026-11-26T17:00:00.000000+00:00";
 const gid = id => "gid://shopify/ProductVariant/" + id;
 
 function solution(gpu = 103) {
@@ -83,13 +84,14 @@ async function setup(t, engine, viewport) {
         state.configure.push(body);
         const solutions = body.budget_minor < 80000 ? [] : body.excluded_ids?.includes(gid(103))
           ? [solution(108)] : [solution(), solution(108)];
-        return route.fulfill({ json: { solutions, currency: state.currency, status: solutions.length ? "optimal" : "infeasible" } });
+        return route.fulfill({ json: { solutions, updated_at: updatedAt, currency: state.currency, status: solutions.length ? "optimal" : "infeasible" } });
       }
       case "/en/apps/assembly/cart-validate": {
         state.validations.push(body);
         if (state.stale) return route.fulfill({ status: 409, json: { error: "catalog_empty" } });
         const lines = body.variant_gids.map(variant_gid => ({
           variant_gid, variant_id: Number(variant_gid.split("/").at(-1)),
+          category: solution().parts.find(part => part.id === variant_gid)?.category ?? "gpu",
           quantity: 1, available: true, price_minor: state.price,
         }));
         return route.fulfill({ json: {
@@ -189,6 +191,7 @@ test("cart revalidation blocks stale inventory and requires approval of updated 
   await page.getByRole("button", { name: /confirm prices/i }).click();
   await status(page, /all eight components/i);
   assert.equal(state.validations[0].budget_minor, 95010);
+  assert.equal(state.validations[0].expected_catalog_updated_at, updatedAt);
   assert(Object.values(state.validations.at(-1).expected_prices).every(value => value === 11000));
   assert.equal(state.writes.length, 1);
 });

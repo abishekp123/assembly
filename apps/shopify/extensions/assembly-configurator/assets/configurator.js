@@ -270,6 +270,7 @@
         }
       }
       this.requirements = requirements;
+      this.catalogUpdatedAt = result.updated_at;
       this.lockedParts = new Map(locks);
       this.currentSolutions = result.solutions;
       this.cartSummary.replaceChildren();
@@ -499,7 +500,8 @@
         excluded_ids, excluded_manufacturers } = this.requirements;
       const validated = await this.post("cart-validate", {
         profile, budget_minor, min_memory_gb, min_storage_gb, require_wifi, locked,
-        excluded_ids, excluded_manufacturers, variant_gids: variantGids, expected_prices: prices,
+        excluded_ids, excluded_manufacturers, variant_gids: variantGids,
+        expected_catalog_updated_at: this.catalogUpdatedAt, expected_prices: prices,
       });
       if (validated.currency !== this.dataset.currency || !validated.valid || validated.catalog_stale ||
           validated.availability_changed || validated.report?.status !== "compatible") {
@@ -509,9 +511,11 @@
 
       const live = new Map(validated.lines.map(line => [line.variant_gid, line]));
       if (live.size !== variantGids.length || validated.lines.length !== variantGids.length ||
-          variantGids.some(gid => {
+          solution.parts.some(part => {
+            const gid = part.offer.variant_gid;
             const line = live.get(gid);
-            return !line?.available || line.quantity !== 1 || String(line.variant_id) !== gid.split("/").at(-1) ||
+            return !line?.available || line.category !== part.category ||
+              line.quantity !== 1 || String(line.variant_id) !== gid.split("/").at(-1) ||
               !Number.isSafeInteger(line.price_minor) || line.price_minor < 0;
           }) || validated.lines.reduce((sum, line) => sum + line.price_minor, 0) !== validated.total_minor) {
         throw new Error("The live variants or subtotal did not match this configuration.");

@@ -61,6 +61,7 @@ class CartValidateRequest(Record):
     owned: dict[Category, Name] = Field(default_factory=dict)
     excluded_ids: tuple[Name, ...] = ()
     excluded_manufacturers: tuple[Name, ...] = ()
+    expected_catalog_updated_at: datetime | None = None
     expected_prices: dict[VariantGid, Money] = Field(default_factory=dict)
     live_currency: SupportedCurrency
     live_offers: tuple[LiveOfferObservation, ...] = Field(max_length=16)
@@ -272,16 +273,24 @@ def shop_cart_validate(
 ) -> dict[str, object]:
     loaded = current_catalog(request, shop, db)
 
-    if body.live_currency != loaded.catalog.currency:
+    invalidation = None
+    if (
+        body.expected_catalog_updated_at is not None
+        and body.expected_catalog_updated_at != loaded.updated_at
+    ):
+        invalidation = "The catalog changed since this build was generated. Generate a new build."
+    elif body.live_currency != loaded.catalog.currency:
+        invalidation = (
+            f"Currency mismatch: catalog uses {loaded.catalog.currency}, "
+            f"storefront reported {body.live_currency}."
+        )
+    if invalidation:
         return {
             "valid": False,
             "catalog_stale": loaded.dirty,
             "price_changed": False,
             "availability_changed": False,
-            "changes": [
-                f"Currency mismatch: catalog uses {loaded.catalog.currency}, "
-                f"storefront reported {body.live_currency}."
-            ],
+            "changes": [invalidation],
             "total_minor": None,
             "currency": loaded.catalog.currency,
             "lines": [],
