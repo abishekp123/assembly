@@ -17,6 +17,8 @@ Both return a JSON object with one string field named `status`. Readiness verifi
 
 Consult the running engine at /docs for the complete request forms and /openapi.json for machine-readable contracts. Structured requirements can be filled directly without invoking a provider. The HTTP request limit is 4 MiB, including chunked bodies. Oversized requests return 413. Malformed input returns 422 with field locations and error codes. A valid infeasible query returns 200 with a solver outcome.
 
-These are local, stateless engineering endpoints. The caller supplies the snapshot. Only a future authenticated merchant gateway can establish which prices, offers, locks and evidence are authoritative for a storefront or cart.
+These are local, stateless engineering endpoints. The caller supplies the snapshot. The authenticated Shopify App Proxy and tenant gateway supply merchant context for storefront configuration and cart verification.
 
 Shop-scoped configuration and cart verification return 409 when a snapshot is dirty, over 30 minutes old or contains fixtures no longer permitted for that shop. Reconcile before retrying. The engine exposes strict-model search status independently of unresolved evidence for explicitly locked parts. The latter appears in verification_gaps. Shop-level publication eligibility is read from the Online Store publication in Shopify Admin.
+
+The storefront sends the configure response timestamp as `expected_catalog_updated_at` with its cart validation request. A different publication requires the shopper to generate a new build. Cart validation reads current Shopify offers and compares their prices with `expected_prices`. The shopper must confirm a revised subtotal before retrying.

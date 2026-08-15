@@ -5,9 +5,9 @@
 | 0 • Foundation | Local engine, database, official embedded app, checks and CI configuration | Local checks and hosted CI validated |
 | 1 • Hardware data and compatibility | Evidence-backed rules across eight categories with unknown-data coverage | Two bounded profiles implemented. Radiators and complex layouts outstanding. |
 | 2 • Optimization | Independently verified CP-SAT results match bounded exhaustive enumeration | Implemented for both profiles, 512-variant input cap. |
-| 3 • Intent | Structured extraction, clarification, evaluation and offline form | Engine and provider adapter implemented. Live evaluation and shopper UI pending. |
-| 4 • Shopify | Tenant isolation, synchronized variants, reconciliation and verified webhooks | Pending |
-| 5 • Storefront | Accessible configuration, comparison, replacement and cart recovery | Pending |
+| 3 • Intent | Structured extraction, clarification, evaluation and offline form | Engine, provider adapter and shopper brief implemented. Live provider evaluation pending. |
+| 4 • Shopify | Tenant isolation, synchronized variants, reconciliation and verified webhooks | Implemented. Development-store catalog verified. |
+| 5 • Storefront | Accessible configuration, comparison, replacement and cart recovery | Implemented. Live storefront and cart acceptance pending. |
 | 6 • Evaluation | Reproducible correctness, failure and performance measurements | Pending |
 | 7 • Release | Clean setup, storefront demo and deployment review | Pending |
 
@@ -46,3 +46,13 @@ Verified the designated development shop GID and organization 249916062 with Sho
 App and operator reconciliation use the same readCatalog and tenant gateway. A real development-store response had a null product URL despite confirmed Online Store publication. Catalog and live-offer reads now query the channel publication explicitly. The proxy uses a relative route. Synthetic evidence requires an explicitly named shop and explicit opt-in. Stale or invalidated snapshots fail closed at configuration and cart validation.
 
 Published PostgreSQL catalog: 33 scanned, 32 mapped, one intentionally unmapped, zero rejected and 30 synthetic. Three optimal 8-part alternatives passed 58 modeled checks each with USD totals of 1,242, 1,257 and 1,282. The run matched live fixture prices and quantities, excluded the out-of-stock GPU, rejected invalid requirements, distinguished the timeout and zero budget, and reported unknown BIOS for the manufacturer pair. No physical inventory attestation was supplied. See evaluation/reports/development-store-configuration.json.
+
+## August • Storefront contracts and cart verification
+
+`1cbd179` restricts the signed Shopify proxy cart payload to distinct variant GIDs and preserves the brief's manufacturer exclusions during engine revalidation. Missing live offers and zero or unknown stock on synthetic variants block submission. PostgreSQL coverage exercises these results. `d167243` restores step visibility and the structured path, sends locks and replacement exclusions to the solver, invalidates obsolete cart selections, and checks market currency. It revalidates the eight variants, seeks acknowledgement of price changes, tags Ajax lines for recovery, and reads back exact quantities before confirming. The configurator bundle loads on the first interaction to meet Shopify’s app block asset check. `59adc43` checks that the selected build still uses the current catalog publication and that each revalidated variant retains its component category.
+
+The designated development store was reconciled without reseeding. The refreshed USD catalog contains 32 mapped variants, 30 synthetic, and one unmapped. Three eight-part baseline builds passed 58 checks each. Three re-optimized builds held the selected CPU and replaced the GPU, passing 67 checks each. An independent Shopify Admin read confirmed current price, availability and requested quantity one for each of eight variants in a USD 1,582 build. The tenant API test did not add anything to a cart. The manufacturer pair's installed BIOS remains unknown.
+
+## September • Targeted regression and live gate
+
+Four mocked Playwright scenarios passed on Chromium and WebKit. The Docker and local checks passed 82 offline engine cases, 3 PostgreSQL cases and 6 Shopify cases, plus Ruff, mypy, ESLint, TypeScript, app builds and Theme Check. Shopify CLI rejected the locally configured storefront password after identifying the linked store. The storefront, signed proxy, real Ajax cart and screenshots still require a successful preview. See PROGRESS.md for the exact resume steps. The app was not released.
