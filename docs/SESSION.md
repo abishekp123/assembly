@@ -56,3 +56,7 @@ The designated development store was reconciled without reseeding. The refreshed
 ## September • Targeted regression and live gate
 
 Four mocked Playwright scenarios passed on Chromium and WebKit. The Docker and local checks passed 82 offline engine cases, 3 PostgreSQL cases and 6 Shopify cases, plus Ruff, mypy, ESLint, TypeScript, app builds and Theme Check. Shopify CLI rejected the locally configured storefront password after identifying the linked store. The storefront, signed proxy, real Ajax cart and screenshots still require a successful preview. See PROGRESS.md for the exact resume steps. The app was not released.
+
+## August • V8 live acceptance retry
+
+On November 28, 2026, the engine and PostgreSQL were healthy on the `805046d` checkpoint. The documented CLI launcher loaded the updated storefront password from the ignored app env file, but Shopify CLI rejected it for the linked Assembly store. A separate request through Shopify’s storefront password form also left a fresh session locked. Live storefront acceptance remains pending at 0/8 cart variants. September reliability and release work awaits live acceptance. See PROGRESS.md for the password check and the exact cart verification steps.
