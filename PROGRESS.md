@@ -24,10 +24,16 @@ Implementation checkpoints on `master` are `1cbd179` (server cart validation), `
 
 Shopify CLI again identified the Assembly dev store and rejected the storefront password before starting the preview. The documented two-file Node launcher loaded the same nonempty value as the ignored app env file, without surrounding whitespace or line breaks. An isolated session also submitted the configured value to Shopify’s storefront password form with its session and form token. The store stayed behind the gate. The engine and PostgreSQL were healthy. The theme block, signed proxy, real cart (0/8 verified) and screenshots still await preview access.
 
+## Live preview restored • November 28, 2026
+
+The updated storefront password worked. Shopify CLI rejected an ignored `.shopify` cache inside the extension; moving it into the app’s ignored cache directory allowed the development preview to start. The [local preview](http://127.0.0.1:9293/) returned HTTP 200 with the Shopify theme. The preview home page currently has no PC configurator block. Reconciliation published 32 mapped variants (30 synthetic) in USD. Engine and PostgreSQL are healthy.
+
+Shopify forwarded a proxy request to the app, but the storefront returned HTTP 500 and the app had no offline merchant session. An unsigned direct request to the local app returned HTTP 400. Signed App Proxy success, Shopify cart acceptance (0/8) and screenshots remain pending. The Chrome connection reported a missing browser network policy and the in-app browser was unavailable.
+
 ## Resume
 
-1. Check **Password protection** in [Online Store preferences](https://admin.shopify.com/store/assembly-demo-ees1knuh/online_store/preferences). Confirm the saved password unlocks the [development storefront](https://assembly-demo-ees1knuh.myshopify.com/password) in a fresh browser session. Update `SHOPIFY_FLAG_STORE_PASSWORD` in the ignored `apps/shopify/.env` locally if needed. Keep the password out of chat and logs.
-2. Run `docker compose up --build -d --wait engine` from the repo root. In `apps/shopify`, run the preview command in [Shopify setup](apps/shopify/README.md#assembly-development-store-preview). Open the CLI theme-editor link in Chrome. If needed, add the **PC configurator** app block to an app-compatible section and save the development preview theme.
+1. Keep the current preview running or restart it with [Shopify setup](apps/shopify/README.md#assembly-development-store-preview). Open [Assembly in Shopify Admin](https://admin.shopify.com/store/assembly-demo-ees1knuh/apps/228276fee9471b403462a9180b03c3e2) for the development store and let it load so the app can establish its offline merchant session.
+2. In the [development theme editor](https://assembly-demo-ees1knuh.myshopify.com/admin/themes/163725770854/editor), add **PC configurator** from **Apps** to the home page, then save the development theme. Reconnect Chrome if Codex reports a browser network-policy error. Open the local preview and confirm the block is present.
 3. If needed, run `node --env-file=.env apps/shopify/scripts/reconcile-dev.mjs` from the repo root to refresh the 30-minute catalog. Load the preview and check the signed App Proxy summary, intent and configure paths. Generate and compare USD builds, lock the CPU, replace the GPU, and verify the locked variant survived.
 4. Select a synthetic build and add it. Independently read the locale-aware `cart.js` in the same browser session and compare the eight expected variant IDs and quantity increments with the pre-add baseline. Verify unrelated lines and confirm the cart link. Capture sanitized screenshots and results. Stop before checkout.
 5. After the live gate passes, continue September browser and release work.

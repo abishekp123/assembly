@@ -17,6 +17,8 @@ ASSEMBLY_ENGINE_URL=http://127.0.0.1:8100 \
   app dev --store assembly-demo-ees1knuh.myshopify.com
 ```
 
+After the CLI reports the development preview is ready, open the embedded app in that development store’s Shopify Admin to initialize its offline merchant session. If the CLI reports an unexpected extension directory, check for a nested ignored `.shopify` cache. Move that cache outside the extension and restart the preview.
+
 Use the CLI theme-editor link in Chrome. If the configurator is absent, add **PC configurator** from the app blocks in a section that supports apps. Save the development preview theme and use its storefront preview link. Refresh stale catalog data with the repository root reconciliation command. [Shopify theme extension preview](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/build#step-2-preview-your-theme-app-extension)
 
 Run the mocked Playwright tests from the repository root with `node --test apps/shopify/tests/storefront.browser.mjs`. They use the installed Playwright Chromium and WebKit binaries. On a fresh machine, install the browsers from `apps/shopify` using `npx playwright-core install chromium webkit`. For the extension bundle and Theme Check, run `npm run shopify -- app build` from `apps/shopify`.

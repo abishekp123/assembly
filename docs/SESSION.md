@@ -60,3 +60,7 @@ Four mocked Playwright scenarios passed on Chromium and WebKit. The Docker and l
 ## August • V8 live acceptance retry
 
 On November 28, 2026, the engine and PostgreSQL were healthy on the `805046d` checkpoint. The documented CLI launcher loaded the updated storefront password from the ignored app env file, but Shopify CLI rejected it for the linked Assembly store. A separate request through Shopify’s storefront password form also left a fresh session locked. Live storefront acceptance remains pending at 0/8 cart variants. September reliability and release work awaits live acceptance. See PROGRESS.md for the password check and the exact cart verification steps.
+
+## August • Development preview restored
+
+The updated storefront password allowed Shopify CLI to configure the host theme. A nested ignored cache tripped the extension directory allowlist; moving it outside the extension restored the local preview. The host is a development theme. Shopify reconciliation published 32 mapped variants, including 30 synthetic variants, in USD. The preview served the Shopify theme, but the home page lacked the configurator block. The live proxy reached the application and returned a storefront error with no offline merchant session present. The app rejected a direct unsigned request with HTTP 400. The Chrome connection was unavailable. The next acceptance step is to initialize the app in the store’s Admin, add the app block to the development theme, then verify signed calls and the eight-line storefront cart. See PROGRESS.md.
