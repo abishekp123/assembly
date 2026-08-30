@@ -64,3 +64,9 @@ On November 28, 2026, the engine and PostgreSQL were healthy on the `805046d` ch
 ## August • Development preview restored
 
 The updated storefront password allowed Shopify CLI to configure the host theme. A nested ignored cache tripped the extension directory allowlist; moving it outside the extension restored the local preview. The host is a development theme. Shopify reconciliation published 32 mapped variants, including 30 synthetic variants, in USD. The preview served the Shopify theme, but the home page lacked the configurator block. The live proxy reached the application and returned a storefront error with no offline merchant session present. The app rejected a direct unsigned request with HTTP 400. The Chrome connection was unavailable. The next acceptance step is to initialize the app in the store’s Admin, add the app block to the development theme, then verify signed calls and the eight-line storefront cart. See PROGRESS.md.
+
+## August • Live storefront and eight-variant cart acceptance
+
+Authenticated Chromium exercised the real Shopify development theme and signed App Proxy. Live configuration exposed an exhaustive Zod enum record requiring all eight slots even for an empty or one-category lock. Sparse lock and owned-part maps now pass validation without accepting unknown categories. An established offline merchant session served summary, intent, configure and cart-validate requests.
+
+Three solutions remained independently compatible after the CPU lock and GPU replacement, with 67 checks each. Live Shopify offers confirmed the selected synthetic build at USD 1,582. The actual Ajax cart increased by one unit for each of eight expected variant IDs. An independent read in the same browser context confirmed all increments and preservation of a separate synthetic item. The Shopify cart page rendered and the trial stopped before checkout.

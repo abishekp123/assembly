@@ -7,8 +7,8 @@ The May–September labels organize milestones. Git records actual implementatio
 | May — foundation | Official Shopify app, FastAPI, PostgreSQL and CI. |
 | June — engineering | Two compatibility profiles, independently validated CP-SAT search and bounded exhaustive comparisons. |
 | July — commerce infrastructure | Structured intent, authenticated catalog gateway, webhook invalidation, overrides and transaction-safe publication. |
-| August — storefront | Shopper workflow and cart verification implemented. Shopify Admin reads and solver work verified. The storefront and cart acceptance gate is pending. |
-| September — release | Four targeted mocked browser tests pass. Live browser testing and broader reliability and release work await the August gate. |
+| August — storefront | Shopper workflow and cart verification implemented. Shopify Admin reads and solver work verified. The development storefront and real cart passed live acceptance. |
+| September — release | Live acceptance passed. Final reliability, visual verification and release handoff are in progress. |
 
 ## Validation checkpoint • November 26, 2026
 
@@ -30,10 +30,12 @@ The updated storefront password worked. Shopify CLI rejected an ignored `.shopif
 
 Shopify forwarded a proxy request to the app, but the storefront returned HTTP 500 and the app had no offline merchant session. An unsigned direct request to the local app returned HTTP 400. Signed App Proxy success, Shopify cart acceptance (0/8) and screenshots remain pending. The Chrome connection reported a missing browser network policy and the in-app browser was unavailable.
 
+## August live acceptance • November 28, 2026
+
+The offline merchant session is established and the PC configurator renders in the development theme. Playwright used the authenticated Shopify CLI preview. Signed summary, intent, configure and cart validation succeeded. Initial configuration exposed an exhaustive Zod category map. The proxy now accepts empty and partial lock/owned maps and rejects unknown categories.
+
+Three original builds were independently compatible. Locking the CPU and replacing the GPU produced three builds retaining that CPU and excluding the original GPU, each passing 67 checks. Live Shopify price and availability validation confirmed a fully synthetic USD 1,582 build. Independent readback of the same session’s Shopify `cart.js` verified all eight exact variants at +1 each and the seeded unrelated line at its original quantity. The actual Shopify cart page rendered. No checkout was attempted.
+
 ## Resume
 
-1. Keep the current preview running or restart it with [Shopify setup](apps/shopify/README.md#assembly-development-store-preview). Open [Assembly in Shopify Admin](https://admin.shopify.com/store/assembly-demo-ees1knuh/apps/228276fee9471b403462a9180b03c3e2) for the development store and let it load so the app can establish its offline merchant session.
-2. In the [development theme editor](https://assembly-demo-ees1knuh.myshopify.com/admin/themes/163725770854/editor), add **PC configurator** from **Apps** to the home page, then save the development theme. Reconnect Chrome if Codex reports a browser network-policy error. Open the local preview and confirm the block is present.
-3. If needed, run `node --env-file=.env apps/shopify/scripts/reconcile-dev.mjs` from the repo root to refresh the 30-minute catalog. Load the preview and check the signed App Proxy summary, intent and configure paths. Generate and compare USD builds, lock the CPU, replace the GPU, and verify the locked variant survived.
-4. Select a synthetic build and add it. Independently read the locale-aware `cart.js` in the same browser session and compare the eight expected variant IDs and quantity increments with the pre-add baseline. Verify unrelated lines and confirm the cart link. Capture sanitized screenshots and results. Stop before checkout.
-5. After the live gate passes, continue September browser and release work.
+The active August gate is complete. Run the targeted release checks and review the desktop and mobile storefront at the [CLI preview](http://127.0.0.1:9293/). Document the signed proxy and cart boundaries, actual screenshots, deployment requirements and known limitations before handing off. Production publication requires authorization.
