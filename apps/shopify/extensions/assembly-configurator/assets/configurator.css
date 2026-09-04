@@ -5,11 +5,13 @@
 
 assembly-configurator {
   display: block;
-  max-width: 72rem;
+  max-width: 68em;
   margin: 2rem auto;
   padding: 0 clamp(1rem, 4vw, 3rem);
-  color: inherit;
-  font: inherit;
+  color: var(--assembly-text);
+  font-size: max(16px, 1em);
+  line-height: 1.5;
+  letter-spacing: normal;
   --assembly-radius: 6px;
   --assembly-focus: #3572ac;
   --assembly-border: #d1d1d1;
@@ -36,11 +38,11 @@ assembly-configurator h3 {
   line-height: 1.2;
 }
 
-assembly-configurator h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
-assembly-configurator h3 { font-size: 1.125rem; }
+assembly-configurator h2 { font-size: clamp(1.5em, 3vw, 2em); }
+assembly-configurator h3 { font-size: 1.125em; }
 
 assembly-configurator p { margin: 0.5rem 0; line-height: 1.6; color: var(--assembly-text); }
-assembly-configurator small { font-size: 0.875rem; color: var(--assembly-muted); }
+assembly-configurator small { font-size: 0.875em; color: var(--assembly-muted); }
 
 assembly-configurator form { margin: 1.5rem 0; }
 assembly-configurator fieldset {
@@ -52,7 +54,7 @@ assembly-configurator fieldset {
 }
 
 assembly-configurator label { display: grid; gap: 0.375rem; }
-assembly-configurator label > span { font-weight: 500; font-size: 0.875rem; }
+assembly-configurator label > span { font-weight: 500; font-size: 0.875em; }
 
 assembly-configurator input,
 assembly-configurator select,
@@ -90,6 +92,7 @@ assembly-configurator button {
   padding: 0.75em 1.5em;
   border: 0;
   border-radius: var(--assembly-radius);
+  min-block-size: 44px;
   font: inherit;
   font-weight: 500;
   cursor: pointer;
@@ -103,15 +106,19 @@ assembly-configurator button:disabled {
 
 assembly-configurator button:active:not(:disabled) { transform: scale(0.98); }
 
+assembly-configurator form button[type="submit"],
 .assembly-btn--primary {
   color: white;
   background: var(--assembly-primary);
 }
+assembly-configurator form button[type="submit"]:hover:not(:disabled),
 .assembly-btn--primary:hover:not(:disabled) { background: var(--assembly-primary-hover); }
 
+assembly-configurator [data-structured],
 .assembly-btn--ghost {
   color: var(--assembly-primary);
   background: var(--assembly-ghost);
+  border: 1px solid var(--assembly-border);
 }
 .assembly-btn--ghost:hover:not(:disabled) { background: var(--assembly-ghost-hover); }
 
@@ -136,7 +143,7 @@ assembly-configurator summary::before {
   content: "▸";
   display: inline-block;
   margin-right: 0.5rem;
-  font-size: 0.75rem;
+  font-size: 0.75em;
   transition: transform 0.15s ease;
 }
 assembly-configurator details[open] > summary::before { transform: rotate(90deg); }
@@ -145,7 +152,7 @@ assembly-configurator details[open] > summary::before { transform: rotate(90deg)
 
 .assembly-fields {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13em), 1fr));
   gap: 1rem;
 }
 
@@ -155,16 +162,16 @@ assembly-configurator details[open] > summary::before { transform: rotate(90deg)
   gap: 0.5rem;
   margin-top: 1rem;
 }
-.assembly-check input[type="checkbox"] { width: 1.125rem; height: 1.125rem; accent-color: var(--assembly-primary); }
+.assembly-check input[type="checkbox"] { width: 1.125em; height: 1.125em; accent-color: var(--assembly-primary); }
 
 /* --- Status & Notes ------------------------------------------------------- */
 
-[role="status"][data-status] {
+assembly-configurator [data-status] {
   min-height: 1.5rem;
   padding: 0.75rem 1rem;
   background: color-mix(in srgb, var(--assembly-focus) 8%, transparent);
   border-radius: var(--assembly-radius);
-  font-size: 0.9375rem;
+  font-size: 0.9375em;
 }
 
 [data-notes] p {
@@ -173,7 +180,7 @@ assembly-configurator details[open] > summary::before { transform: rotate(90deg)
   background: var(--assembly-notice);
   color: var(--assembly-notice-text);
   border-radius: var(--assembly-radius);
-  font-size: 0.875rem;
+  font-size: 0.875em;
 }
 
 /* --- Step Visibility ------------------------------------------------------ */
@@ -193,7 +200,7 @@ assembly-configurator [data-step][hidden] { display: none; }
 
 .assembly-solution__header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -205,15 +212,15 @@ assembly-configurator [data-step][hidden] { display: none; }
 .assembly-solution__title { margin: 0; }
 
 .assembly-solution__pricing { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; text-align: right; }
-.assembly-solution__total { font-size: 1.25rem; font-weight: 600; color: var(--assembly-primary); }
-.assembly-solution__remaining { font-size: 0.875rem; color: var(--assembly-muted); }
+.assembly-solution__total { font-size: 1.25em; font-weight: 600; color: var(--assembly-primary); }
+.assembly-solution__remaining { font-size: 0.875em; color: var(--assembly-muted); }
 
 .assembly-solution__notice {
   margin: 0;
   padding: 0.75rem 1.25rem;
   background: var(--assembly-notice);
   color: var(--assembly-notice-text);
-  font-size: 0.875rem;
+  font-size: 0.875em;
   border-bottom: 1px solid var(--assembly-border);
 }
 
@@ -239,26 +246,25 @@ assembly-configurator [data-step][hidden] { display: none; }
 
 .assembly-part__content { flex: 1; min-width: 0; }
 .assembly-part__content details { margin: 0; }
-.assembly-part__content summary { font-size: 0.9375rem; font-weight: 500; }
-.assembly-part__content ul { margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.8125rem; color: var(--assembly-muted); }
+.assembly-part__content summary { font-size: 0.9375em; font-weight: 500; }
+.assembly-part__content ul { margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.8125em; color: var(--assembly-muted); }
 .assembly-part__content li { margin: 0.25rem 0; }
 
 .assembly-part__actions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.375rem;
-  flex-shrink: 0;
-  min-width: 6rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5em;
 }
-.assembly-part__actions strong { font-size: 1.125rem; font-weight: 600; white-space: nowrap; color: var(--assembly-primary); }
-.assembly-part__actions button { margin: 0; padding: 0.375em 0.875em; font-size: 0.8125rem; width: 100%; text-align: center; }
+.assembly-part__actions strong { font-size: 1.0625em; font-weight: 600; white-space: nowrap; color: var(--assembly-primary); }
+.assembly-part__actions button { margin: 0; padding: 0.375em 0.875em; font-size: 0.875em; }
 
 /* --- Explanation ---------------------------------------------------------- */
 
 .assembly-solution__explanation { margin: 1rem 1.25rem; padding: 0; border: 0; }
-.assembly-solution__explanation summary { font-size: 0.875rem; color: var(--assembly-muted); }
-.assembly-solution__explanation ul { margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.8125rem; color: var(--assembly-text); }
+.assembly-solution__explanation summary { font-size: 0.875em; color: var(--assembly-muted); }
+.assembly-solution__explanation ul { margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.8125em; color: var(--assembly-text); }
 .assembly-solution__explanation li { margin: 0.25rem 0; }
 
 /* --- Solution Actions ----------------------------------------------------- */
@@ -281,7 +287,7 @@ assembly-configurator [data-step][hidden] { display: none; }
 .assembly-comparison {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: 0.875em;
   min-width: 480px;
 }
 
@@ -300,7 +306,17 @@ assembly-configurator [data-step][hidden] { display: none; }
   white-space: nowrap;
 }
 
-.assembly-comparison td:first-child { font-weight: 500; color: var(--assembly-muted); white-space: nowrap; }
+[data-comparison] caption {
+  padding: 0.5em 0;
+  text-align: start;
+  font-weight: 600;
+}
+
+.assembly-comparison th:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
 
 .assembly-comparison__img { width: 2.5rem; height: 2.5rem; object-fit: contain; border-radius: 4px; margin-bottom: 0.375rem; }
 
@@ -311,7 +327,7 @@ assembly-configurator [data-step][hidden] { display: none; }
   display: inline-block;
   margin-top: 0.25rem;
   padding: 0.125em 0.5em;
-  font-size: 0.6875rem;
+  font-size: 0.6875em;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -323,7 +339,7 @@ assembly-configurator [data-step][hidden] { display: none; }
 .assembly-lock-label {
   display: inline-block;
   margin-top: 0.25rem;
-  font-size: 0.75rem;
+  font-size: 0.75em;
   color: var(--assembly-focus);
 }
 
@@ -341,16 +357,17 @@ assembly-configurator [data-step][hidden] { display: none; }
   .assembly-solution__header { flex-direction: column; align-items: flex-start; }
   .assembly-solution__pricing { align-items: flex-start; text-align: left; }
   .assembly-part { flex-wrap: wrap; }
-  .assembly-part__actions { flex-direction: row; align-items: center; width: 100%; justify-content: flex-end; flex-wrap: wrap; }
-  .assembly-part__actions button { width: auto; }
+  .assembly-part__actions { width: 100%; }
   .assembly-fields { grid-template-columns: 1fr; }
+  .assembly-cart-table th,
+  .assembly-cart-table td { padding-inline: 0.375rem; }
 }
 
 /* --- Hint text ------------------------------------------------------------ */
 
 .assembly-hint {
   margin: 0.5rem 0 1rem;
-  font-size: 0.875rem;
+  font-size: 0.875em;
   color: var(--assembly-muted);
 }
 
@@ -362,7 +379,7 @@ assembly-configurator [data-step][hidden] { display: none; }
   width: 100%;
   border-collapse: collapse;
   margin-bottom: 1rem;
-  font-size: 0.9375rem;
+  font-size: 0.9375em;
 }
 
 .assembly-cart-table th,
@@ -376,7 +393,7 @@ assembly-configurator [data-step][hidden] { display: none; }
 
 .assembly-cart-remaining {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: 0.9375em;
   color: var(--assembly-muted);
 }
 
@@ -386,7 +403,7 @@ assembly-configurator [data-step][hidden] { display: none; }
   background: var(--assembly-notice);
   color: var(--assembly-notice-text);
   border-radius: var(--assembly-radius);
-  font-size: 0.875rem;
+  font-size: 0.875em;
 }
 
 /* --- Cart Actions --------------------------------------------------------- */
@@ -401,4 +418,16 @@ assembly-configurator [data-cart-actions] {
   border-top: 1px solid var(--assembly-border);
   background: #fafafa;
   border-radius: 0 0 var(--assembly-radius) var(--assembly-radius);
+}
+
+assembly-configurator [data-cart-actions] a {
+  color: var(--assembly-primary);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+assembly-configurator [data-cart-actions] button { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  assembly-configurator * { transition: none; }
 }

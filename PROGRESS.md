@@ -32,9 +32,13 @@ Shopify forwarded a proxy request to the app, but the storefront returned HTTP 5
 
 ## August live acceptance • November 28, 2026
 
-The offline merchant session is established and the PC configurator renders in the development theme. Playwright used the authenticated Shopify CLI preview. Signed summary, intent, configure and cart validation succeeded. Initial configuration exposed an exhaustive Zod category map. The proxy now accepts empty and partial lock/owned maps and rejects unknown categories.
+At `9ca1141`, the offline merchant session is established and the PC configurator renders in the development theme. Playwright used the authenticated Shopify CLI preview. Signed summary, intent, configure and cart validation succeeded. Initial configuration exposed an exhaustive Zod category map. The proxy now accepts empty and partial lock/owned maps and rejects unknown categories.
 
 Three original builds were independently compatible. Locking the CPU and replacing the GPU produced three builds retaining that CPU and excluding the original GPU, each passing 67 checks. Live Shopify price and availability validation confirmed a fully synthetic USD 1,582 build. Independent readback of the same session’s Shopify `cart.js` verified all eight exact variants at +1 each and the seeded unrelated line at its original quantity. The actual Shopify cart page rendered. No checkout was attempted.
+
+## September visual validation • November 28, 2026
+
+The live theme exposed theme-root typography that made component names, prices and controls too small. Updated sizing, button hierarchy and touch targets. Moved comparison ahead of the long build cards and kept component names visible while scrolling. Live Chromium checked desktop and the keyboard-focusable comparison at 390 px. The four mocked Chromium/WebKit scenarios and Shopify Theme Check passed.
 
 ## Resume
 

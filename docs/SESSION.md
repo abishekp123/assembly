@@ -70,3 +70,7 @@ The updated storefront password allowed Shopify CLI to configure the host theme.
 Authenticated Chromium exercised the real Shopify development theme and signed App Proxy. Live configuration exposed an exhaustive Zod enum record requiring all eight slots even for an empty or one-category lock. Sparse lock and owned-part maps now pass validation without accepting unknown categories. An established offline merchant session served summary, intent, configure and cart-validate requests.
 
 Three solutions remained independently compatible after the CPU lock and GPU replacement, with 67 checks each. Live Shopify offers confirmed the selected synthetic build at USD 1,582. The actual Ajax cart increased by one unit for each of eight expected variant IDs. An independent read in the same browser context confirmed all increments and preservation of a separate synthetic item. The Shopify cart page rendered and the trial stopped before checkout.
+
+## September • Storefront visual refinement
+
+Live Chromium exposed undersized type inherited from the theme root. The configurator now has readable relative type, clear action hierarchy, larger touch targets and an accessible scroll region above the build cards. Verified layout and keyboard focus on the actual development storefront at desktop and 390 px widths. The four mocked browser scenarios and the CLI theme extension build passed.
