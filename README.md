@@ -2,9 +2,9 @@
 
 Everything you need. Everything works together.
 
-Assembly is an open-source Shopify PC configurator under development. It separates shopper intent, mathematical selection and deterministic hardware verification. Its release target is a purchasable build drawn from one merchant's current inventory.
+Assembly is an open-source Shopify PC configurator that turns a shopper’s requirements into compatible builds from one merchant’s catalog. The development-store demo has verified configuration, component replacement and eight-line Shopify cart addition.
 
-Start with the [product requirements](PRD.md), [architecture](docs/architecture/overview.md) and [milestone ledger](docs/SESSION.md).
+Start with the [development-store demo](docs/demo.md), [architecture](docs/architecture/overview.md), [product requirements](PRD.md) or [milestone ledger](docs/SESSION.md).
 
 ## Local development
 
@@ -79,3 +79,9 @@ node --env-file=.env apps/shopify/scripts/verify-dev.mjs
 ```
 
 The operator command uses the same variant reader and publication gateway as the embedded merchant application. [Recorded development-store configurations](evaluation/reports/development-store-configuration.json) include three independently verified synthetic desktops and a separately unresolved manufacturer BIOS case.
+
+For the end-to-end shopper workflow, follow the [live acceptance procedure](docs/demo.md#reproduce-live-acceptance).
+
+## Release status
+
+Developer demonstration verified on Shopify using synthetic inventory. Before public deployment, configure production hosting, persistent session storage, admission controls, reconciliation and operational monitoring. Complete the privacy and onboarding review described in the [release notes](docs/demo.md#production-requirements).

@@ -8,7 +8,7 @@ The May–September labels organize milestones. Git records actual implementatio
 | June — engineering | Two compatibility profiles, independently validated CP-SAT search and bounded exhaustive comparisons. |
 | July — commerce infrastructure | Structured intent, authenticated catalog gateway, webhook invalidation, overrides and transaction-safe publication. |
 | August — storefront | Shopper workflow and cart verification implemented. Shopify Admin reads and solver work verified. The development storefront and real cart passed live acceptance. |
-| September — release | Live acceptance passed. Final reliability, visual verification and release handoff are in progress. |
+| September — release | Release validation and handoff complete for the development demo. Production setup and authorization remain open. |
 
 ## Validation checkpoint • November 26, 2026
 
@@ -38,8 +38,16 @@ Three original builds were independently compatible. Locking the CPU and replaci
 
 ## September visual validation • November 28, 2026
 
-The live theme exposed theme-root typography that made component names, prices and controls too small. Updated sizing, button hierarchy and touch targets. Moved comparison ahead of the long build cards and kept component names visible while scrolling. Live Chromium checked desktop and the keyboard-focusable comparison at 390 px. The four mocked Chromium/WebKit scenarios and Shopify Theme Check passed.
+At `220ca2e`, the live theme exposed typography that made component names, prices and controls too small. Updated sizing, button hierarchy and touch targets. Moved comparison ahead of the long build cards and kept component names visible while scrolling. Live Chromium checked desktop and the keyboard-focusable comparison at 390 px. The four mocked Chromium/WebKit scenarios and Shopify Theme Check passed.
+
+## September reliability and readiness • November 28, 2026
+
+- **Checks** — 82 offline engine cases, 3 PostgreSQL cases, 12 Shopify cases and 4 mocked Playwright scenarios passed. Ruff, strict mypy, ESLint, TypeScript, production app build and Theme Check passed.
+- **Live repeat** — The opt-in Chromium runner proved 8/8 quantity increments and preserved one unrelated line. A second submission did not issue another cart add or change quantities. The Shopify cart page displayed the nine-item result. Signed proxy verification passed. Direct unsigned proxy requests returned HTTP 400.
+- **Reliability** — PostgreSQL exercised stale catalogs, changed publications, missing live inventory and tenant isolation. Offline tests covered timeouts and intent-provider fallback. Browser scenarios covered acknowledgement of revised prices and reconciliation after partial or ambiguous cart writes.
+- **Benchmarks** — 21 optimal synthetic solves. P95 was 10.789 ms, 75.937 ms and 766.223 ms for 16, 100 and 500 variants respectively. Each size has seven runs. See [methodology and raw results](evaluation/README.md).
+- **Evidence** — [Demo, screenshots and opt-in runner](docs/demo.md). The development demo is ready. Production hosting, persistent sessions, admission controls, monitoring, merchant and privacy onboarding, and publication approval remain required. No production publication was performed.
 
 ## Resume
 
-The active August gate is complete. Run the targeted release checks and review the desktop and mobile storefront at the [CLI preview](http://127.0.0.1:9293/). Document the signed proxy and cart boundaries, actual screenshots, deployment requirements and known limitations before handing off. Production publication requires authorization.
+Run the [live acceptance procedure](docs/demo.md#reproduce-live-acceptance) after meaningful commerce changes. For a production pilot, work through the [deployment requirements](docs/demo.md#production-requirements) with the repository owner.

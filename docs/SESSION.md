@@ -7,9 +7,9 @@
 | 2 • Optimization | Independently verified CP-SAT results match bounded exhaustive enumeration | Implemented for both profiles, 512-variant input cap. |
 | 3 • Intent | Structured extraction, clarification, evaluation and offline form | Engine, provider adapter and shopper brief implemented. Live provider evaluation pending. |
 | 4 • Shopify | Tenant isolation, synchronized variants, reconciliation and verified webhooks | Implemented. Development-store catalog verified. |
-| 5 • Storefront | Accessible configuration, comparison, replacement and cart recovery | Implemented. Live storefront and cart acceptance pending. |
-| 6 • Evaluation | Reproducible correctness, failure and performance measurements | Pending |
-| 7 • Release | Clean setup, storefront demo and deployment review | Pending |
+| 5 • Storefront | Accessible configuration, comparison, replacement and cart recovery | Development storefront and 8/8 real cart quantity increments verified. |
+| 6 • Evaluation | Reproducible correctness, failure and performance measurements | Synthetic performance rerun, offline failure coverage and real Shopify cart acceptance complete. |
+| 7 • Release | Clean setup, storefront demo and deployment review | Development demo and release notes complete. Production setup and authorization remain open. |
 
 Milestones record real implementation order. The private origin is abishekp123/assembly. See the commit log for genuine implementation dates.
 
@@ -67,10 +67,18 @@ The updated storefront password allowed Shopify CLI to configure the host theme.
 
 ## August • Live storefront and eight-variant cart acceptance
 
-Authenticated Chromium exercised the real Shopify development theme and signed App Proxy. Live configuration exposed an exhaustive Zod enum record requiring all eight slots even for an empty or one-category lock. Sparse lock and owned-part maps now pass validation without accepting unknown categories. An established offline merchant session served summary, intent, configure and cart-validate requests.
+Authenticated Chromium exercised the real Shopify development theme and signed App Proxy. Live configuration exposed an exhaustive Zod enum record requiring all eight slots even for an empty or one-category lock. At `9ca1141`, sparse lock and owned-part maps now pass validation without accepting unknown categories. An established offline merchant session served summary, intent, configure and cart-validate requests.
 
 Three solutions remained independently compatible after the CPU lock and GPU replacement, with 67 checks each. Live Shopify offers confirmed the selected synthetic build at USD 1,582. The actual Ajax cart increased by one unit for each of eight expected variant IDs. An independent read in the same browser context confirmed all increments and preservation of a separate synthetic item. The Shopify cart page rendered and the trial stopped before checkout.
 
 ## September • Storefront visual refinement
 
-Live Chromium exposed undersized type inherited from the theme root. The configurator now has readable relative type, clear action hierarchy, larger touch targets and an accessible scroll region above the build cards. Verified layout and keyboard focus on the actual development storefront at desktop and 390 px widths. The four mocked browser scenarios and the CLI theme extension build passed.
+At `220ca2e`, live Chromium exposed undersized type inherited from the theme root. The configurator now has readable relative type, clear action hierarchy, larger touch targets and an accessible scroll region above the build cards. Verified layout and keyboard focus on the actual development storefront at desktop and 390 px widths. The four mocked browser scenarios and the CLI theme extension build passed.
+
+## September • Release validation and demonstration
+
+The opt-in Playwright runner verifies the signed storefront, locks, replacement, live offer validation and Shopify cart readback in a fresh browser context. In the development store, re-submitting the same build issued no second add request and left all quantities unchanged. Saved sanitized desktop, mobile and cart captures under docs/screenshots.
+
+The boundary review confirmed that the route derives the tenant from Shopify’s SDK-authenticated session. Shopper-supplied merchant identity is ignored. The live unsigned request returned HTTP 400, and the PostgreSQL integration suite validated tenant isolation. 82 offline engine cases, 3 PostgreSQL cases, 12 Shopify cases and 4 mocked Playwright scenarios passed. Existing coverage exercised timeout, provider fallback, stale inventory, price acknowledgement, and recovery from incomplete or ambiguous Ajax writes.
+
+The release benchmark reran 21 optimal synthetic solves. The seven 16-variant samples matched the exhaustive oracle. Methodology and raw results are under evaluation/. The development demonstration is validated. The production handoff documents persistent session storage, ingress controls, privacy, monitored reconciliation and approval requirements. See docs/demo.md.

@@ -1,0 +1,218 @@
+{
+  "fixture": "desktop-synthetic-v1",
+  "python": "3.12.16",
+  "ortools": "9.15.6755",
+  "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+  "seed": 731,
+  "repeats": 7,
+  "results": [
+    {
+      "variants": 16,
+      "runs": [
+        {
+          "seed": 731,
+          "ms": 10.789,
+          "status": "optimal",
+          "cost_minor": 75913,
+          "cheapest_individual": null,
+          "random_first_compatible": 91580,
+          "oracle_cost_minor": 75913
+        },
+        {
+          "seed": 732,
+          "ms": 3.095,
+          "status": "optimal",
+          "cost_minor": 75961,
+          "cheapest_individual": 75961,
+          "random_first_compatible": 85406,
+          "oracle_cost_minor": 75961
+        },
+        {
+          "seed": 733,
+          "ms": 2.169,
+          "status": "optimal",
+          "cost_minor": 72194,
+          "cheapest_individual": null,
+          "random_first_compatible": 86185,
+          "oracle_cost_minor": 72194
+        },
+        {
+          "seed": 734,
+          "ms": 3.25,
+          "status": "optimal",
+          "cost_minor": 76469,
+          "cheapest_individual": 76469,
+          "random_first_compatible": 86585,
+          "oracle_cost_minor": 76469
+        },
+        {
+          "seed": 735,
+          "ms": 2.299,
+          "status": "optimal",
+          "cost_minor": 59601,
+          "cheapest_individual": 59601,
+          "random_first_compatible": 73742,
+          "oracle_cost_minor": 59601
+        },
+        {
+          "seed": 736,
+          "ms": 2.05,
+          "status": "optimal",
+          "cost_minor": 58745,
+          "cheapest_individual": 58745,
+          "random_first_compatible": 64320,
+          "oracle_cost_minor": 58745
+        },
+        {
+          "seed": 737,
+          "ms": 1.841,
+          "status": "optimal",
+          "cost_minor": 68797,
+          "cheapest_individual": 68797,
+          "random_first_compatible": 68877,
+          "oracle_cost_minor": 68797
+        }
+      ],
+      "p50_ms": 2.299,
+      "p95_ms": 10.789,
+      "p99_ms": 10.789,
+      "statuses": {
+        "optimal": 7
+      }
+    },
+    {
+      "variants": 100,
+      "runs": [
+        {
+          "seed": 731,
+          "ms": 27.076,
+          "status": "optimal",
+          "cost_minor": 56185,
+          "cheapest_individual": null,
+          "random_first_compatible": 85580
+        },
+        {
+          "seed": 732,
+          "ms": 26.066,
+          "status": "optimal",
+          "cost_minor": 53740,
+          "cheapest_individual": null,
+          "random_first_compatible": 81116
+        },
+        {
+          "seed": 733,
+          "ms": 25.725,
+          "status": "optimal",
+          "cost_minor": 56945,
+          "cheapest_individual": null,
+          "random_first_compatible": 83223
+        },
+        {
+          "seed": 734,
+          "ms": 75.937,
+          "status": "optimal",
+          "cost_minor": 51621,
+          "cheapest_individual": 51621,
+          "random_first_compatible": 83987
+        },
+        {
+          "seed": 735,
+          "ms": 25.374,
+          "status": "optimal",
+          "cost_minor": 50818,
+          "cheapest_individual": 50818,
+          "random_first_compatible": 69308
+        },
+        {
+          "seed": 736,
+          "ms": 23.959,
+          "status": "optimal",
+          "cost_minor": 53339,
+          "cheapest_individual": null,
+          "random_first_compatible": 70278
+        },
+        {
+          "seed": 737,
+          "ms": 25.387,
+          "status": "optimal",
+          "cost_minor": 54355,
+          "cheapest_individual": null,
+          "random_first_compatible": 75025
+        }
+      ],
+      "p50_ms": 25.725,
+      "p95_ms": 75.937,
+      "p99_ms": 75.937,
+      "statuses": {
+        "optimal": 7
+      }
+    },
+    {
+      "variants": 500,
+      "runs": [
+        {
+          "seed": 731,
+          "ms": 561.435,
+          "status": "optimal",
+          "cost_minor": 50028,
+          "cheapest_individual": null,
+          "random_first_compatible": 90784
+        },
+        {
+          "seed": 732,
+          "ms": 766.223,
+          "status": "optimal",
+          "cost_minor": 49279,
+          "cheapest_individual": null,
+          "random_first_compatible": 75737
+        },
+        {
+          "seed": 733,
+          "ms": 574.149,
+          "status": "optimal",
+          "cost_minor": 50122,
+          "cheapest_individual": null,
+          "random_first_compatible": 83501
+        },
+        {
+          "seed": 734,
+          "ms": 543.784,
+          "status": "optimal",
+          "cost_minor": 49017,
+          "cheapest_individual": 49017,
+          "random_first_compatible": 78805
+        },
+        {
+          "seed": 735,
+          "ms": 566.202,
+          "status": "optimal",
+          "cost_minor": 48834,
+          "cheapest_individual": 48834,
+          "random_first_compatible": 77211
+        },
+        {
+          "seed": 736,
+          "ms": 548.483,
+          "status": "optimal",
+          "cost_minor": 49047,
+          "cheapest_individual": null,
+          "random_first_compatible": 79255
+        },
+        {
+          "seed": 737,
+          "ms": 548.341,
+          "status": "optimal",
+          "cost_minor": 49051,
+          "cheapest_individual": null,
+          "random_first_compatible": 66878
+        }
+      ],
+      "p50_ms": 561.435,
+      "p95_ms": 766.223,
+      "p99_ms": 766.223,
+      "statuses": {
+        "optimal": 7
+      }
+    }
+  ]
+}

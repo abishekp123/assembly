@@ -3,7 +3,8 @@
 ```mermaid
 flowchart LR
     Shopper --> Theme[Theme app extension]
-    Theme --> Gateway[Shopify React Router app]
+    Theme --> Proxy[Signed Shopify App Proxy]
+    Proxy --> Gateway[Shopify React Router app]
     Merchant --> Gateway
     Gateway --> Admin[Shopify Admin GraphQL]
     Gateway --> Engine[Private FastAPI engine]
@@ -14,6 +15,8 @@ flowchart LR
     Theme --> Cart[Shopify Ajax cart]
 ```
 
-The diagram describes the release target. The milestone ledger identifies the parts available today. The authenticated app owns Shopify sessions and the merchant identity. The engine owns normalized facts, commercial snapshots, constraint semantics and deterministic reports. Technical facts carry their own evidence. A price or stock update must never alter a specification.
+The app establishes the merchant identity using Shopify’s App Proxy authenticator and an offline session. It owns Admin GraphQL, catalog publication, and the mapping and override interface. The private engine owns normalized hardware facts, tenant-scoped catalog snapshots, intent handling, CP-SAT search and the independent verifier. Technical facts carry their own evidence. Price and stock updates leave those specifications unchanged.
 
-Keep a single transaction boundary per catalog publication. Future jobs will key all catalog reads by verified shop and snapshot. Customer text can propose requirements only. A fresh commerce check must authorize checkout. Logs and reports must distinguish fixture input from live observations.
+The shopper confirms a brief before generating builds. Locks and replacements constrain another solve against the same merchant’s catalog. The cart gateway reads live Shopify offers, verifies the same requirements against the current published catalog and presents changed prices for approval. The theme writes validated variants to the locale-aware Shopify Ajax cart and reads it back. Private line properties identify this build’s additions for recovery within the same browser tab. Stock and prices can change before checkout.
+
+Catalog publication has a single transaction boundary. Catalog reads are isolated by the signed merchant identity passed from the gateway. The private gateway credential is trusted to assert that identity. Engine credentials and Shopify sessions stay server-side. Fixture use requires explicit development-store opt-in. See [security and operations](../../SECURITY.md) and [supported compatibility profiles](compatibility.md).
