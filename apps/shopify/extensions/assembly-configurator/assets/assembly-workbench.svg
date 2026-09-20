@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <title>Exploded illustration of desktop PC components</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" stroke="#575951" stroke-width=".5"/></pattern>
+    <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".75" fill="#77796b"/></pattern>
+  </defs>
+  <path fill="#262824" d="M0 0h640v480H0z"/>
+  <path fill="url(#grid)" opacity=".65" d="M0 0h640v480H0z"/>
+  <path d="M27 52V27h25m536 0h25v25M27 428v25h25m536 0h25v-25" stroke="#a8aa9b" opacity=".75"/>
+  <g stroke="#a8aa9b" opacity=".55" stroke-dasharray="4 6">
+    <path d="m63 336 357 92m-290-175 392 99m-385-171 397 104M232 120l317 80M312 73l240 62"/>
+    <path d="M119 92v292m94-304v320m115-353v392m103-395v404m120-340v305"/>
+  </g>
+  <!-- Chassis and fan mesh -->
+  <g stroke="#b7b9a9" stroke-width="1.6" stroke-linejoin="round">
+    <path d="m365 92 188 48v239l-188-48z" fill="#30332d"/>
+    <path d="m365 92 37-22 188 47-37 23z" fill="#45483e"/>
+    <path d="m553 140 37-23v239l-37 23z" fill="#3c4036"/>
+    <path d="m381 112 155 39v206l-155-39z" fill="#262824"/>
+    <path d="m493 144 43 10v197l-43-10z" fill="url(#mesh)"/>
+    <path d="m561 145 20-12v213l-20 12z" fill="url(#mesh)"/>
+    <ellipse cx="461" cy="186" rx="28" ry="35" transform="rotate(-15 461 186)"/>
+    <ellipse cx="461" cy="276" rx="28" ry="35" transform="rotate(-15 461 276)"/>
+    <path d="m445 172 26 30m-26-17 28 3m-28 75 26 30m-26-17 28 3" opacity=".55"/>
+    <path d="M401 343v14l17 5v-14m122 29v14l15 4v-14"/>
+  </g>
+  <!-- Board tray -->
+  <g stroke="#c1c4b3" stroke-width="1.4" stroke-linejoin="round">
+    <path d="m235 125 173 44v173l-173-44z" fill="#343a31"/>
+    <path d="m246 138 149 37v153l-149-37z" opacity=".53"/>
+    <path d="m271 175 52 13v51l-52-13z" fill="#545b4c"/>
+    <path d="m277 183 40 10v40l-40-10z" stroke="#dab69a"/>
+    <path d="m329 183 10 3v71l-10-3zm17 4 10 3v71l-10-3zm17 4 10 3v71l-10-3z" fill="#52584a"/>
+    <path d="m258 256 105 26m-105-14 91 23m-91-10 106 26m-47-68 12 13m-76-107 20 12m103 98 13 25" opacity=".62"/>
+    <path d="m243 130 5 1m149 39 5 1m-159 122 5 1m149 38 5 1"/>
+  </g>
+  <!-- Graphics card -->
+  <g stroke="#f5bd9f" stroke-width="1.6" stroke-linejoin="round">
+    <path d="m67 221 171 43v54L67 275z" fill="#bb502d"/>
+    <path d="m67 221 23-15 172 43-24 15z" fill="#df754d"/>
+    <path d="m238 264 24-15v54l-24 15z" fill="#96391e"/>
+    <path d="m66 222-10-3v62l12 3m181-27 8-5v43l-8 5"/>
+    <ellipse cx="111" cy="258" rx="20" ry="24" transform="rotate(-20 111 258)" fill="#36352e"/>
+    <ellipse cx="184" cy="276" rx="20" ry="24" transform="rotate(-20 184 276)" fill="#36352e"/>
+    <path d="m102 244 19 27m-23-14 26 4m51 2 19 27m-23-14 26 4" opacity=".7"/>
+    <path d="m87 281 59 15v8l-59-15z" fill="#d59a59"/>
+  </g>
+  <!-- Cooler and storage -->
+  <g stroke-width="1.5" stroke-linejoin="round">
+    <path d="m130 103 75 19v66l-75-19z" fill="#505347" stroke="#c1c4b3"/>
+    <path d="m130 103 19-12 76 19-20 12z" fill="#727565" stroke="#c1c4b3"/>
+    <path d="m205 122 20-12v66l-20 12z" fill="#363930" stroke="#c1c4b3"/>
+    <path d="m138 114 60 15m-60-6 60 15m-60-6 60 15m-60-6 60 15m-60-6 60 15m-60-6 60 15" stroke="#c1c4b3"/>
+    <path d="m93 342 126 32v19L93 361z" fill="#505347" stroke="#c1c4b3"/>
+    <path d="m108 350 18 4v7l-18-4zm25 6 18 4v7l-18-4zm25 6 18 4v7l-18-4z" fill="#30332d" stroke="#aeb09e"/>
+  </g>
+  <g fill="#e3845f">
+    <circle cx="67" cy="221" r="3"/><circle cx="130" cy="103" r="3"/><circle cx="235" cy="125" r="3"/><circle cx="365" cy="92" r="3"/><circle cx="93" cy="342" r="3"/>
+  </g>
+</svg>

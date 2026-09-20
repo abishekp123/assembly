@@ -4,7 +4,7 @@ Assembly should feel like a well-made workbench. The shopper brings a budget and
 
 | Decision | Apply it |
 | --- | --- |
-| Type | Inter for the interface, with a tightly set editorial headline. IBM Plex Mono for price, units and technical details. Local Latin WOFF2 files with system fallbacks. |
+| Type | Inter for the interface, with a tightly set editorial headline. IBM Plex Mono for price, units and technical details. Local Latin WOFF2 files on the development theme. The reusable extension uses system fallbacks when the merchant supplies no font tokens. |
 | Color | Warm canvas `#f5f4ef`, paper `#fff`, ink `#20221f`, muted `#565a51` and rule `#d6d7d1`. Use `#a33e20` for accessible accent text and primary controls, with `#d45e35` for illustration. |
 | Space and shape | Use a 4, 8, 12, 16, 24, 32 and 48 px scale. Use shared baselines, fine rules and restrained 6–10 px corners. |
 | Entry | Pair an editorial brief with an original exploded hardware illustration. Bring the native requirements inputs forward on small screens. |

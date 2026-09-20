@@ -21,6 +21,13 @@
   }
 
   document.addEventListener("click", event => {
+    const example = event.target.closest("[data-example]");
+    const form = example?.closest("assembly-configurator")?.querySelector("[data-intent]");
+    if (form) {
+      form.elements.text.value = example.dataset.example;
+      form.elements.text.focus();
+      return;
+    }
     const button = event.target.closest("[data-structured]");
     load(event, button, () => button.click());
   });

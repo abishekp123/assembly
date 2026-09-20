@@ -1,433 +1,416 @@
-/* ==========================================================================
-   Assembly Configurator — Premium Storefront Styles
-   Design language: restrained, typographic, accessible, responsive
-   ========================================================================== */
-
 assembly-configurator {
+  --paper: #fff;
+  --canvas: #f5f4ef;
+  --ink: #20221f;
+  --muted: #565a51;
+  --line: #d6d7d1;
+  --accent: #a33e20;
+  --accent-hover: #863018;
+  --tint: #f8eae1;
+  --verified: #385540;
+  --sans: var(--assembly-interface-font, system-ui), sans-serif;
+  --mono: var(--assembly-technical-font, ui-monospace), monospace;
+  --radius: 8px;
   display: block;
-  max-width: 68em;
-  margin: 2rem auto;
-  padding: 0 clamp(1rem, 4vw, 3rem);
-  color: var(--assembly-text);
-  font-size: max(16px, 1em);
-  line-height: 1.5;
+  max-inline-size: 1248px;
+  margin-inline: auto;
+  padding: clamp(16px, 3vw, 40px) clamp(12px, 3vw, 32px);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--sans);
   letter-spacing: normal;
-  --assembly-radius: 6px;
-  --assembly-focus: #3572ac;
-  --assembly-border: #d1d1d1;
-  --assembly-bg: #ffffff;
-  --assembly-text: #191919;
-  --assembly-muted: #6b6b6b;
-  --assembly-primary: #1a1a1a;
-  --assembly-primary-hover: #333333;
-  --assembly-ghost: transparent;
-  --assembly-ghost-hover: #f5f5f5;
-  --assembly-danger: #c0392b;
-  --assembly-notice: #fef3c7;
-  --assembly-notice-text: #92400e;
+  overflow-wrap: anywhere;
 }
 
-/* --- Typography & Layout -------------------------------------------------- */
+assembly-configurator *,
+assembly-configurator *::before,
+assembly-configurator *::after { box-sizing: border-box; }
 
-assembly-configurator h2,
-assembly-configurator legend,
-assembly-configurator h3 {
-  margin: 0 0 0.75rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+assembly-configurator [hidden] { display: none !important; }
+
+assembly-configurator :is(h2, h3, h4, p, figure, fieldset, form) { margin: 0; }
+assembly-configurator :is(h2, h3, h4, legend) {
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 650;
+  line-height: 1.13;
+  letter-spacing: -0.038em;
+}
+assembly-configurator h2 { font-size: clamp(42px, 5.1vw, 74px); letter-spacing: -0.055em; text-wrap: balance; }
+assembly-configurator h3 { font-size: clamp(25px, 3.5vw, 38px); }
+assembly-configurator h4 { font-size: 17px; letter-spacing: -0.025em; }
+assembly-configurator :is(p, small) { color: var(--muted); }
+assembly-configurator :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+assembly-configurator :is([data-brief-heading], [data-results-heading], [data-status], .assembly-part, [data-cart-actions] button) {
+  scroll-margin-block-start: var(--assembly-sticky-top, 90px);
 }
 
-assembly-configurator h2 { font-size: clamp(1.5em, 3vw, 2em); }
-assembly-configurator h3 { font-size: 1.125em; }
+/* Entry and shopping brief */
+assembly-configurator .assembly-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+assembly-configurator .assembly-entry__brief { padding: clamp(24px, 4.5vw, 58px); }
+assembly-configurator .assembly-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-end: clamp(16px, 3vw, 32px);
+  font-size: 21px;
+  font-weight: 730;
+  letter-spacing: -.065em;
+  line-height: 1;
+}
+assembly-configurator .assembly-wordmark svg { color: var(--accent); }
+assembly-configurator .assembly-intro {
+  max-inline-size: 38ch;
+  margin-block: 16px 26px;
+  font-size: clamp(15px, 1.25vw, 18px);
+}
+assembly-configurator .assembly-workbench {
+  position: relative;
+  min-inline-size: 0;
+  display: grid;
+  align-items: center;
+  background: #262824;
+}
+assembly-configurator .assembly-workbench img { display: block; inline-size: 100%; block-size: auto; }
+assembly-configurator .assembly-workbench figcaption {
+  position: absolute;
+  inset: auto 16px 16px;
+  color: #d7d7c9;
+  font: 500 11px var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+assembly-configurator .assembly-examples,
+assembly-configurator .assembly-commands {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+assembly-configurator .assembly-examples { margin-block: 8px 16px; font-size: 13px; color: var(--muted); }
+assembly-configurator .assembly-examples button { padding-inline: 10px; }
+assembly-configurator .assembly-commands { gap: 10px; }
 
-assembly-configurator p { margin: 0.5rem 0; line-height: 1.6; color: var(--assembly-text); }
-assembly-configurator small { font-size: 0.875em; color: var(--assembly-muted); }
-
-assembly-configurator form { margin: 1.5rem 0; }
+assembly-configurator :is(.assembly-brief, .assembly-results, .assembly-checkout) { margin-block-start: clamp(28px, 5vw, 56px); }
+assembly-configurator .assembly-brief {
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+assembly-configurator .assembly-section-heading { margin-block-end: 24px; }
+assembly-configurator .assembly-section-heading p { margin-block-start: 8px; }
 assembly-configurator fieldset {
   min-inline-size: 0;
-  margin: 0;
-  padding: 1.5rem 0;
+  padding: 14px 0 18px;
   border: 0;
-  border-top: 1px solid var(--assembly-border);
+  border-block-start: 1px solid var(--line);
 }
-
-assembly-configurator label { display: grid; gap: 0.375rem; }
-assembly-configurator label > span { font-weight: 500; font-size: 0.875em; }
-
-assembly-configurator input,
-assembly-configurator select,
-assembly-configurator textarea {
-  min-width: 0;
-  max-width: 100%;
-  padding: 0.65em 0.875em;
-  border: 1px solid var(--assembly-border);
-  border-radius: var(--assembly-radius);
-  font: inherit;
-  background: var(--assembly-bg);
-  color: var(--assembly-text);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+assembly-configurator fieldset label:only-child { max-inline-size: 420px; }
+assembly-configurator legend { padding-inline-end: 12px; font-size: 16px; }
+assembly-configurator .assembly-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
-
-assembly-configurator input:focus,
-assembly-configurator select:focus,
-assembly-configurator textarea:focus {
-  outline: none;
-  border-color: var(--assembly-focus);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--assembly-focus) 20%, transparent);
+assembly-configurator label { display: grid; gap: 6px; color: var(--ink); font-size: 14px; font-weight: 610; }
+assembly-configurator :is(input, textarea, select) {
+  min-inline-size: 0;
+  min-block-size: 44px;
+  inline-size: 100%;
+  padding: 10px 12px;
+  border: 1px solid #878a7f;
+  border-radius: 6px;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 400 16px/1.4 var(--sans);
+  letter-spacing: normal;
 }
-
-assembly-configurator textarea { resize: vertical; min-height: 100px; }
-assembly-configurator select { cursor: pointer; }
-
-/* --- Buttons -------------------------------------------------------------- */
+assembly-configurator textarea { min-block-size: 100px; resize: vertical; }
+assembly-configurator textarea::placeholder { color: var(--muted); opacity: 1; }
+assembly-configurator .assembly-check { display: flex; align-items: center; min-block-size: 44px; gap: 10px; margin-block-start: 8px; }
+assembly-configurator .assembly-check input {
+  appearance: auto;
+  inline-size: 18px;
+  block-size: 18px;
+  min-block-size: auto;
+  margin: 0;
+  accent-color: var(--accent);
+}
 
 assembly-configurator button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  padding: 0.75em 1.5em;
-  border: 0;
-  border-radius: var(--assembly-radius);
+  gap: 7px;
+  min-inline-size: 44px;
   min-block-size: 44px;
-  font: inherit;
+  padding: 9px 14px;
+  border: 1px solid #878a7f;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 620 13px/1.3 var(--sans);
+  text-align: center;
+  letter-spacing: normal;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+assembly-configurator button:hover:not(:disabled) { background: var(--canvas); border-color: var(--ink); }
+assembly-configurator button:disabled { cursor: not-allowed; opacity: .55; }
+assembly-configurator button[data-pending] { opacity: .8; cursor: progress; }
+assembly-configurator :is(button[type="submit"], .assembly-btn--primary) {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+assembly-configurator :is(button[type="submit"], .assembly-btn--primary):hover:not(:disabled) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+assembly-configurator :is(button, .assembly-verified, .assembly-part__figure) svg {
+  inline-size: 16px;
+  block-size: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+assembly-configurator [data-status]:not(:empty),
+assembly-configurator [data-notes]:not(:empty) {
+  padding: 12px 16px;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--tint);
+  font-size: 14px;
+}
+assembly-configurator [data-status]:not(:empty) { margin-block-start: 12px; }
+assembly-configurator [data-notes]:not(:empty) { margin-block-end: 16px; }
+assembly-configurator [data-notes] p + p { margin-block-start: 6px; }
+
+/* Comparison, components and purchase */
+assembly-configurator [data-choices] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  margin-block-end: 14px;
+  gap: 8px;
+}
+assembly-configurator [data-choices] button {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 4px;
+  padding: 16px;
+  text-align: start;
+}
+assembly-configurator [data-choices] button[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 3px var(--accent);
+  background: var(--tint);
+}
+assembly-configurator :is([data-choices] strong, .assembly-total, .assembly-part__actions strong, .assembly-technical, .assembly-comparison__price, .assembly-cart-table td:last-child) {
+  font-family: var(--mono);
   font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.05s ease;
+  font-variant-numeric: tabular-nums;
 }
-
-assembly-configurator button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-assembly-configurator button:active:not(:disabled) { transform: scale(0.98); }
-
-assembly-configurator form button[type="submit"],
-.assembly-btn--primary {
-  color: white;
-  background: var(--assembly-primary);
-}
-assembly-configurator form button[type="submit"]:hover:not(:disabled),
-.assembly-btn--primary:hover:not(:disabled) { background: var(--assembly-primary-hover); }
-
-assembly-configurator [data-structured],
-.assembly-btn--ghost {
-  color: var(--assembly-primary);
-  background: var(--assembly-ghost);
-  border: 1px solid var(--assembly-border);
-}
-.assembly-btn--ghost:hover:not(:disabled) { background: var(--assembly-ghost-hover); }
-
-.assembly-btn--unlock { color: var(--assembly-danger); }
-.assembly-btn--unlock:hover:not(:disabled) { background: color-mix(in srgb, var(--assembly-danger) 10%, transparent); }
-
-/* --- Focus & Accessibility ------------------------------------------------ */
-
-assembly-configurator :focus-visible {
-  outline: 3px solid var(--assembly-focus);
-  outline-offset: 3px;
-}
-
+assembly-configurator [data-choices] strong { font-size: 20px; }
+assembly-configurator [data-choices] small { font-size: 12px; font-weight: 500; }
 assembly-configurator summary {
-  padding: 0.5em 0;
+  min-block-size: 44px;
+  padding: 10px 3px;
+  color: var(--ink);
+  font-weight: 620;
   cursor: pointer;
-  font-weight: 600;
-  list-style: none;
 }
+assembly-configurator summary { list-style: none; }
 assembly-configurator summary::-webkit-details-marker { display: none; }
 assembly-configurator summary::before {
-  content: "▸";
+  content: "";
   display: inline-block;
-  margin-right: 0.5rem;
-  font-size: 0.75em;
-  transition: transform 0.15s ease;
+  inline-size: 7px;
+  block-size: 7px;
+  margin-inline-end: 9px;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: rotate(-45deg) translateY(-1px);
 }
-assembly-configurator details[open] > summary::before { transform: rotate(90deg); }
-
-/* --- Form Grid ------------------------------------------------------------ */
-
-.assembly-fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13em), 1fr));
-  gap: 1rem;
+assembly-configurator details[open] > summary::before { transform: rotate(45deg) translateY(-2px); }
+assembly-configurator .assembly-comparison-panel {
+  margin-block-end: 24px;
+  padding-inline: 12px;
+  border-block: 1px solid var(--line);
 }
-
-.assembly-check {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-.assembly-check input[type="checkbox"] { width: 1.125em; height: 1.125em; accent-color: var(--assembly-primary); }
-
-/* --- Status & Notes ------------------------------------------------------- */
-
-assembly-configurator [data-status] {
-  min-height: 1.5rem;
-  padding: 0.75rem 1rem;
-  background: color-mix(in srgb, var(--assembly-focus) 8%, transparent);
-  border-radius: var(--assembly-radius);
-  font-size: 0.9375em;
-}
-
-[data-notes] p {
-  margin: 0.25rem 0;
-  padding: 0.5rem 0.75rem;
-  background: var(--assembly-notice);
-  color: var(--assembly-notice-text);
-  border-radius: var(--assembly-radius);
-  font-size: 0.875em;
-}
-
-/* --- Step Visibility ------------------------------------------------------ */
-
-assembly-configurator [data-step][hidden] { display: none; }
-
-/* --- Solutions & Parts ---------------------------------------------------- */
-
-[data-results] { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem; }
-
-.assembly-solution {
-  border: 1px solid var(--assembly-border);
-  border-radius: var(--assembly-radius);
-  background: var(--assembly-bg);
-  overflow: hidden;
-}
-
-.assembly-solution__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--assembly-border);
-  background: #fafafa;
-}
-
-.assembly-solution__title { margin: 0; }
-
-.assembly-solution__pricing { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; text-align: right; }
-.assembly-solution__total { font-size: 1.25em; font-weight: 600; color: var(--assembly-primary); }
-.assembly-solution__remaining { font-size: 0.875em; color: var(--assembly-muted); }
-
-.assembly-solution__notice {
-  margin: 0;
-  padding: 0.75rem 1.25rem;
-  background: var(--assembly-notice);
-  color: var(--assembly-notice-text);
-  font-size: 0.875em;
-  border-bottom: 1px solid var(--assembly-border);
-}
-
-.assembly-solution__parts { padding: 1rem 1.25rem; }
-
-.assembly-part {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--assembly-border);
-}
-.assembly-part:last-child { border-bottom: 0; padding-bottom: 0; }
-
-.assembly-part img {
-  width: 4rem;
-  height: 4rem;
-  object-fit: contain;
-  flex-shrink: 0;
-  border-radius: 4px;
-  background: #f5f5f5;
-}
-
-.assembly-part__content { flex: 1; min-width: 0; }
-.assembly-part__content details { margin: 0; }
-.assembly-part__content summary { font-size: 0.9375em; font-weight: 500; }
-.assembly-part__content ul { margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.8125em; color: var(--assembly-muted); }
-.assembly-part__content li { margin: 0.25rem 0; }
-
-.assembly-part__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.5em;
-}
-.assembly-part__actions strong { font-size: 1.0625em; font-weight: 600; white-space: nowrap; color: var(--assembly-primary); }
-.assembly-part__actions button { margin: 0; padding: 0.375em 0.875em; font-size: 0.875em; }
-
-/* --- Explanation ---------------------------------------------------------- */
-
-.assembly-solution__explanation { margin: 1rem 1.25rem; padding: 0; border: 0; }
-.assembly-solution__explanation summary { font-size: 0.875em; color: var(--assembly-muted); }
-.assembly-solution__explanation ul { margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.8125em; color: var(--assembly-text); }
-.assembly-solution__explanation li { margin: 0.25rem 0; }
-
-/* --- Solution Actions ----------------------------------------------------- */
-
-.assembly-solution__actions {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  border-top: 1px solid var(--assembly-border);
-  background: #fafafa;
-}
-
-/* --- Comparison Table ----------------------------------------------------- */
-
-[data-comparison] { margin-top: 2rem; overflow-x: auto; }
-
-.assembly-comparison {
-  width: 100%;
+assembly-configurator .assembly-scroll-hint { display: none; font-size: 12px; margin-block-end: 8px; }
+assembly-configurator [data-comparison] { max-inline-size: 100%; overflow: auto; margin-block-end: 12px; }
+assembly-configurator .assembly-comparison { min-inline-size: 600px; }
+assembly-configurator :is(.assembly-comparison, .assembly-cart-table) {
+  inline-size: 100%;
   border-collapse: collapse;
-  font-size: 0.875em;
-  min-width: 480px;
+  background: var(--paper);
+  font-size: 13px;
 }
-
-.assembly-comparison th,
-.assembly-comparison td {
-  padding: 0.75rem 1rem;
-  text-align: left;
-  border-bottom: 1px solid var(--assembly-border);
+assembly-configurator .assembly-comparison caption { text-align: start; padding: 4px 0 8px; font-weight: 650; }
+assembly-configurator :is(.assembly-comparison, .assembly-cart-table) :is(th, td) {
+  padding: 10px;
+  border-block-end: 1px solid var(--line);
+  text-align: start;
   vertical-align: top;
 }
-
-.assembly-comparison th {
-  font-weight: 600;
-  background: #fafafa;
-  color: var(--assembly-text);
-  white-space: nowrap;
-}
-
-[data-comparison] caption {
-  padding: 0.5em 0;
-  text-align: start;
-  font-weight: 600;
-}
-
-.assembly-comparison th:first-child {
+assembly-configurator :is(.assembly-comparison, .assembly-cart-table) th { background: var(--canvas); color: var(--ink); }
+assembly-configurator .assembly-comparison th:first-child {
   position: sticky;
   inset-inline-start: 0;
   z-index: 1;
+  min-inline-size: 102px;
+  white-space: nowrap;
 }
+assembly-configurator .assembly-comparison small { display: block; font-size: 11px; }
+assembly-configurator .assembly-comparison__price { margin-block-start: 3px; }
+assembly-configurator .assembly-comparison img { inline-size: 42px; block-size: 42px; object-fit: contain; }
+assembly-configurator .assembly-comparison__cell--locked { background: var(--tint); }
+assembly-configurator .assembly-lock-label { font-size: 12px; color: var(--accent); }
 
-.assembly-comparison__img { width: 2.5rem; height: 2.5rem; object-fit: contain; border-radius: 4px; margin-bottom: 0.375rem; }
-
-.assembly-comparison__name { font-weight: 500; line-height: 1.3; }
-.assembly-comparison__price { margin-top: 0.25rem; font-weight: 600; color: var(--assembly-primary); }
-
-.assembly-badge {
-  display: inline-block;
-  margin-top: 0.25rem;
-  padding: 0.125em 0.5em;
-  font-size: 0.6875em;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  background: var(--assembly-notice);
-  color: var(--assembly-notice-text);
-  border-radius: 999px;
+assembly-configurator :is(.assembly-solution, .assembly-checkout) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(255px, 310px);
+  gap: clamp(12px, 2.6vw, 32px);
+  align-items: start;
 }
-
-.assembly-lock-label {
-  display: inline-block;
-  margin-top: 0.25rem;
-  font-size: 0.75em;
-  color: var(--assembly-focus);
+assembly-configurator :is(.assembly-workspace, .assembly-purchase, .assembly-cart-summary) {
+  min-inline-size: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
 }
-
-.assembly-comparison__cell--locked,
-.assembly-comparison__cell--locked-elsewhere {
-  background: color-mix(in srgb, var(--assembly-focus) 5%, transparent);
-}
-
-.assembly-comparison__cell--locked-elsewhere { opacity: 0.7; }
-
-/* --- Responsive ----------------------------------------------------------- */
-
-@media (max-width: 640px) {
-  assembly-configurator { padding: 0 1rem; }
-  .assembly-solution__header { flex-direction: column; align-items: flex-start; }
-  .assembly-solution__pricing { align-items: flex-start; text-align: left; }
-  .assembly-part { flex-wrap: wrap; }
-  .assembly-part__actions { width: 100%; }
-  .assembly-fields { grid-template-columns: 1fr; }
-  .assembly-cart-table th,
-  .assembly-cart-table td { padding-inline: 0.375rem; }
-}
-
-/* --- Hint text ------------------------------------------------------------ */
-
-.assembly-hint {
-  margin: 0.5rem 0 1rem;
-  font-size: 0.875em;
-  color: var(--assembly-muted);
-}
-
-/* --- Cart Summary --------------------------------------------------------- */
-
-.assembly-cart-summary { padding: 1.25rem; overflow-x: auto; }
-
-.assembly-cart-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 1rem;
-  font-size: 0.9375em;
-}
-
-.assembly-cart-table th,
-.assembly-cart-table td {
-  padding: 0.75rem 1rem;
-  text-align: left;
-  border-bottom: 1px solid var(--assembly-border);
-}
-
-.assembly-cart-table th { font-weight: 600; background: #fafafa; }
-
-.assembly-cart-remaining {
-  margin: 0;
-  font-size: 0.9375em;
-  color: var(--assembly-muted);
-}
-
-.assembly-cart-notice {
-  margin: 0.75rem 0 0;
-  padding: 0.5rem 0.75rem;
-  background: var(--assembly-notice);
-  color: var(--assembly-notice-text);
-  border-radius: var(--assembly-radius);
-  font-size: 0.875em;
-}
-
-/* --- Cart Actions --------------------------------------------------------- */
-
-assembly-configurator [data-cart-actions] {
+assembly-configurator .assembly-workspace__heading {
   display: flex;
-  justify-content: flex-end;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  border-top: 1px solid var(--assembly-border);
-  background: #fafafa;
-  border-radius: 0 0 var(--assembly-radius) var(--assembly-radius);
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 16px;
+  border-block-end: 1px solid var(--line);
 }
+assembly-configurator .assembly-workspace__heading p { font-size: 13px; }
+assembly-configurator .assembly-part {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  padding: 16px;
+  border-block-end: 1px solid var(--line);
+}
+assembly-configurator .assembly-part:last-child { border-block-end: 0; border-radius: 0 0 var(--radius) var(--radius); }
+assembly-configurator .assembly-part[data-changed] { box-shadow: inset 3px 0 var(--accent); background: #fdf7f3; }
+assembly-configurator .assembly-part__figure {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--canvas);
+  color: var(--accent);
+}
+assembly-configurator .assembly-part__figure :is(img, svg) { inline-size: 30px; block-size: 30px; object-fit: contain; }
+assembly-configurator .assembly-part__figure img { inline-size: 100%; block-size: 100%; }
+assembly-configurator .assembly-kicker {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-block-end: 4px;
+  gap: 4px 8px;
+  color: var(--muted);
+  font: 500 11px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .055em;
+}
+assembly-configurator .assembly-marker { color: var(--ink); }
+assembly-configurator .assembly-marker--change { color: var(--accent); }
+assembly-configurator .assembly-technical { margin-block-start: 4px; font-size: 12px; }
+assembly-configurator .assembly-part__content details { font-size: 12px; }
+assembly-configurator .assembly-part__content summary { min-block-size: 44px; padding-inline: 0; color: var(--muted); }
+assembly-configurator .assembly-part__content ul,
+assembly-configurator .assembly-evidence ul { margin: 0 0 8px; padding-inline-start: 18px; }
+assembly-configurator .assembly-part__actions { display: grid; justify-items: end; gap: 6px; }
+assembly-configurator .assembly-part__actions strong { white-space: nowrap; font-size: 14px; }
+assembly-configurator .assembly-part__controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+assembly-configurator .assembly-part__controls button { padding-inline: 8px; }
 
+assembly-configurator .assembly-purchase {
+  position: sticky;
+  top: var(--assembly-sticky-top, 86px);
+  padding: clamp(14px, 2vw, 22px);
+}
+assembly-configurator .assembly-purchase:has(details[open]) { position: static; }
+assembly-configurator .assembly-total { display: block; margin-block-start: 8px; font-size: clamp(23px, 2vw, 29px); letter-spacing: -.05em; }
+assembly-configurator .assembly-verified { display: flex; align-items: center; gap: 8px; margin-block: 14px 5px; color: var(--verified); font-size: 14px; font-weight: 650; }
+assembly-configurator .assembly-evidence { border-block: 1px solid var(--line); font-size: 13px; }
+assembly-configurator .assembly-evidence__body { padding-block-end: 10px; }
+assembly-configurator .assembly-evidence p { margin-block-end: 8px; }
+assembly-configurator .assembly-evidence details + details { border-block-start: 1px solid var(--line); }
+assembly-configurator .assembly-notice { padding: 8px 10px; background: var(--canvas); font-size: 12px; }
+assembly-configurator .assembly-purchase .assembly-notice { margin-block-start: 12px; }
+assembly-configurator .assembly-purchase > button { inline-size: 100%; margin-block-start: 16px; }
+assembly-configurator .assembly-availability { margin-block: 14px 10px; font-size: 13px; }
+assembly-configurator .assembly-cart-summary { padding: clamp(12px, 2.7vw, 24px); }
+assembly-configurator .assembly-cart-summary h3 { margin-block-end: 16px; }
+assembly-configurator .assembly-cart-table td:last-child { text-align: end; }
+assembly-configurator .assembly-cart-summary .assembly-notice { margin-block-start: 12px; }
+assembly-configurator [data-cart-actions] { display: grid; gap: 8px; }
 assembly-configurator [data-cart-actions] a {
-  color: var(--assembly-primary);
-  font-weight: 600;
-  text-underline-offset: 0.2em;
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+  color: var(--ink);
+  font-weight: 620;
+  text-underline-offset: 3px;
+}
+assembly-configurator .assembly-btn--ghost[disabled] { opacity: 1; background: #edf1e7; color: var(--verified); }
+
+assembly-configurator .assembly-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-assembly-configurator [data-cart-actions] button { margin: 0; }
-
+@media (max-width: 900px) {
+  assembly-configurator .assembly-part { grid-template-columns: 48px minmax(0, 1fr); }
+  assembly-configurator .assembly-part__figure { inline-size: 48px; block-size: 48px; }
+  assembly-configurator .assembly-part__actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    grid-column: 2;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 700px) {
+  assembly-configurator :is(.assembly-entry, .assembly-solution, .assembly-checkout) { grid-template-columns: minmax(0, 1fr); }
+  assembly-configurator .assembly-entry__brief { padding: 20px; }
+  assembly-configurator .assembly-examples span { flex-basis: 100%; }
+  assembly-configurator .assembly-commands > button { inline-size: 100%; }
+  assembly-configurator .assembly-workbench { min-block-size: 170px; }
+  assembly-configurator .assembly-workbench img { max-block-size: 220px; object-fit: contain; }
+  assembly-configurator .assembly-purchase { position: static; }
+  assembly-configurator .assembly-fields { grid-template-columns: minmax(0, 1fr); }
+  assembly-configurator .assembly-scroll-hint { display: block; }
+  assembly-configurator .assembly-part__actions { grid-column: 1 / -1; }
+  assembly-configurator .assembly-cart-table :is(th, td) { padding: 8px 4px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  assembly-configurator * { transition: none; }
+  assembly-configurator button { transition: none; }
 }

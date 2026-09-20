@@ -89,7 +89,14 @@ try {
       }
       return true;
     }, config);
-    await captureVisible(page.locator(config), "storefront.png");
+    await page
+      .locator(".assembly-workbench img")
+      .evaluate((image) => image.decode());
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({
+      path: new URL("storefront.png", output).pathname,
+      animations: "disabled",
+    });
   });
   const block = page.locator(config);
   const proxy = await block.getAttribute("data-proxy");
@@ -187,6 +194,7 @@ try {
   );
   assert(selectedIndex >= 0, "Expected a fully synthetic build");
   const selected = replacement.body.solutions[selectedIndex];
+  await block.locator("[data-choices] button").nth(selectedIndex).click();
   const selectedArticle = results.locator("article").nth(selectedIndex);
   const expected = new Set(
     selected.parts.map((part) =>
@@ -216,17 +224,38 @@ try {
   const before = await cart();
   await selectedArticle.scrollIntoViewIfNeeded();
   await capture(selectedArticle, "verified-build.png");
-  await page.setViewportSize({ width: 390, height: 844 });
+  await block.locator(".assembly-comparison-panel summary").click();
   const compare = block.getByRole("region", { name: "Build comparison" });
+  await step("responsive workspace at five widths", async () => {
+    for (const width of [1440, 1280, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      assert(
+        await block.evaluate((el) => {
+          const { left, right } = el.getBoundingClientRect();
+          const viewport = document.documentElement.clientWidth;
+          return (
+            left >= 0 &&
+            right <= viewport + 1 &&
+            document.documentElement.scrollWidth <= viewport + 1
+          );
+        }),
+        `Unexpected horizontal page overflow at ${width}px`,
+      );
+    }
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
   await compare.focus();
-  assert(await compare.evaluate((region) => region === document.activeElement));
   assert(
-    await block.evaluate((el) => {
-      const { left, right } = el.getBoundingClientRect();
-      return left >= 0 && right <= document.documentElement.clientWidth + 1;
-    }),
+    await compare.evaluate(
+      (region) =>
+        region === document.activeElement &&
+        region.scrollWidth > region.clientWidth,
+    ),
   );
-  await captureVisible(compare, "mobile-comparison.png");
+  await captureVisible(
+    block.locator(".assembly-comparison-panel"),
+    "mobile-comparison.png",
+  );
   await page.setViewportSize({ width: 1440, height: 1000 });
   await selectedArticle
     .getByRole("button", { name: "Select this build" })

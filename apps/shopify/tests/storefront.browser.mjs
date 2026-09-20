@@ -12,6 +12,7 @@ const [liquid, script, loader, css] = await Promise.all([
 ]);
 const markup = liquid.split("{% schema %}")[0]
   .replace("{{ 'configurator.js' | asset_url | escape }}", "/en/configurator.js")
+  .replace("{{ 'assembly-workbench.svg' | asset_url | escape }}", "/en/assembly-workbench.svg")
   .replaceAll("{{ cart.currency.iso_code | escape }}", "USD")
   .replace("{{ routes.root_url | escape }}", "/en")
   .replace("{{ routes.root_url | append: '/apps/assembly/' | replace: '//', '/' | escape }}", "/en/apps/assembly/")
@@ -156,7 +157,14 @@ for (const [layout, engine, viewport] of [
     assert.equal(await page.getByText("Confirm resolution.").isVisible(), true);
     await page.getByRole("button", { name: "Generate configurations" }).click();
     await status(page, /2 verified/);
+    await page.locator(".assembly-comparison-panel summary").click();
     assert.equal(await page.getByRole("table", { name: "Compare components" }).isVisible(), true);
+    await page.locator(".assembly-comparison-panel summary").click();
+    const choices = page.locator("[data-choices] button");
+    await choices.nth(1).click();
+    assert.equal(await choices.nth(1).getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator("article[data-solution-index='0']").isVisible(), false);
+    await choices.first().click();
     await page.getByRole("button", { name: "Lock CPU", exact: true }).first().click();
     await page.getByRole("button", { name: "Unlock CPU" }).first().waitFor();
     assert.deepEqual(state.configure.at(-1).locked, { cpu: gid(100) });
