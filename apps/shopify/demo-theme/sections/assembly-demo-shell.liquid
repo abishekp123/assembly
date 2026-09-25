@@ -1,0 +1,39 @@
+{{ 'assembly-demo-theme.css' | asset_url | stylesheet_tag }}
+{% if section.settings.placement == 'header' %}
+  <header class="assembly-demo-header">
+    <div class="assembly-demo-shell__inner">
+      <a class="assembly-demo-brand" href="{{ routes.root_url }}">
+        <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M2 24 12 4h5L7 24H2Zm11 0 4-8h5l4 8h-5l-2-4-2 4h-4Z"/></svg>
+        Assembly
+      </a>
+      <nav aria-label="Storefront">
+        <a href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>Configure</a>
+        <a href="{{ routes.cart_url }}"{% if request.page_type == 'cart' %} aria-current="page"{% endif %}>Cart</a>
+      </nav>
+    </div>
+  </header>
+{% else %}
+  <footer class="assembly-demo-footer">
+    <div class="assembly-demo-shell__inner">
+      <a class="assembly-demo-brand" href="{{ routes.root_url }}">Assembly</a>
+      <span>Development store · Includes synthetic inventory</span>
+    </div>
+  </footer>
+{% endif %}
+{% schema %}
+{
+  "name": "Assembly demo shell",
+  "settings": [
+    {
+      "type": "select",
+      "id": "placement",
+      "label": "Placement",
+      "options": [
+        { "value": "header", "label": "Header" },
+        { "value": "footer", "label": "Footer" }
+      ],
+      "default": "header"
+    }
+  ]
+}
+{% endschema %}
