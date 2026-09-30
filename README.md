@@ -4,7 +4,7 @@ Everything you need. Everything works together.
 
 Assembly is an open-source Shopify PC configurator that turns a shopper’s requirements into compatible builds from one merchant’s catalog. The development-store demo has verified configuration, component replacement and eight-line Shopify cart addition.
 
-Start with the [development-store demo](docs/demo.md), [architecture](docs/architecture/overview.md), [product requirements](PRD.md) or [milestone ledger](docs/SESSION.md).
+Start with the [development-store demo](docs/demo.md), [storefront design system](docs/design-system.md), [architecture](docs/architecture/overview.md), [product requirements](PRD.md) or [milestone ledger](docs/SESSION.md).
 
 ## Local development
 

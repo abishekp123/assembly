@@ -8,7 +8,7 @@ The May–September labels organize milestones. Git records actual implementatio
 | June — engineering | Two compatibility profiles, independently validated CP-SAT search and bounded exhaustive comparisons. |
 | July — commerce infrastructure | Structured intent, authenticated catalog gateway, webhook invalidation, overrides and transaction-safe publication. |
 | August — storefront | Shopper workflow and cart verification implemented. Shopify Admin reads and solver work verified. The development storefront and real cart passed live acceptance. |
-| September — release | Release validation and handoff complete for the development demo. Production setup and authorization remain open. |
+| September — release | V10 product polish and live Shopify verification complete for the development demo. Production setup and authorization remain open. |
 
 ## Validation checkpoint • November 26, 2026
 
@@ -47,6 +47,14 @@ At `220ca2e`, the live theme exposed typography that made component names, price
 - **Reliability** — PostgreSQL exercised stale catalogs, changed publications, missing live inventory and tenant isolation. Offline tests covered timeouts and intent-provider fallback. Browser scenarios covered acknowledgement of revised prices and reconciliation after partial or ambiguous cart writes.
 - **Benchmarks** — 21 optimal synthetic solves. P95 was 10.789 ms, 75.937 ms and 766.223 ms for 16, 100 and 500 variants respectively. Each size has seven runs. See [methodology and raw results](evaluation/README.md).
 - **Evidence** — [Demo, screenshots and opt-in runner](docs/demo.md). The development demo is ready. Production hosting, persistent sessions, admission controls, monitoring, merchant and privacy onboarding, and publication approval remain required. No production publication was performed.
+
+## September product polish • November 29, 2026
+
+- **Design** — [Assembly design system](docs/design-system.md), original industrial illustration and wordmark, editable grouped brief, focused build comparison and active component workspace, grouped evidence and a live cart review.
+- **Development theme** — Updated development theme `163725770854` only. It hosts the new header, footer, native cart styling and licensed WOFF2 fonts. Shopify rejects WOFF2 in app extension assets, so the reusable block defaults to system fonts when its host supplies no tokens. Catalog review found zero product images among 32 mapped variants. The workspace uses category illustrations for those parts.
+- **Rendered checks** — Captured the baseline and reviewed two successive live design passes. The final Chromium run checked 1440, 1280, 768, 390 and 320 px. [Final screenshots and asset sizes](docs/demo.md).
+- **Commerce** — Signed proxy passed. Three re-optimized builds kept the CPU and excluded the former GPU, with 67 checks each. Live readback confirmed 8/8 quantity increments, one unchanged unrelated item and no duplicate cart write. The selected build remained USD 1,582.
+- **Regression** — 12 Shopify cases and 4 mocked Playwright scenarios passed. ESLint, TypeScript, React Router production build and Shopify extension build with Theme Check passed.
 
 ## Resume
 

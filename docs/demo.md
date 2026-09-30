@@ -1,5 +1,7 @@
 # Shopify development-store demonstration
 
+The Assembly demo uses an illustrated requirements screen, a targeted build comparison and a single component workspace. The development theme has its own header, footer and native cart styling. The reusable configurator stays scoped to its app block. [Design system](design-system.md) · [Development theme setup](../apps/shopify/demo-theme/README.md)
+
 Assembly generated three independently compatible eight-part configurations on the development theme. The shopper locked the CPU and replaced the GPU. Three re-optimized builds retained the CPU, excluded the previous GPU and passed 67 deterministic checks each.
 
 The selected synthetic build revalidated against live Shopify offers at **USD 1,582**. An independent `cart.js` read found one additional unit of each of the eight expected variants. One pre-existing synthetic item retained its original quantity and line identity. Resubmitting the same build left all quantities unchanged and sent no second Ajax add request. The Shopify cart page displayed nine items. The trial stopped before checkout.
@@ -22,7 +24,8 @@ The selected synthetic build revalidated against live Shopify offers at **USD 1,
 
 These captures show the actual development storefront and contain deliberately synthetic products.
 
-- [Storefront brief](screenshots/storefront.png)
+- [Desktop storefront brief](screenshots/storefront.png)
+- [Mobile storefront brief](screenshots/mobile-storefront.png)
 - [Re-optimized build and locked CPU](screenshots/verified-build.png)
 - [Mobile comparison](screenshots/mobile-comparison.png)
 - [Verified Assembly cart summary](screenshots/verified-cart-summary.png)
@@ -32,10 +35,23 @@ These captures show the actual development storefront and contain deliberately s
 
 - The offline suite covers deterministic compatibility, solver timeout, and intent-provider failure fallbacks. The PostgreSQL suite covers cross-merchant access, stale catalog state, publication changes and missing live inventory.
 - The Shopify suite covers authenticated merchant selection, sparse slot maps, and rejection before engine or Admin calls when App Proxy authentication fails. The live preview exercised the Shopify-signed path, and a direct unsigned request returned HTTP 400.
-- Mocked Chromium and WebKit tests exercise keyboard interaction, duplicate submission, changed-price acknowledgement and recovery after partial or ambiguous Ajax responses. The live Chromium run separately verified desktop, a 390 px mobile viewport, keyboard focus on the scrolling comparison, and the real cart.
+- Mocked Chromium and WebKit tests exercise keyboard interaction, duplicate submission, changed-price acknowledgement and recovery after partial or ambiguous Ajax responses. The live Chromium run separately verified desktop, 1280 and 1440 px desktop, 768 px tablet, 320 and 390 px mobile, keyboard focus on the scrolling comparison, and the real cart.
 - The documented hardware profiles cover a constrained single-drive, air-cooled desktop. The manufacturer-sourced CPU and board example still lacks installed BIOS evidence. Cooling, acoustics, custom installations and unmodeled physical interactions require separate evidence. See [rules and profile scope](architecture/compatibility.md).
 - Prices are minor units in the shop currency. Live validation is a point-in-time check. Cart recovery uses the same browser tab and checks additions by private line property. Inventory changes, checkout, payment and taxes are separate concerns.
 - The [benchmark report](../evaluation/README.md#release-validation-rerun--november-28-2026) measures local model build, solve and verification using repeated synthetic variants.
+
+## Frontend asset sizes
+
+Measured with gzip level 9 against `a9d0a4d`. The configurator module loads after the first interaction. The theme loads the illustrated entry image with the page.
+
+| Extension asset | Before raw / gzip | After raw / gzip |
+| --- | ---: | ---: |
+| Loader JavaScript | 1,045 / 482 B | 1,325 / 548 B |
+| Configurator JavaScript | 27,087 / 7,360 B | 34,388 / 9,980 B |
+| Configurator CSS | 12,541 / 2,724 B | 16,347 / 3,563 B |
+| Original hardware illustration | 0 B | 3,693 / 1,358 B |
+
+The designated development theme adds 2,581 bytes of CSS and 63,144 bytes of compressed Latin WOFF2 fonts. Regular extension installs use the merchant’s font tokens or system typography. The redesign adds no runtime package or external font service. [Asset sources and licenses](../apps/shopify/demo-theme/README.md#asset-provenance)
 
 ## Production requirements
 
