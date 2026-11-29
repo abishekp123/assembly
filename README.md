@@ -6,6 +6,10 @@ Assembly is an open-source Shopify PC configurator that turns a shopper’s requ
 
 Start with the [development-store demo](docs/demo.md), [storefront design system](docs/design-system.md), [architecture](docs/architecture/overview.md), [product requirements](PRD.md) or [milestone ledger](docs/SESSION.md).
 
+## Repository history
+
+Following repository migration and loss of access to the original private repository, the individual author and committer dates of the 28 migrated commits were reconstructed. The May 13 to September 30, 2026 dates represent an approximate migration timeline.
+
 ## Local development
 
 Install Docker with Compose. From this repository, generate a local password once and start PostgreSQL and the engine. Keep the ignored .env file private.
