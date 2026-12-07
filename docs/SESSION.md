@@ -11,7 +11,7 @@
 | 6 • Evaluation | Reproducible correctness, failure and performance measurements | Synthetic performance rerun, offline failure coverage and real Shopify cart acceptance complete. |
 | 7 • Release | Clean setup, storefront demo and deployment review | Development demo and release notes complete. Production setup and authorization remain open. |
 
-Milestones record real implementation order. The private origin is abishekp123/assembly. See the commit log for genuine implementation dates.
+Milestones record implementation order. The public portfolio repository is abishekp123/assembly. The migrated May–September commit dates are approximate. See the [migration disclosure](../README.md#repository-history).
 
 ## Foundation validation
 
@@ -88,3 +88,9 @@ The release benchmark reran 21 optimal synthetic solves. The seven 16-variant sa
 The design direction at `08e7b84` shaped the original Assembly identity, illustrated entry, grouped brief, comparison, focused workspace, evidence and order review. The dedicated development theme now provides the shell, typography and cart styling. It preserves Shopify’s native cart and limits presentation changes to the development theme. WOFF2 files live in the theme because the app extension upload rejects them. Licenses, the reproducible theme update and final asset sizes are documented.
 
 The installed preview was reviewed at desktop and mobile sizes before and after the redesign. Live acceptance verified layout at 1440, 1280, 768, 390 and 320 px, the signed proxy, the retained CPU lock, GPU replacement, 67 checks per re-optimized build, and 8/8 actual cart increments with the unrelated line preserved. Duplicate submission produced no new cart add. The run stopped at the Shopify cart. Back-office and engine behavior continue through the existing routes.
+
+## Portfolio verification • December 6, 2026
+
+The portfolio README uses the measured release report and actual storefront captures. Interview notes distinguish deterministic hardware verification, tenant isolation and cart recovery from unmeasured AI extraction accuracy. Added the existing mocked Chromium and WebKit suite to GitHub Actions. The engine, Shopify build and migrated PostgreSQL checks remain in the workflow.
+
+Local checks passed 82 offline engine tests, 3 PostgreSQL integration tests, 12 Shopify tests and 4 mocked browser tests. The authenticated development preview used a replacement development theme with the existing Assembly shell. The refreshed tunnel let the browser exercise the signed proxy, three verified builds, CPU lock and GPU replacement, and 8/8 live cart additions. The unrelated line stayed intact and the duplicate retry issued no second add. Recorded the shopper flow on the development store and stopped at the cart.

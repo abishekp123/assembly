@@ -2,7 +2,7 @@
 
 This shell belongs to the authenticated Assembly development preview. It contains the header, footer, cart palette and local font files. The merchant-installable extension remains in `extensions/assembly-configurator`.
 
-The approved target is development theme `163725770854` on `assembly-demo-ees1knuh.myshopify.com`. Confirm its role before preparing or uploading any files. The script retains the installed app block, disables the stock demo sections on the home page, and keeps Shopify’s native cart section and checkout controls. It disables the stock cart recommendation grid and replaces the header and footer groups. Downloaded theme configuration stays under the ignored `.shopify` directory.
+Use the designated store `assembly-demo-ees1knuh.myshopify.com` and the development theme ID in the editor link printed by `shopify app dev`. Shopify can replace a development theme when a preview is recreated. Confirm its role before preparing or uploading any files. The script retains the installed app block, disables the stock demo sections on the home page, and keeps Shopify’s native cart section and checkout controls. It disables the stock cart recommendation grid and replaces the header and footer groups. Downloaded theme configuration stays under the ignored `.shopify` directory.
 
 ## Apply the shell
 
@@ -14,7 +14,7 @@ umask 077
 work=$(mktemp -d .shopify/assembly-shell.XXXXXX)
 mkdir "$work/backup"
 store=assembly-demo-ees1knuh.myshopify.com
-theme=163725770854
+theme=YOUR_DEVELOPMENT_THEME_ID
 shopify=./node_modules/.bin/shopify
 
 "$shopify" theme list --store "$store" --json --no-input \

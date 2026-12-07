@@ -1,6 +1,6 @@
 # Assembly progress
 
-The May–September labels organize milestones. Git records actual implementation dates.
+The May–September labels organize milestones. The migrated commit dates represent an approximate timeline. See the [migration disclosure](README.md#repository-history).
 
 | Milestone | Current state |
 | --- | --- |
@@ -55,6 +55,13 @@ At `220ca2e`, the live theme exposed typography that made component names, price
 - **Rendered checks** — Captured the baseline and reviewed two successive live design passes. The final Chromium run checked 1440, 1280, 768, 390 and 320 px. [Final screenshots and asset sizes](docs/demo.md).
 - **Commerce** — Signed proxy passed. Three re-optimized builds kept the CPU and excluded the former GPU, with 67 checks each. Live readback confirmed 8/8 quantity increments, one unchanged unrelated item and no duplicate cart write. The selected build remained USD 1,582.
 - **Regression** — 12 Shopify cases and 4 mocked Playwright scenarios passed. ESLint, TypeScript, React Router production build and Shopify extension build with Theme Check passed.
+
+## Portfolio validation • December 6, 2026
+
+- README leads with the shopper problem, real storefront captures, live cart outcomes and the latest recorded solver numbers. It distinguishes synthetic catalog benchmarks from Shopify acceptance and unmeasured AI accuracy.
+- Hosted CI runs the existing mocked storefront tests on Chromium and WebKit alongside the engine, real PostgreSQL integration, and Shopify checks.
+- Local validation passed 82 offline engine, 3 PostgreSQL integration, 12 Shopify unit and 4 mocked browser tests. Production Docker build, Ruff, mypy, ESLint and TypeScript passed.
+- Restored the existing demo shell to the replacement development theme and restarted the development tunnel. The real Shopify runner reverified 8/8 cart increments, preservation of the unrelated item and duplicate prevention. The [recorded walkthrough](docs/demo.md#walkthrough) uses the live development store with synthetic inventory and ends at the cart.
 
 ## Resume
 

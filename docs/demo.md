@@ -6,6 +6,10 @@ Assembly generated three independently compatible eight-part configurations on t
 
 The selected synthetic build revalidated against live Shopify offers at **USD 1,582**. An independent `cart.js` read found one additional unit of each of the eight expected variants. One pre-existing synthetic item retained its original quantity and line identity. Resubmitting the same build left all quantities unchanged and sent no second Ajax add request. The Shopify cart page displayed nine items. The trial stopped before checkout.
 
+## Walkthrough
+
+[Watch the 49-second Shopify development-store walkthrough (WebM)](https://raw.githubusercontent.com/abishekp123/assembly/master/docs/media/assembly-walkthrough.webm) for the complete shopper flow from brief to native cart. The recording uses synthetic inventory and the deterministic intent parser. It ends at the cart.
+
 ## Reproduce live acceptance
 
 1. Start the engine and PostgreSQL using the [root setup](../README.md#local-development). Set `ASSEMBLY_GATEWAY_TOKEN` to a locally generated secret in the ignored root env file. Set `ASSEMBLY_ALLOW_SYNTHETIC_CATALOG=true` and `ASSEMBLY_SYNTHETIC_SHOP=assembly-demo-ees1knuh.myshopify.com` for this demo only, then start or recreate the engine container so it loads these settings.
@@ -35,14 +39,14 @@ These captures show the actual development storefront and contain deliberately s
 
 - The offline suite covers deterministic compatibility, solver timeout, and intent-provider failure fallbacks. The PostgreSQL suite covers cross-merchant access, stale catalog state, publication changes and missing live inventory.
 - The Shopify suite covers authenticated merchant selection, sparse slot maps, and rejection before engine or Admin calls when App Proxy authentication fails. The live preview exercised the Shopify-signed path, and a direct unsigned request returned HTTP 400.
-- Mocked Chromium and WebKit tests exercise keyboard interaction, duplicate submission, changed-price acknowledgement and recovery after partial or ambiguous Ajax responses. The live Chromium run separately verified desktop, 1280 and 1440 px desktop, 768 px tablet, 320 and 390 px mobile, keyboard focus on the scrolling comparison, and the real cart.
+- Mocked Chromium and WebKit tests run in GitHub Actions and exercise keyboard interaction, duplicate submission, changed-price acknowledgement and recovery after partial or ambiguous Ajax responses. The live Chromium run separately verified 1280 and 1440 px desktop, 768 px tablet, 320 and 390 px mobile, keyboard focus on the scrolling comparison, and the real cart.
 - The documented hardware profiles cover a constrained single-drive, air-cooled desktop. The manufacturer-sourced CPU and board example still lacks installed BIOS evidence. Cooling, acoustics, custom installations and unmodeled physical interactions require separate evidence. See [rules and profile scope](architecture/compatibility.md).
 - Prices are minor units in the shop currency. Live validation is a point-in-time check. Cart recovery uses the same browser tab and checks additions by private line property. Inventory changes, checkout, payment and taxes are separate concerns.
 - The [benchmark report](../evaluation/README.md#release-validation-rerun--november-28-2026) measures local model build, solve and verification using repeated synthetic variants.
 
 ## Frontend asset sizes
 
-Measured with gzip level 9 against `a9d0a4d`. The configurator module loads after the first interaction. The theme loads the illustrated entry image with the page.
+Measured with gzip level 9 against the pre-redesign tree at `767f2e2`. The configurator module loads after the first interaction. The theme loads the illustrated entry image with the page.
 
 | Extension asset | Before raw / gzip | After raw / gzip |
 | --- | ---: | ---: |
