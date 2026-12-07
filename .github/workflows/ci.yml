@@ -23,3 +23,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build --target checks -t assembly-shopify-checks apps/shopify
+  browser:
+    name: Mocked storefront (Chromium and WebKit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/shopify
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/shopify/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx --no-install playwright-core install --with-deps chromium webkit
+      - run: node --test tests/storefront.browser.mjs
